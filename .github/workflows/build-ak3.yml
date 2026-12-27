@@ -1,0 +1,113 @@
+name: build-ak3
+run-name: ak3-${{ inputs.request_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: "16-hex request id from the Unbolt Manager hub"
+        required: true
+        type: string
+      device:
+        description: "Phone id (e.g. SM-F956B)"
+        required: true
+        type: string
+      firmware:
+        description: "Firmware id (e.g. F956BXXU2BYD9)"
+        required: true
+        type: string
+      manager:
+        description: "Root manager id (e.g. kernelsu-next, magisk, kitsune)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ak3-${{ inputs.request_id }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Compile AnyKernel3 zip
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REQUEST_ID: ${{ inputs.request_id }}
+      DEVICE: ${{ inputs.device }}
+      FIRMWARE: ${{ inputs.firmware }}
+      MANAGER: ${{ inputs.manager }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate request id and resolve combo
+        id: combo
+        run: |
+          set -euo pipefail
+          python3 scripts/ak3.py resolve \
+            --device "$DEVICE" --firmware "$FIRMWARE" --manager "$MANAGER" \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: Download pinned kernel Image
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/kernel
+          gh release download "${{ steps.combo.outputs.release_tag }}" \
+            --pattern "${{ steps.combo.outputs.asset }}" --dir /tmp/kernel --clobber
+          sha256sum "/tmp/kernel/${{ steps.combo.outputs.asset }}"
+
+      - name: Compile AnyKernel3 zip (osm0sis)
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          python3 scripts/ak3.py build \
+            --device "$DEVICE" --firmware "$FIRMWARE" --manager "$MANAGER" \
+            --image "/tmp/kernel/${{ steps.combo.outputs.asset }}" \
+            --request-id "$REQUEST_ID" \
+            --out-zip "dist/${{ steps.combo.outputs.filename }}" \
+            --meta dist/meta.json
+          cp "dist/${{ steps.combo.outputs.filename }}" dist/ak3.zip
+          cat dist/meta.json
+
+      - name: Publish build to Cloudflare R2
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          npx --yes wrangler@4.151.1 r2 object put \
+            "unbolt-downloads/manager/ak3/${REQUEST_ID}.zip" \
+            --file dist/ak3.zip --remote --content-type application/zip
+          npx --yes wrangler@4.151.1 r2 object put \
+            "unbolt-downloads/manager/ak3/${REQUEST_ID}.json" \
+            --file dist/meta.json --remote --content-type application/json
+
+      - name: Record failure marker
+        if: failure()
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            exit 0
+          fi
+          mkdir -p dist
+          python3 - <<'PY'
+          import json, os
+          json.dump({
+              "ok": False,
+              "request_id": os.environ["REQUEST_ID"],
+              "error": "Build failed before publishing. Check the workflow run.",
+          }, open("dist/error.json", "w"))
+          PY
+          npx --yes wrangler@4.151.1 r2 object put \
+            "unbolt-downloads/manager/ak3/${REQUEST_ID}.error.json" \
+            --file dist/error.json --remote --content-type application/json || true

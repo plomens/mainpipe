@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "updated": "2026-12-28",
+  "release_tag": "kernel-assets-v1",
+  "devices": [
+    {
+      "id": "SM-F956B",
+      "name": "Samsung Galaxy Z Fold 6",
+      "codename": "q6q",
+      "firmwares": [
+        {
+          "id": "F956BXXU2BYD9",
+          "label": "One UI 7 / Android 15 (F956BXXU2BYD9)",
+          "android": "15",
+          "kernel": "6.1.124-android14-11",
+          "managers": [
+            {
+              "id": "kernelsu-next",
+              "label": "KernelSU-Next v3.4.2",
+              "asset": "SM-F956B_F956BXXU2BYD9_kernelsu-next.img",
+              "asset_sha256": "352666a1ee83178a987b903858dba91a3b3996c6dcb7013f76b4ed72be715994",
+              "kernel_label": "GKI 6.1.124 KSUN v3.4.2 (Wild Kernels build)",
+              "kernel_string": "F956B 6.1.124 KSUN v3.4.2 (33355) - Unbolt custom AnyKernel3 by osm0sis",
+              "credits": [
+                "Kernel: Wild GKI 6.1.124 KSUN v3.4.2 (TheWildJames) with KernelSU-Next",
+                "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+              ],
+              "note": "Kernel with built-in KernelSU-Next. Flash the zip, reboot, then open Unbolt Manager to grant root."
+            },
+            {
+              "id": "magisk",
+              "label": "Magisk",
+              "asset": "SM-F956B_F956BXXU2BYD9_stock.img",
+              "asset_sha256": "551e68aa4f0aebb2860faa816b4a06156f5abd4e315a9e2dfe458eafdc946c3e",
+              "kernel_label": "Stock GKI 6.1.124 (built for Magisk)",
+              "kernel_string": "F956B GKI 6.1.124 stock kernel for Magisk - Unbolt custom AnyKernel3 by osm0sis",
+              "credits": [
+                "Kernel: stock GKI 6.1.124 from F956BXXU2BYD9",
+                "Root manager: Magisk (pair with your Magisk-patched init_boot)",
+                "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+              ],
+              "note": "Stock GKI 6.1.124 kernel packaged for Magisk. Root is applied by your Magisk-patched init_boot."
+            },
+            {
+              "id": "kitsune",
+              "label": "Kitsune Magisk",
+              "asset": "SM-F956B_F956BXXU2BYD9_stock.img",
+              "asset_sha256": "551e68aa4f0aebb2860faa816b4a06156f5abd4e315a9e2dfe458eafdc946c3e",
+              "kernel_label": "Stock GKI 6.1.124 (built for Kitsune Magisk)",
+              "kernel_string": "F956B GKI 6.1.124 stock kernel for Kitsune Magisk - Unbolt custom AnyKernel3 by osm0sis",
+              "credits": [
+                "Kernel: stock GKI 6.1.124 from F956BXXU2BYD9",
+                "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",
+                "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+              ],
+              "note": "Stock GKI 6.1.124 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

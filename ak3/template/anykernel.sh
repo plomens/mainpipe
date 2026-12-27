@@ -1,0 +1,73 @@
+### AnyKernel3 Ramdisk Mod Script
+## osm0sis @ xda-developers
+## Unbolt custom build: __DEVICE__ / __FIRMWARE__ / __MANAGER_LABEL__
+
+### AnyKernel setup
+# global properties
+properties() { '
+kernel.string=__KERNEL_STRING__
+do.devicecheck=1
+do.modules=0
+do.systemless=0
+do.cleanup=1
+do.cleanuponabort=0
+do.check_boot_version=0
+device.name1=__DEVICE_CODENAME__
+device.name2=
+device.name3=
+device.name4=
+device.name5=
+supported.versions=__ANDROID_VERSION__
+supported.patchlevels=
+supported.vendorpatchlevels=
+keycheck.timeout=10
+'; } # end properties
+
+
+### AnyKernel install
+## boot shell variables
+block=boot
+is_slot_device=auto
+ramdisk_compression=auto
+patch_vbmeta_flag=auto
+no_magisk_check=1
+
+# import functions/variables and setup patching - see for reference (DO NOT REMOVE)
+. tools/ak3-core.sh
+
+# Firmware guard: only flash on the exact firmware this AnyKernel3 was compiled for.
+__FIRMWARE_GUARD__
+
+# GKI check
+kernel_version=$(cat /proc/version | awk -F '-' '{print $1}' | awk '{print $3}')
+case $kernel_version in
+    5.10*) gki_supported=true ;;
+    5.15*) gki_supported=true ;;
+    6.1*) gki_supported=true ;;
+    6.6*) gki_supported=true ;;
+    6.12*) gki_supported=true ;;
+    *) gki_supported=false ;;
+esac
+
+ui_print " "
+ui_print "Unbolt custom AnyKernel3 build"
+ui_print "Device: __DEVICE__ (__DEVICE_CODENAME__)  Firmware: __FIRMWARE__"
+ui_print "Manager: __MANAGER_LABEL__  Kernel: __KERNEL_LABEL__"
+__CREDIT_LINES__
+ui_print "AnyKernel3: osm0sis @ xda-developers (BSD-licensed AK3 scripts)"
+ui_print " "
+$gki_supported || abort "  -> Non-GKI device, abort."
+
+# pre-flash backup of the working boot image
+ui_print "Backing up current boot to /sdcard/Download/f956b-backup/boot-preflash.img"
+dd if=/dev/block/by-name/boot of=/sdcard/Download/f956b-backup/boot-preflash.img bs=1048576 2>/dev/null || true
+
+# boot install
+split_boot
+
+if [ -f "$SPLITIMG/ramdisk.cpio" ]; then
+    unpack_ramdisk
+    write_boot
+else
+    flash_boot
+fi
