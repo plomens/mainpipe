@@ -1,6 +1,6 @@
 ### AnyKernel3 Ramdisk Mod Script
 ## osm0sis @ xda-developers
-## Unbolt custom build: __DEVICE__ / __FIRMWARE__ / __MANAGER_LABEL__
+## Unbolt Mainpipe build: __DEVICE__ / __FIRMWARE__ / __MANAGER_LABEL__
 
 ### AnyKernel setup
 # global properties
@@ -35,7 +35,7 @@ no_magisk_check=1
 # import functions/variables and setup patching - see for reference (DO NOT REMOVE)
 . tools/ak3-core.sh
 
-# Firmware guard: only flash on the exact firmware this AnyKernel3 was compiled for.
+# Firmware guard: only flash on the exact firmware this Mainpipe build was compiled for.
 __FIRMWARE_GUARD__
 
 # GKI check
@@ -50,9 +50,10 @@ case $kernel_version in
 esac
 
 ui_print " "
-ui_print "Unbolt custom AnyKernel3 build"
+ui_print "Unbolt Mainpipe build"
 ui_print "Device: __DEVICE__ (__DEVICE_CODENAME__)  Firmware: __FIRMWARE__"
 ui_print "Manager: __MANAGER_LABEL__  Kernel: __KERNEL_LABEL__"
+ui_print "Selected extras: __EXTRAS_SUMMARY__"
 __CREDIT_LINES__
 ui_print "AnyKernel3: osm0sis @ xda-developers (BSD-licensed AK3 scripts)"
 ui_print " "
@@ -71,3 +72,7 @@ if [ -f "$SPLITIMG/ramdisk.cpio" ]; then
 else
     flash_boot
 fi
+
+__RECOVERY_BLOCK__
+
+__MODULES_BLOCK__

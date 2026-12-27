@@ -1,7 +1,7 @@
 {
-  "schema": 1,
+  "schema": 3,
   "updated": "2026-12-28",
-  "release_tag": "kernel-assets-v1",
+  "release_tag": "mainpipe-assets-v1",
   "devices": [
     {
       "id": "SM-F956B",
@@ -13,6 +13,61 @@
           "label": "One UI 7 / Android 15 (F956BXXU2BYD9)",
           "android": "15",
           "kernel": "6.1.124-android14-11",
+          "recoveries": [
+            {
+              "id": "unbolt",
+              "label": "Unbolt Recovery (TWRP hybrid build)",
+              "asset": "SM-F956B_F956BXXU2BYD9_recovery-hybrid.img",
+              "asset_sha256": "3bc74a3c360606a61b63640cf035da81340d4fccc4d17e9e02e224cd75134997",
+              "note": "Flashes recovery.img to the recovery partition after the kernel (locked bootloaders are skipped safely). A pre-flash backup is written to /sdcard/Download/f956b-backup/."
+            }
+          ],
+          "nethunters": [
+            {
+              "id": "unbolt",
+              "label": "Unbolt NetHunter 1.4.0",
+              "asset": "unbolt-nethunter-1.4.0.zip",
+              "asset_sha256": "7b2d4e624b3776abfe71d737a73f03792134f251bcbc2d231e36b66b1e19ca07",
+              "note": "KernelSU-Next metamodule (Magisk/APatch accepted). Installed through your root manager when flashing from booted Android, or staged to /sdcard/Download/Mainpipe/ from recovery."
+            }
+          ],
+          "extras": [
+            {
+              "id": "zygisk-next",
+              "label": "Zygisk Next 1.5.2",
+              "asset": "zygisknext.zip",
+              "asset_sha256": "ce50b13fecb9e4456db69ef17b715f7cfbc094004dd9f30f7d6348dfab619a96",
+              "note": "Standalone Zygisk implementation by LSPosed Developers — required for Zygisk-based modules (Vector, LSPosed, ViPER4Android drivers)."
+            },
+            {
+              "id": "viperfx",
+              "label": "ViPER4Android RE Fork 8.0",
+              "asset": "viper4android_module.zip",
+              "asset_sha256": "e1c800985448b748a0d8ee611f741955a8a0ab62cc695dbac6a006ac7ca0bd54",
+              "note": "Audio effects module (pittvandewitt / MrWhite214 / community). Also install the ViPER4Android APK to control it."
+            },
+            {
+              "id": "playintegrityfix",
+              "label": "Play Integrity Fix v4.10",
+              "asset": "PlayIntegrityFix_v4.10-inject-s.zip",
+              "asset_sha256": "b09329b77d10316b3b07005c0f2c4873625433bb5a3cb70e8fa792b0ffb1a92f",
+              "note": "Play Integrity fix module by chiteroman / KOWX712."
+            },
+            {
+              "id": "trickystore",
+              "label": "Tricky Store 1.4.1",
+              "asset": "trickystore.zip",
+              "asset_sha256": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+              "note": "Tricky Store keystore module by 5ec1cff / aviraxp / Cyberenchanter."
+            },
+            {
+              "id": "overlayfs",
+              "label": "OverlayFS MetaModule 1.3.1",
+              "asset": "meta-overlayfs-13100-1.3.1.zip",
+              "asset_sha256": "279d85a6a35724dfcf8aa1137a9630c7e989e154b94543517c539ee70f9b8811",
+              "note": "KernelSU OverlayFS metamodule (KernelSU Developers) for systemless module mounting."
+            }
+          ],
           "managers": [
             {
               "id": "kernelsu-next",
@@ -20,7 +75,7 @@
               "asset": "SM-F956B_F956BXXU2BYD9_kernelsu-next.img",
               "asset_sha256": "352666a1ee83178a987b903858dba91a3b3996c6dcb7013f76b4ed72be715994",
               "kernel_label": "GKI 6.1.124 KSUN v3.4.2 (Wild Kernels build)",
-              "kernel_string": "F956B 6.1.124 KSUN v3.4.2 (33355) - Unbolt custom AnyKernel3 by osm0sis",
+              "kernel_string": "F956B 6.1.124 KSUN v3.4.2 (33355) - Unbolt Mainpipe AnyKernel3 by osm0sis",
               "credits": [
                 "Kernel: Wild GKI 6.1.124 KSUN v3.4.2 (TheWildJames) with KernelSU-Next",
                 "Packaging: AnyKernel3 by osm0sis @ xda-developers"
@@ -33,7 +88,7 @@
               "asset": "SM-F956B_F956BXXU2BYD9_stock.img",
               "asset_sha256": "551e68aa4f0aebb2860faa816b4a06156f5abd4e315a9e2dfe458eafdc946c3e",
               "kernel_label": "Stock GKI 6.1.124 (built for Magisk)",
-              "kernel_string": "F956B GKI 6.1.124 stock kernel for Magisk - Unbolt custom AnyKernel3 by osm0sis",
+              "kernel_string": "F956B GKI 6.1.124 stock kernel for Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
               "credits": [
                 "Kernel: stock GKI 6.1.124 from F956BXXU2BYD9",
                 "Root manager: Magisk (pair with your Magisk-patched init_boot)",
@@ -47,7 +102,7 @@
               "asset": "SM-F956B_F956BXXU2BYD9_stock.img",
               "asset_sha256": "551e68aa4f0aebb2860faa816b4a06156f5abd4e315a9e2dfe458eafdc946c3e",
               "kernel_label": "Stock GKI 6.1.124 (built for Kitsune Magisk)",
-              "kernel_string": "F956B GKI 6.1.124 stock kernel for Kitsune Magisk - Unbolt custom AnyKernel3 by osm0sis",
+              "kernel_string": "F956B GKI 6.1.124 stock kernel for Kitsune Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
               "credits": [
                 "Kernel: stock GKI 6.1.124 from F956BXXU2BYD9",
                 "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",

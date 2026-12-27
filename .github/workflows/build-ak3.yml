@@ -1,11 +1,11 @@
 name: build-ak3
-run-name: ak3-${{ inputs.request_id }}
+run-name: mainpipe-${{ inputs.request_id }}
 
 on:
   workflow_dispatch:
     inputs:
       request_id:
-        description: "16-hex request id from the Unbolt Manager hub"
+        description: "16-hex request id from the Unbolt Mainpipe site"
         required: true
         type: string
       device:
@@ -20,6 +20,31 @@ on:
         description: "Root manager id (e.g. kernelsu-next, magisk, kitsune)"
         required: true
         type: string
+      recovery:
+        description: "none | unbolt | own"
+        required: false
+        default: "none"
+        type: string
+      recovery_upload:
+        description: "R2 upload id when recovery=own"
+        required: false
+        default: ""
+        type: string
+      nethunter:
+        description: "none | unbolt | own"
+        required: false
+        default: "none"
+        type: string
+      nethunter_upload:
+        description: "R2 upload id when nethunter=own"
+        required: false
+        default: ""
+        type: string
+      extras:
+        description: "Comma-separated extra module ids (zygisk-next,viperfx,...)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -30,15 +55,20 @@ concurrency:
 
 jobs:
   build:
-    name: Compile AnyKernel3 zip
+    name: Compile Mainpipe AnyKernel3 zip
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
       REQUEST_ID: ${{ inputs.request_id }}
       DEVICE: ${{ inputs.device }}
       FIRMWARE: ${{ inputs.firmware }}
       MANAGER: ${{ inputs.manager }}
+      RECOVERY: ${{ inputs.recovery }}
+      RECOVERY_UPLOAD: ${{ inputs.recovery_upload }}
+      NETHUNTER: ${{ inputs.nethunter }}
+      NETHUNTER_UPLOAD: ${{ inputs.nethunter_upload }}
+      EXTRAS: ${{ inputs.extras }}
     steps:
       - uses: actions/checkout@v4
 
@@ -46,29 +76,77 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Validate request id and resolve combo
+      - name: Validate request and resolve catalogue
         id: combo
         run: |
           set -euo pipefail
           python3 scripts/ak3.py resolve \
             --device "$DEVICE" --firmware "$FIRMWARE" --manager "$MANAGER" \
-            --github-output "$GITHUB_OUTPUT"
+            --recovery "${RECOVERY:-none}" --nethunter "${NETHUNTER:-none}" --extras "${EXTRAS:-}" \
+            --json-out /tmp/resolved.json --github-output "$GITHUB_OUTPUT"
 
-      - name: Download pinned kernel Image
+      - name: Download pinned catalogue assets
         run: |
           set -euo pipefail
-          mkdir -p /tmp/kernel
-          gh release download "${{ steps.combo.outputs.release_tag }}" \
-            --pattern "${{ steps.combo.outputs.asset }}" --dir /tmp/kernel --clobber
-          sha256sum "/tmp/kernel/${{ steps.combo.outputs.asset }}"
+          mkdir -p /tmp/assets
+          python3 - <<'PY' > /tmp/assetlist.txt
+          import json
+          data = json.load(open("/tmp/resolved.json"))
+          for asset in data["download_assets"]:
+              print(asset)
+          PY
+          while IFS= read -r asset; do
+            [ -n "$asset" ] || continue
+            gh release download "${{ steps.combo.outputs.release_tag }}" \
+              --pattern "$asset" --dir /tmp/assets --clobber
+          done < /tmp/assetlist.txt
+          sha256sum /tmp/assets/*
 
-      - name: Compile AnyKernel3 zip (osm0sis)
+      - name: Fetch uploaded own recovery / NetHunter files from R2
+        if: inputs.recovery == 'own' || inputs.nethunter == 'own'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          if [ "$RECOVERY" = "own" ]; then
+            case "$RECOVERY_UPLOAD" in *[!a-f0-9]*|"") echo "bad recovery upload id"; exit 1;; esac
+            test "${#RECOVERY_UPLOAD}" -eq 16
+            npx --yes wrangler@4.151.1 r2 object get \
+              "unbolt-downloads/manager/ak3/uploads/${RECOVERY_UPLOAD}" \
+              --remote --file /tmp/assets/own-recovery.img
+          fi
+          if [ "$NETHUNTER" = "own" ]; then
+            case "$NETHUNTER_UPLOAD" in *[!a-f0-9]*|"") echo "bad nethunter upload id"; exit 1;; esac
+            test "${#NETHUNTER_UPLOAD}" -eq 16
+            npx --yes wrangler@4.151.1 r2 object get \
+              "unbolt-downloads/manager/ak3/uploads/${NETHUNTER_UPLOAD}" \
+              --remote --file /tmp/assets/own-nethunter.zip
+          fi
+
+      - name: Compile Mainpipe AnyKernel3 zip (osm0sis)
         run: |
           set -euo pipefail
           mkdir -p dist
+          EXTRA_ARGS=()
+          if [ "$RECOVERY" = "own" ]; then
+            EXTRA_ARGS+=(--recovery-file /tmp/assets/own-recovery.img --recovery-label "Custom recovery image")
+          elif [ "$RECOVERY" != "none" ]; then
+            EXTRA_ARGS+=(--recovery-file "/tmp/assets/${{ steps.combo.outputs.recovery_asset }}")
+          fi
+          if [ "$NETHUNTER" = "own" ]; then
+            EXTRA_ARGS+=(--nethunter-file /tmp/assets/own-nethunter.zip --nethunter-label "Custom NetHunter module")
+          elif [ "$NETHUNTER" != "none" ]; then
+            EXTRA_ARGS+=(--nethunter-file "/tmp/assets/${{ steps.combo.outputs.nethunter_asset }}")
+          fi
           python3 scripts/ak3.py build \
             --device "$DEVICE" --firmware "$FIRMWARE" --manager "$MANAGER" \
-            --image "/tmp/kernel/${{ steps.combo.outputs.asset }}" \
+            --recovery "${RECOVERY:-none}" --nethunter "${NETHUNTER:-none}" \
+            --extras "${EXTRAS:-}" --extras-dir /tmp/assets \
+            "${EXTRA_ARGS[@]}" \
+            --image "/tmp/assets/${{ steps.combo.outputs.kernel_asset }}" \
             --request-id "$REQUEST_ID" \
             --out-zip "dist/${{ steps.combo.outputs.filename }}" \
             --meta dist/meta.json

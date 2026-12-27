@@ -1,10 +1,13 @@
-# Unbolt AnyKernel3 builder
+# Mainpipe — Unbolt AnyKernel creator & dispenser
 
-GitHub Actions does the work for the Unbolt Manager website flow: a visitor picks
-**phone + firmware + manager**, the site dispatches this workflow through the GitHub
-API, this repo compiles an **AnyKernel3** zip from the pinned, hash-verified kernel
-Image and the AnyKernel3 template, and the result is published to Cloudflare R2 where
-the website serves it as a direct download.
+GitHub Actions does the work for the Unbolt website flow: a visitor picks
+**phone + firmware + kernel root manager**, chooses optional **recovery** (Unbolt
+Recovery or their own recovery file) and **wired/inbuilt modules** (NetHunter,
+Zygisk Next, ViPER4Android, Play Integrity Fix, Tricky Store, OverlayFS — or
+their own NetHunter/module zip), the site dispatches this workflow through the
+GitHub API, this repo compiles a finished, flashable **AnyKernel3** zip from the
+pinned, hash-verified assets and the AnyKernel3 template, and the result is
+published to Cloudflare R2 where the website dispenses it as a direct download.
 
 ## Credit — AnyKernel3 by osm0sis
 
@@ -26,6 +29,20 @@ the website worker (`site-deploy/src/manager-hub.js`).
 | SM-F956B | F956BXXU2BYD9 | Magisk | Stock GKI 6.1.124 (sha256 `551e68aa…`) |
 | SM-F956B | F956BXXU2BYD9 | Kitsune Magisk | Stock GKI 6.1.124 (sha256 `551e68aa…`) |
 
+Per-firmware extras selectable in Mainpipe:
+
+- **Recovery:** Unbolt Recovery (TWRP hybrid build, `hybrid_recovery.img`) or your own
+  recovery `.img` upload. The script flashes it to the recovery partition after the
+  kernel on unlocked bootloaders, backs up the previous recovery first, and skips it
+  safely on a locked bootloader.
+- **NetHunter:** Unbolt NetHunter 1.4.0 module or your own module zip.
+- **Wired/built-in modules:** Zygisk Next 1.5.2, ViPER4Android RE Fork 8.0, Play
+  Integrity Fix v4.10, Tricky Store 1.4.1, OverlayFS MetaModule 1.3.1.
+- Selected modules are installed through KernelSU-Next (`ksud module install`) or
+  Magisk (`magisk --install-module`) when the zip is flashed from booted Android; from
+  recovery they are staged to `/sdcard/Download/Mainpipe/` for installation in the root
+  manager after boot.
+
 Only combinations whose kernel passed verification are listed. Other devices/firmwares
 or managers stay on the website's "Request a custom build" form until their kernel is
 verified and added here.
@@ -43,10 +60,13 @@ verified and added here.
 
 ## Request flow
 
-1. Website `POST /__manager__/ak3` (phone + firmware + manager) creates a request in KV
-   and calls GitHub `workflow_dispatch` on `.github/workflows/build-ak3.yml`.
-2. The run (`ak3-<request_id>`) resolves the combo, downloads the pinned kernel Image
-   from the `kernel-assets-v1` release, compiles the AnyKernel3 zip and publishes:
+1. Website `POST /__manager__/ak3/upload?kind=recovery|nethunter` (optional) streams
+   the user's own file to R2 after magic validation; `POST /__manager__/ak3` (phone +
+   firmware + manager + recovery + nethunter + extras) creates a request in KV and
+   calls GitHub `workflow_dispatch` on `.github/workflows/build-ak3.yml`.
+2. The run (`mainpipe-<request_id>`) resolves the combo, downloads the pinned assets
+   from the `mainpipe-assets-v1` release (and any own upload from R2), compiles the
+   AnyKernel3 zip and publishes:
    - `manager/ak3/<request_id>.zip` in the R2 bucket `unbolt-downloads`
    - `manager/ak3/<request_id>.json` (sha256, size, filename, combo metadata)
    - on failure: `manager/ak3/<request_id>.error.json`
@@ -56,8 +76,12 @@ verified and added here.
 ## Local build
 
 ```bash
-python3 scripts/ak3.py resolve --device SM-F956B --firmware F956BXXU2BYD9 --manager kernelsu-next
+python3 scripts/ak3.py resolve --device SM-F956B --firmware F956BXXU2BYD9 --manager kernelsu-next \
+  --recovery unbolt --nethunter unbolt --extras zygisk-next,viperfx
 python3 scripts/ak3.py build --device SM-F956B --firmware F956BXXU2BYD9 --manager kernelsu-next \
+  --recovery unbolt --recovery-file /path/to/recovery.img \
+  --nethunter unbolt --nethunter-file /path/to/nethunter.zip \
+  --extras zygisk-next,viperfx --extras-dir /path/to/assets \
   --image /path/to/Image --request-id 0123456789abcdef \
   --out-zip dist/build.zip --meta dist/meta.json
 ```
