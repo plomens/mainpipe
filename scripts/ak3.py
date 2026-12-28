@@ -448,9 +448,12 @@ def cmd_build(args):
 
     guard = (
         'current_fw=$(getprop ro.boot.bootloader 2>/dev/null)\n'
-        'if [ "$current_fw" != "%s" ]; then\n'
-        '  abort "This Mainpipe zip was built for %s / %s (found: ${current_fw:-unknown}). Nothing was flashed."\n'
-        'fi' % (firmware, device, firmware)
+        'current_build=$(getprop ro.build.display.id 2>/dev/null)\n'
+        'current_inc=$(getprop ro.build.version.incremental 2>/dev/null)\n'
+        'case "$current_fw $current_build $current_inc" in\n'
+        '  *"%s"*) ;;\n'
+        '  *) abort "This Mainpipe zip was built for %s / %s (found: bootloader=${current_fw:-unknown} build=${current_build:-unknown}). Nothing was flashed." ;;\n'
+        'esac' % (firmware, device, firmware)
     )
     credits = [clean_line(c) for c in mgr.get("credits", []) if clean_line(c)]
     if recovery_meta["included"]:
@@ -526,7 +529,7 @@ def cmd_build(args):
             "",
             "How to flash:",
             "  1. Flash this zip in Unbolt Recovery/TWRP or your kernel flasher (Unbolt Manager).",
-            "  2. The script checks device codename, Android version and ro.boot.bootloader first.",
+            "  2. The script checks device codename, Android version and the firmware build/bootloader first.",
             "  3. If recovery.img is included it is written to the recovery partition only on an",
             "     unlocked bootloader; the old recovery is backed up to /sdcard/Download/f956b-backup/.",
             "  4. Each root module in modules/ is installed through KernelSU-Next/Magisk when this",

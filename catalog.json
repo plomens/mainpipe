@@ -37,7 +37,7 @@
               "label": "Zygisk Next 1.5.2",
               "asset": "zygisknext.zip",
               "asset_sha256": "ce50b13fecb9e4456db69ef17b715f7cfbc094004dd9f30f7d6348dfab619a96",
-              "note": "Standalone Zygisk implementation by LSPosed Developers — required for Zygisk-based modules (Vector, LSPosed, ViPER4Android drivers)."
+              "note": "Standalone Zygisk implementation by LSPosed Developers \u2014 required for Zygisk-based modules (Vector, LSPosed, ViPER4Android drivers)."
             },
             {
               "id": "viperfx",
@@ -109,6 +109,103 @@
                 "Packaging: AnyKernel3 by osm0sis @ xda-developers"
               ],
               "note": "Stock GKI 6.1.124 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+            }
+          ]
+        },
+        {
+          "id": "F956BXXS4DZI1",
+          "label": "One UI 8.5 / Android 16 (F956BXXS4DZI1)",
+          "android": "16",
+          "kernel": "6.1.145-android14-11",
+          "recoveries": [],
+          "nethunters": [
+            {
+              "id": "unbolt",
+              "label": "Unbolt NetHunter 1.4.0",
+              "asset": "unbolt-nethunter-1.4.0.zip",
+              "asset_sha256": "7b2d4e624b3776abfe71d737a73f03792134f251bcbc2d231e36b66b1e19ca07",
+              "note": "KernelSU-Next metamodule (Magisk/APatch accepted). Installed through your root manager when flashing from booted Android, or staged to /sdcard/Download/Mainpipe/ from recovery."
+            }
+          ],
+          "extras": [
+            {
+              "id": "zygisk-next",
+              "label": "Zygisk Next 1.5.2",
+              "asset": "zygisknext.zip",
+              "asset_sha256": "ce50b13fecb9e4456db69ef17b715f7cfbc094004dd9f30f7d6348dfab619a96",
+              "note": "Standalone Zygisk implementation by LSPosed Developers \u2014 required for Zygisk-based modules (Vector, LSPosed, ViPER4Android drivers)."
+            },
+            {
+              "id": "viperfx",
+              "label": "ViPER4Android RE Fork 8.0",
+              "asset": "viper4android_module.zip",
+              "asset_sha256": "e1c800985448b748a0d8ee611f741955a8a0ab62cc695dbac6a006ac7ca0bd54",
+              "note": "Audio effects module (pittvandewitt / MrWhite214 / community). Also install the ViPER4Android APK to control it."
+            },
+            {
+              "id": "playintegrityfix",
+              "label": "Play Integrity Fix v4.10",
+              "asset": "PlayIntegrityFix_v4.10-inject-s.zip",
+              "asset_sha256": "b09329b77d10316b3b07005c0f2c4873625433bb5a3cb70e8fa792b0ffb1a92f",
+              "note": "Play Integrity fix module by chiteroman / KOWX712."
+            },
+            {
+              "id": "trickystore",
+              "label": "Tricky Store 1.4.1",
+              "asset": "trickystore.zip",
+              "asset_sha256": "2f5e73fcba0e4e43b6e96b38f333cbe394873e3a81cf8fe1b831c2fbd6c46ea9",
+              "note": "Tricky Store keystore module by 5ec1cff / aviraxp / Cyberenchanter."
+            },
+            {
+              "id": "overlayfs",
+              "label": "OverlayFS MetaModule 1.3.1",
+              "asset": "meta-overlayfs-13100-1.3.1.zip",
+              "asset_sha256": "279d85a6a35724dfcf8aa1137a9630c7e989e154b94543517c539ee70f9b8811",
+              "note": "KernelSU OverlayFS metamodule (KernelSU Developers) for systemless module mounting."
+            }
+          ],
+          "managers": [
+            {
+              "id": "kernelsu-next",
+              "label": "KernelSU-Next v3.4.2",
+              "asset": "SM-F956B_F956BXXS4DZI1_stock.img",
+              "asset_sha256": "a930a64b97fc6a994980283c7dff8067eff73200c7786753e1ce96e57768a4be",
+              "kernel_label": "Stock GKI 6.1.145 (pair with BootPatcher init_boot)",
+              "kernel_string": "F956B 6.1.145 stock kernel for KernelSU-Next init_boot - Unbolt Mainpipe AnyKernel3 by osm0sis",
+              "credits": [
+                "Kernel: stock GKI 6.1.145 from F956BXXS4DZI1",
+                "Root manager: KernelSU-Next (pair with BootPatcher-patched init_boot + kernelsu.ko 6.1.145)",
+                "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+              ],
+              "note": "Stock GKI 6.1.145 kernel packaged for KernelSU-Next. Root comes from the BootPatcher-patched init_boot + kernelsu.ko."
+            },
+            {
+              "id": "magisk",
+              "label": "Magisk",
+              "asset": "SM-F956B_F956BXXS4DZI1_stock.img",
+              "asset_sha256": "a930a64b97fc6a994980283c7dff8067eff73200c7786753e1ce96e57768a4be",
+              "kernel_label": "Stock GKI 6.1.145 (built for Magisk)",
+              "kernel_string": "F956B GKI 6.1.145 stock kernel for Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+              "credits": [
+                "Kernel: stock GKI 6.1.145 from F956BXXS4DZI1",
+                "Root manager: Magisk (pair with your Magisk-patched init_boot)",
+                "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+              ],
+              "note": "Stock GKI 6.1.145 kernel packaged for Magisk. Root is applied by your Magisk-patched init_boot."
+            },
+            {
+              "id": "kitsune",
+              "label": "Kitsune Magisk",
+              "asset": "SM-F956B_F956BXXS4DZI1_stock.img",
+              "asset_sha256": "a930a64b97fc6a994980283c7dff8067eff73200c7786753e1ce96e57768a4be",
+              "kernel_label": "Stock GKI 6.1.145 (built for Kitsune Magisk)",
+              "kernel_string": "F956B GKI 6.1.145 stock kernel for Kitsune Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+              "credits": [
+                "Kernel: stock GKI 6.1.145 from F956BXXS4DZI1",
+                "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",
+                "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+              ],
+              "note": "Stock GKI 6.1.145 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
             }
           ]
         }

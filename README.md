@@ -28,6 +28,9 @@ the website worker (`site-deploy/src/manager-hub.js`).
 | SM-F956B (Galaxy Z Fold 6, `q6q`) | F956BXXU2BYD9 (Android 15 / One UI 7) | KernelSU-Next v3.4.2 | GKI 6.1.124 KSUN (Wild Kernels build, sha256 `352666a1…`) |
 | SM-F956B | F956BXXU2BYD9 | Magisk | Stock GKI 6.1.124 (sha256 `551e68aa…`) |
 | SM-F956B | F956BXXU2BYD9 | Kitsune Magisk | Stock GKI 6.1.124 (sha256 `551e68aa…`) |
+| SM-F956B | F956BXXS4DZI1 (Android 16 / One UI 8.5) | KernelSU-Next v3.4.2 | Stock GKI 6.1.145 (pair with BootPatcher init_boot, sha256 `a930a64b…`) |
+| SM-F956B | F956BXXS4DZI1 | Magisk | Stock GKI 6.1.145 (sha256 `a930a64b…`) |
+| SM-F956B | F956BXXS4DZI1 | Kitsune Magisk | Stock GKI 6.1.145 (sha256 `a930a64b…`) |
 
 Per-firmware extras selectable in Mainpipe:
 
