@@ -122,8 +122,8 @@
               "id": "unbolt",
               "label": "Unbolt Recovery (DZI1 TWRP 3.7.1_12-Unbolt-q6q)",
               "asset": "SM-F956B_F956BXXS4DZI1_recovery-unbolt.img",
-              "asset_sha256": "ef017193f59d07f4787b2a17645479a6a42462d37a0bba864642f0db0da35abd",
-              "note": "Flashes recovery.img to the recovery partition after the kernel (locked bootloaders are skipped safely). A pre-flash backup is written to /sdcard/Download/f956b-backup/."
+              "asset_sha256": "0c1f4a7dcf2f7b3c412c212637486d22e690e116ba057a4b90e6857e33bec267",
+              "note": "Flashes recovery.img to the recovery partition after the kernel (locked bootloaders are skipped safely). A pre-flash backup is written to /sdcard/Download/f956b-backup/. Rebuilt 2026-12-28 20:20 with stock make_f2fs 1.16 Userdata AIO + fsck.f2fs16 (0c1f4a7d\u2026), verify-recovery ALL PASS."
             }
           ],
           "nethunters": [

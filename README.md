@@ -37,7 +37,7 @@ Per-firmware extras selectable in Mainpipe:
 - **Recovery:** Unbolt Recovery or your own recovery `.img` upload. Both firmware lines
   have a pinned Unbolt Recovery asset: `SM-F956B_F956BXXU2BYD9_recovery-hybrid.img`
   for One UI 7 and `SM-F956B_F956BXXS4DZI1_recovery-unbolt.img` (TWRP 3.7.1_12-Unbolt-q6q
-  on the DZI1 6.1.145 kernel, dtb, dtbo and 411 modules; sha256 `ef017193…`) for
+  on the DZI1 6.1.145 kernel, dtb, dtbo and 411 modules; sha256 `0c1f4a7d…`) for
   One UI 8.5. The script flashes it to the recovery partition after the kernel on
   unlocked bootloaders, backs up the previous recovery first, and skips it safely on a
   locked bootloader.
