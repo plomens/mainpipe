@@ -117,7 +117,15 @@
           "label": "One UI 8.5 / Android 16 (F956BXXS4DZI1)",
           "android": "16",
           "kernel": "6.1.145-android14-11",
-          "recoveries": [],
+          "recoveries": [
+            {
+              "id": "unbolt",
+              "label": "Unbolt Recovery (DZI1 TWRP 3.7.1_12-Unbolt-q6q)",
+              "asset": "SM-F956B_F956BXXS4DZI1_recovery-unbolt.img",
+              "asset_sha256": "ef017193f59d07f4787b2a17645479a6a42462d37a0bba864642f0db0da35abd",
+              "note": "Flashes recovery.img to the recovery partition after the kernel (locked bootloaders are skipped safely). A pre-flash backup is written to /sdcard/Download/f956b-backup/."
+            }
+          ],
           "nethunters": [
             {
               "id": "unbolt",

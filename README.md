@@ -34,10 +34,13 @@ the website worker (`site-deploy/src/manager-hub.js`).
 
 Per-firmware extras selectable in Mainpipe:
 
-- **Recovery:** Unbolt Recovery (TWRP hybrid build, `hybrid_recovery.img`) or your own
-  recovery `.img` upload. The script flashes it to the recovery partition after the
-  kernel on unlocked bootloaders, backs up the previous recovery first, and skips it
-  safely on a locked bootloader.
+- **Recovery:** Unbolt Recovery or your own recovery `.img` upload. Both firmware lines
+  have a pinned Unbolt Recovery asset: `SM-F956B_F956BXXU2BYD9_recovery-hybrid.img`
+  for One UI 7 and `SM-F956B_F956BXXS4DZI1_recovery-unbolt.img` (TWRP 3.7.1_12-Unbolt-q6q
+  on the DZI1 6.1.145 kernel, dtb, dtbo and 411 modules; sha256 `ef017193…`) for
+  One UI 8.5. The script flashes it to the recovery partition after the kernel on
+  unlocked bootloaders, backs up the previous recovery first, and skips it safely on a
+  locked bootloader.
 - **NetHunter:** Unbolt NetHunter 1.4.0 module or your own module zip.
 - **Wired/built-in modules:** Zygisk Next 1.5.2, ViPER4Android RE Fork 8.0, Play
   Integrity Fix v4.10, Tricky Store 1.4.1, OverlayFS MetaModule 1.3.1.
@@ -60,6 +63,30 @@ verified and added here.
   (`META-INF/com/google/android/update-binary`, `anykernel.sh`, `Image`,
   `tools/ak3-core.sh`, `tools/magiskboot`, `LICENSE`), Image hash, osm0sis credit and
   device/firmware/version gates.
+
+## Ready-made zips in the site dispenser
+
+The Unbolt ROOT/OS page (`https://www.getyahrootback.com/unbolt-os/`) shows a Samsung
+phone scroller and file grid of curated prebuilt zips, listed in
+`site-deploy/public/assets/ak3-ready.json` (read by `public/assets/unbolt-os.js`).
+`site-deploy/scripts/build-ak3-ready.py` defines the presets — SM-F956B ×
+{F956BXXU2BYD9, F956BXXS4DZI1} × {KernelSU-Next, Magisk, Kitsune Magisk}, full stack
+with Unbolt Recovery, Unbolt NetHunter 1.4.0, Zygisk Next, Play Integrity Fix and
+Tricky Store. Each preset has a deterministic 16-hex request id
+(`sha256("unbolt-ready-v1|device|firmware|manager|recovery|nethunter|extras")[:16]`),
+so re-running:
+
+```bash
+python3 scripts/build-ak3-ready.py --dispatch
+python3 scripts/build-ak3-ready.py --collect --wait 600
+```
+
+rebuilds the same R2 object keys and refreshes the manifest. Redeploy the site after
+`--collect` so the new manifest and hashes go live (the JSON is fetched `no-store`,
+and a deploy purges `/assets/*.json`). If the catalogue changes (new firmware, manager,
+recovery or module), update `catalog.json` here, run
+`site-deploy/scripts/sync_ak3_catalog.py`, and redeploy the Worker so the builder and
+dispenser agree.
 
 ## Request flow
 
