@@ -450,9 +450,10 @@ def cmd_build(args):
         'current_fw=$(getprop ro.boot.bootloader 2>/dev/null)\n'
         'current_build=$(getprop ro.build.display.id 2>/dev/null)\n'
         'current_inc=$(getprop ro.build.version.incremental 2>/dev/null)\n'
-        'case "$current_fw $current_build $current_inc" in\n'
+        'current_kver=$(cat /proc/version 2>/dev/null)\n'
+        'case "$current_fw $current_build $current_inc $current_kver" in\n'
         '  *"%s"*) ;;\n'
-        '  *) abort "This Mainpipe zip was built for %s / %s (found: bootloader=${current_fw:-unknown} build=${current_build:-unknown}). Nothing was flashed." ;;\n'
+        '  *) abort "This Mainpipe zip was built for %s / %s (found: bootloader=${current_fw:-unknown} build=${current_build:-unknown} kernel=${current_kver:-unknown}). Nothing was flashed." ;;\n'
         'esac' % (firmware, device, firmware)
     )
     credits = [clean_line(c) for c in mgr.get("credits", []) if clean_line(c)]
@@ -580,7 +581,7 @@ def cmd_build(args):
             if hashlib.sha256(zf.read("Image")).hexdigest() != expected_sha:
                 die("zip Image hash mismatch")
             written = zf.read("anykernel.sh").decode("utf-8", "replace")
-            for needle in ("osm0sis @ xda-developers", "ro.boot.bootloader", firmware, "do.devicecheck=1", "device.name1=" + codename):
+            for needle in ("osm0sis @ xda-developers", "ro.boot.bootloader", "current_kver=$(cat /proc/version", "current_fw $current_build $current_inc $current_kver", firmware, "do.devicecheck=1", "device.name1=" + codename):
                 if needle not in written:
                     die("anykernel.sh lost required content: %s" % needle)
             if "supported.versions=" + android not in written:
