@@ -1,0 +1,284 @@
+{
+ "schema": 1,
+ "grabbedAt": "2026-12-30T14:14:31Z",
+ "rooters": [
+  {
+   "id": "kernelsu",
+   "kind": "KernelSU",
+   "repo": "tiann/KernelSU",
+   "tag": "v3.3.2",
+   "assets": [
+    {
+     "name": "KernelSU_v3.3.2_32767-release.apk",
+     "file": "kernelsu__KernelSU_v3.3.2_32767-release.apk",
+     "size": 14877611,
+     "sha256": "6ec8cf9be90b88328e9298702b43be42c1d12f8843c34dddf8de6bee38115790",
+     "url": "https://github.com/tiann/KernelSU/releases/download/v3.3.2/KernelSU_v3.3.2_32767-release.apk"
+    },
+    {
+     "name": "ksud-aarch64-apple-darwin",
+     "file": "kernelsu__ksud-aarch64-apple-darwin",
+     "size": 8061120,
+     "sha256": "0e0db9abcaf4951723f12df9b43665a00aa0508bb9b50242532df2c30e4e4dcc",
+     "url": "https://github.com/tiann/KernelSU/releases/download/v3.3.2/ksud-aarch64-apple-darwin"
+    },
+    {
+     "name": "ksud-aarch64-linux-android",
+     "file": "kernelsu__ksud-aarch64-linux-android",
+     "size": 6976520,
+     "sha256": "6f8bea8ebd31517fa78b0f49855d2eec1505d4bc9891fc1e565d760a3d12833c",
+     "url": "https://github.com/tiann/KernelSU/releases/download/v3.3.2/ksud-aarch64-linux-android"
+    },
+    {
+     "name": "ksud-aarch64-unknown-linux-musl",
+     "file": "kernelsu__ksud-aarch64-unknown-linux-musl",
+     "size": 8512408,
+     "sha256": "f8315b6f2cc7c69f1998eea7604bd2a79e12d5a07aad8bec04ee1d825823a366",
+     "url": "https://github.com/tiann/KernelSU/releases/download/v3.3.2/ksud-aarch64-unknown-linux-musl"
+    },
+    {
+     "name": "ksuinit-aarch64",
+     "file": "kernelsu__ksuinit-aarch64",
+     "size": 608096,
+     "sha256": "3136bb33b578d4629fa7473052479935d245f8b0117ae2a98afbb3708eba07eb",
+     "url": "https://github.com/tiann/KernelSU/releases/download/v3.3.2/ksuinit-aarch64"
+    },
+    {
+     "name": "lkm-aarch64-android12-5.10_kernelsu.ko",
+     "file": "kernelsu__lkm-aarch64-android12-5.10_kernelsu.ko",
+     "size": 457552,
+     "sha256": "db7037ea335df66e893f11822fc992e0edc954f95f1aa0d92549005aa7c95868",
+     "url": "https://github.com/tiann/KernelSU/releases/download/v3.3.2/lkm-aarch64-android12-5.10_kernelsu.ko"
+    },
+    {
+     "name": "lkm-aarch64-android13-5.10_kernelsu.ko",
+     "file": "kernelsu__lkm-aarch64-android13-5.10_kernelsu.ko",
+     "size": 453536,
+     "sha256": "0a39592b0ea8f3ae4db638c7773309cc120d5dea5544a948f221c5f8515ad11b",
+     "url": "https://github.com/tiann/KernelSU/releases/download/v3.3.2/lkm-aarch64-android13-5.10_kernelsu.ko"
+    },
+    {
+     "name": "lkm-aarch64-android13-5.15_kernelsu.ko",
+     "file": "kernelsu__lkm-aarch64-android13-5.15_kernelsu.ko",
+     "size": 481176,
+     "sha256": "c4a306b5296aea1224b279e20497cd31066827dcfc512bfd1e57f86570fff749",
+     "url": "https://github.com/tiann/KernelSU/releases/download/v3.3.2/lkm-aarch64-android13-5.15_kernelsu.ko"
+    },
+    {
+     "name": "lkm-aarch64-android14-5.15_kernelsu.ko",
+     "file": "kernelsu__lkm-aarch64-android14-5.15_kernelsu.ko",
+     "size": 593648,
+     "sha256": "0715190c70f03c7d70a1246903668ca0e19c67ac398f24fd1072d817a1d8eae9",
+     "url": "https://github.com/tiann/KernelSU/releases/download/v3.3.2/lkm-aarch64-android14-5.15_kernelsu.ko"
+    },
+    {
+     "name": "lkm-aarch64-android14-6.1_kernelsu.ko",
+     "file": "kernelsu__lkm-aarch64-android14-6.1_kernelsu.ko",
+     "size": 484200,
+     "sha256": "47bca54a1312e160545e526aad6a76fe0f8e6748cc155cbdcae0344a22d4c10d",
+     "url": "https://github.com/tiann/KernelSU/releases/download/v3.3.2/lkm-aarch64-android14-6.1_kernelsu.ko"
+    },
+    {
+     "name": "lkm-aarch64-android15-6.6_kernelsu.ko",
+     "file": "kernelsu__lkm-aarch64-android15-6.6_kernelsu.ko",
+     "size": 387560,
+     "sha256": "37f33047c4574ecf376757897a1abc043bc1525344c259b5b865d37c7e2accb3",
+     "url": "https://github.com/tiann/KernelSU/releases/download/v3.3.2/lkm-aarch64-android15-6.6_kernelsu.ko"
+    },
+    {
+     "name": "lkm-aarch64-android16-6.12_kernelsu.ko",
+     "file": "kernelsu__lkm-aarch64-android16-6.12_kernelsu.ko",
+     "size": 472256,
+     "sha256": "88dfa46395894a77bce9faeb617546a602f6b415c919c6253ffe7c8e5946ff85",
+     "url": "https://github.com/tiann/KernelSU/releases/download/v3.3.2/lkm-aarch64-android16-6.12_kernelsu.ko"
+    },
+    {
+     "name": "lkm-aarch64-android17-6.18_kernelsu.ko",
+     "file": "kernelsu__lkm-aarch64-android17-6.18_kernelsu.ko",
+     "size": 437176,
+     "sha256": "0da628fe6f8b240bf2c17421d7d1af24293e9220497bc485baf2126f5f755d12",
+     "url": "https://github.com/tiann/KernelSU/releases/download/v3.3.2/lkm-aarch64-android17-6.18_kernelsu.ko"
+    }
+   ],
+   "error": ""
+  },
+  {
+   "id": "kernelsu-next",
+   "kind": "KernelSU-Next",
+   "repo": "KernelSU-Next/KernelSU-Next",
+   "tag": "v3.4.2",
+   "assets": [
+    {
+     "name": "aarch64_android12-5.10_kernelsu.ko",
+     "file": "kernelsu-next__aarch64_android12-5.10_kernelsu.ko",
+     "size": 481672,
+     "sha256": "9978f9f6b791d9cae8ccab204b4084bb5f5cda5e7641c01809429a93f046a970",
+     "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/aarch64_android12-5.10_kernelsu.ko"
+    },
+    {
+     "name": "aarch64_android13-5.10_kernelsu.ko",
+     "file": "kernelsu-next__aarch64_android13-5.10_kernelsu.ko",
+     "size": 476512,
+     "sha256": "e29592cb7196869662df503b116e4efc48c92b0cdf8cb0dfe21e0567e59254c1",
+     "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/aarch64_android13-5.10_kernelsu.ko"
+    },
+    {
+     "name": "aarch64_android13-5.15_kernelsu.ko",
+     "file": "kernelsu-next__aarch64_android13-5.15_kernelsu.ko",
+     "size": 501696,
+     "sha256": "d58d71d00e1ff49998a9c6d690fa2d8aa9567959ecff399a1b9ccc20199e68f0",
+     "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/aarch64_android13-5.15_kernelsu.ko"
+    },
+    {
+     "name": "aarch64_android14-5.15_kernelsu.ko",
+     "file": "kernelsu-next__aarch64_android14-5.15_kernelsu.ko",
+     "size": 625080,
+     "sha256": "fac9464f54ebca4d1d7fd1ee3a4b8744bcb1965759dc1d7b68346ae9c85c9dd2",
+     "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/aarch64_android14-5.15_kernelsu.ko"
+    },
+    {
+     "name": "aarch64_android14-6.1_kernelsu.ko",
+     "file": "kernelsu-next__aarch64_android14-6.1_kernelsu.ko",
+     "size": 541472,
+     "sha256": "961d2ef0e135a71d2620f10ebdc6932ff5b43069c5cf7da595fba5ab666c4b72",
+     "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/aarch64_android14-6.1_kernelsu.ko"
+    },
+    {
+     "name": "aarch64_android15-6.6_kernelsu.ko",
+     "file": "kernelsu-next__aarch64_android15-6.6_kernelsu.ko",
+     "size": 435208,
+     "sha256": "8d610b3070d4aa6fb116008c2e2caf4e3972aa73744d9106dc257a50e9bda66d",
+     "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/aarch64_android15-6.6_kernelsu.ko"
+    },
+    {
+     "name": "aarch64_android16-6.12_kernelsu.ko",
+     "file": "kernelsu-next__aarch64_android16-6.12_kernelsu.ko",
+     "size": 500656,
+     "sha256": "67c5d9e9026c52ff4c9b2e681aa81d1884160282ecef71bfa72f53e7a8c211e7",
+     "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/aarch64_android16-6.12_kernelsu.ko"
+    },
+    {
+     "name": "aarch64_android17-6.18_kernelsu.ko",
+     "file": "kernelsu-next__aarch64_android17-6.18_kernelsu.ko",
+     "size": 473552,
+     "sha256": "71931508be33ae4a0c24e5d727299835bea5add595020adf8e19b87fd223f593",
+     "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/aarch64_android17-6.18_kernelsu.ko"
+    },
+    {
+     "name": "KernelSU_Next_v3.4.2-spoofed_33355-release.apk",
+     "file": "kernelsu-next__KernelSU_Next_v3.4.2-spoofed_33355-release.apk",
+     "size": 16684355,
+     "sha256": "e27ad21204e8f58a4268c41725de97341c62a2f4acca7fa4dda256e9d7863d01",
+     "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/KernelSU_Next_v3.4.2-spoofed_33355-release.apk"
+    },
+    {
+     "name": "KernelSU_Next_v3.4.2_33355-release.apk",
+     "file": "kernelsu-next__KernelSU_Next_v3.4.2_33355-release.apk",
+     "size": 16682167,
+     "sha256": "774a5511f7034a4930e881114e202319cbdc34c5aaaa5c7c6b6d2902364e4c58",
+     "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/KernelSU_Next_v3.4.2_33355-release.apk"
+    },
+    {
+     "name": "ksud-aarch64-apple-darwin",
+     "file": "kernelsu-next__ksud-aarch64-apple-darwin",
+     "size": 8799264,
+     "sha256": "f2902acd392e8cc1ecffd7697deef260f773697e377c1359a834db1e4cbb3151",
+     "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/ksud-aarch64-apple-darwin"
+    },
+    {
+     "name": "ksud-aarch64-linux-android",
+     "file": "kernelsu-next__ksud-aarch64-linux-android",
+     "size": 7059592,
+     "sha256": "2771a2ae989b522b5d70f3288ad5a2f379488962d09c1fe11e13a745eba89362",
+     "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/ksud-aarch64-linux-android"
+    },
+    {
+     "name": "ksud-aarch64-unknown-linux-musl",
+     "file": "kernelsu-next__ksud-aarch64-unknown-linux-musl",
+     "size": 8955248,
+     "sha256": "c35fe4efe298552a8c69e08ce72c478c108d4c9c2016772274774a439a1d466a",
+     "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/ksud-aarch64-unknown-linux-musl"
+    }
+   ],
+   "error": ""
+  },
+  {
+   "id": "magisk",
+   "kind": "Magisk",
+   "repo": "topjohnwu/Magisk",
+   "tag": "v31.1",
+   "assets": [
+    {
+     "name": "app-debug.apk",
+     "file": "magisk__app-debug.apk",
+     "size": 37034525,
+     "sha256": "b983c975663feebaaf0bcc63fe57a8c4406914ec2b4a08fa3259bca817a10778",
+     "url": "https://github.com/topjohnwu/Magisk/releases/download/v31.1/app-debug.apk"
+    },
+    {
+     "name": "Magisk-v31.1.apk",
+     "file": "magisk__Magisk-v31.1.apk",
+     "size": 10679283,
+     "sha256": "89cefac0a318afa39fb3880c45c87b036c05bc1ebf02a7a715b7f8d7c26ac6e7",
+     "url": "https://github.com/topjohnwu/Magisk/releases/download/v31.1/Magisk-v31.1.apk"
+    }
+   ],
+   "error": ""
+  },
+  {
+   "id": "kitsune",
+   "kind": "Kitsune Magisk (community continuation)",
+   "repo": "Jordan231111/KitsuneMagisk",
+   "tag": "kitsune-v0.1.0",
+   "assets": [
+    {
+     "name": "app-release.apk",
+     "file": "kitsune__app-release.apk",
+     "size": 12864539,
+     "sha256": "a44023c6025137211d4bfbab4cd1cb19ec8f8722b5fcd80250994ce085903dfb",
+     "url": "https://github.com/Jordan231111/KitsuneMagisk/releases/download/kitsune-v0.1.0/app-release.apk"
+    },
+    {
+     "name": "stub-release.apk",
+     "file": "kitsune__stub-release.apk",
+     "size": 58042,
+     "sha256": "93daaf04b8df659fd3fbc2e2981ba20d48e505309fb1d138b5187761c83ed0e5",
+     "url": "https://github.com/Jordan231111/KitsuneMagisk/releases/download/kitsune-v0.1.0/stub-release.apk"
+    }
+   ],
+   "error": ""
+  },
+  {
+   "id": "apatch",
+   "kind": "APatch",
+   "repo": "bmax121/APatch",
+   "tag": "11307",
+   "assets": [
+    {
+     "name": "APatch_11307_6ccd02f_HEAD-release-signed.apk",
+     "file": "apatch__APatch_11307_6ccd02f_HEAD-release-signed.apk",
+     "size": 7415690,
+     "sha256": "ebe74d0c404d438bae4a3195708463ec70e9e4e54450b51a991cc9e735e57be5",
+     "url": "https://github.com/bmax121/APatch/releases/download/11307/APatch_11307_6ccd02f_HEAD-release-signed.apk"
+    }
+   ],
+   "error": ""
+  },
+  {
+   "id": "sukisu",
+   "kind": "SukiSU-Ultra",
+   "repo": "SukiSU-Ultra/SukiSU-Ultra",
+   "tag": "",
+   "assets": [],
+   "error": "no latest release"
+  },
+  {
+   "id": "resukisu",
+   "kind": "ReSukiSU (BakaSU)",
+   "repo": "ReSukiSU/ReSukiSU",
+   "tag": "",
+   "assets": [],
+   "error": "no latest release"
+  }
+ ]
+}

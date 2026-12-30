@@ -165,3 +165,13 @@ latest EUX metadata captured): SM-F956B q6q verified; SM-F966B q7q, SM-F946B q5q
 SM-F936B q4q, SM-F741B b6q, SM-F766B b7q, SM-F731B b5q, SM-S938B pa1q, SM-S931B pa3q,
 SM-S928B e3q, SM-S921B e1q, SM-S918B dm3q, SM-S911B dm1q, SM-S908B b0q are
 templates awaiting a mined + hardware-verified kernel Image.
+
+### Rooter vault (`scripts/grab_rooters.py`, `rooters.json`)
+
+`python3 scripts/grab_rooters.py` pulls the latest manager APKs + aarch64 LKM modules from
+official GitHub releases into `rooters/` (166 MB, gitignored) and writes `rooters.json`
+with tags, sizes and SHA-256: KernelSU v3.3.2, KernelSU-Next v3.4.2, Magisk v31.1,
+Kitsune Magisk (community continuation) and APatch 11307. SukiSU-Ultra and ReSukiSU were
+unavailable from HTML fallback at the 2026-12-31 grab (api.github.com DNS was down).
+Classic KernelSU v3.3.2 is also added as a `kernelsu` manager option in `catalog.json`
+for both SM-F956B firmwares (stock kernel Image; pair with a KernelSU-patched init_boot).

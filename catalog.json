@@ -116,6 +116,18 @@
         "Packaging: AnyKernel3 by osm0sis @ xda-developers"
        ],
        "note": "Stock GKI 6.1.124 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+      },
+      {
+       "id": "kernelsu",
+       "label": "KernelSU v3.3.2",
+       "asset": "SM-F956B_F956BXXU2BYD9_stock.img",
+       "asset_sha256": "551e68aa4f0aebb2860faa816b4a06156f5abd4e315a9e2dfe458eafdc946c3e",
+       "kernel_label": "Stock GKI 6.1.124-android14-11 (built for KernelSU)",
+       "kernel_string": "F956B 6.1.124-android14-11 stock kernel for KernelSU - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Root manager: KernelSU v3.3.2 (tiann/KernelSU) \u2014 pair with your KernelSU-patched init_boot"
+       ],
+       "note": "Stock GKI kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot (LKM module for this KMI is in the rooter vault)."
       }
      ]
     },
@@ -228,6 +240,18 @@
         "Packaging: AnyKernel3 by osm0sis @ xda-developers"
        ],
        "note": "Stock GKI 6.1.145 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+      },
+      {
+       "id": "kernelsu",
+       "label": "KernelSU v3.3.2",
+       "asset": "SM-F956B_F956BXXS4DZI1_stock.img",
+       "asset_sha256": "a930a64b97fc6a994980283c7dff8067eff73200c7786753e1ce96e57768a4be",
+       "kernel_label": "Stock GKI 6.1.145-android14-11 (built for KernelSU)",
+       "kernel_string": "F956B 6.1.145-android14-11 stock kernel for KernelSU - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Root manager: KernelSU v3.3.2 (tiann/KernelSU) \u2014 pair with your KernelSU-patched init_boot"
+       ],
+       "note": "Stock GKI kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot (LKM module for this KMI is in the rooter vault)."
       }
      ]
     }
