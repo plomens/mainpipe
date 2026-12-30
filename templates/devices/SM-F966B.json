@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "id": "SM-F966B",
+ "name": "Samsung Galaxy Z Fold7",
+ "brand": "Samsung",
+ "codename": "q7q",
+ "codename_verified": false,
+ "platform": "Snapdragon 8 Elite (SM8750)",
+ "kmi": "6.1",
+ "status": "template",
+ "verified_on_device": false,
+ "firmwares_in_catalog": [],
+ "fus_latest": {
+  "region": "EUX",
+  "version": "F966BXXSFCZL4",
+  "android": 17,
+  "bundle_size": "29,930,828,400 B",
+  "ap_filename": "AP_F966BXXSFCZL4_F966BXXSFCZL4_MQB118285862_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5"
+ },
+ "notes": "Template from FUS latest firmware metadata (SM-F966B EUX F966BXXSFCZL4). Mine the AP boot/init_boot kernel Image, verify on hardware, then register a catalogue entry.",
+ "source": "FUS info via crucible fusdl.py 2026-12-31"
+}

@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "id": "SM-S908B",
+ "name": "Samsung Galaxy S22 Ultra",
+ "brand": "Samsung",
+ "codename": "b0q",
+ "codename_verified": false,
+ "platform": "Snapdragon 8 Gen 1 (SM8450)",
+ "kmi": "5.10",
+ "status": "template",
+ "verified_on_device": false,
+ "firmwares_in_catalog": [],
+ "fus_latest": {
+  "region": "EUX",
+  "version": "S908BXXSPGZK3",
+  "android": 16,
+  "bundle_size": "10,143,964,464 B",
+  "ap_filename": "AP_S908BXXSPGZK3_S908BXXSPGZK3_MQB117459317_REV01_user_low_ship_MULTI_CERT_meta_OS16.tar.md5"
+ },
+ "notes": "Template from FUS latest firmware metadata (SM-S908B EUX S908BXXSPGZK3). Mine the AP boot/init_boot kernel Image, verify on hardware, then register a catalogue entry.",
+ "source": "FUS info via crucible fusdl.py 2026-12-31"
+}

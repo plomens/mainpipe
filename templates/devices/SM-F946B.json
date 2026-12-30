@@ -1,15 +1,22 @@
 {
  "schema": 1,
  "id": "SM-F946B",
- "name": "Samsung Galaxy Z Fold 5",
+ "name": "Samsung Galaxy Z Fold5",
  "brand": "Samsung",
  "codename": "q5q",
  "codename_verified": false,
  "platform": "Snapdragon 8 Gen 2 (SM8550)",
- "kmi": "6.1-android14-11",
+ "kmi": "6.1",
  "status": "template",
  "verified_on_device": false,
  "firmwares_in_catalog": [],
- "notes": "SM8550 fold, 6.1 GKI line; EDL firehose loaders for SM-F946B already exist in the site archive. Template only until its kernel Image is mined and verified.",
- "source": "template"
+ "fus_latest": {
+  "region": "EUX",
+  "version": "F946BXXS7HZL2",
+  "android": 17,
+  "bundle_size": "17,229,976,128 B",
+  "ap_filename": "AP_F946BXXS7HZL2_F946BXXS7HZL2_MQB118110283_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5"
+ },
+ "notes": "Template from FUS latest firmware metadata (SM-F946B EUX F946BXXS7HZL2). Mine the AP boot/init_boot kernel Image, verify on hardware, then register a catalogue entry.",
+ "source": "FUS info via crucible fusdl.py 2026-12-31"
 }

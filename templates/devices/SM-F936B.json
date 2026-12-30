@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "id": "SM-F936B",
+ "name": "Samsung Galaxy Z Fold4",
+ "brand": "Samsung",
+ "codename": "q4q",
+ "codename_verified": false,
+ "platform": "Snapdragon 8+ Gen 1 (SM8475)",
+ "kmi": "5.10",
+ "status": "template",
+ "verified_on_device": false,
+ "firmwares_in_catalog": [],
+ "fus_latest": {
+  "region": "EUX",
+  "version": "F936BXXSCIZL1",
+  "android": 16,
+  "bundle_size": "11,276,214,656 B",
+  "ap_filename": "AP_F936BXXSCIZL1_F936BXXSCIZL1_MQB118421272_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5"
+ },
+ "notes": "Template from FUS latest firmware metadata (SM-F936B EUX F936BXXSCIZL1). Mine the AP boot/init_boot kernel Image, verify on hardware, then register a catalogue entry.",
+ "source": "FUS info via crucible fusdl.py 2026-12-31"
+}

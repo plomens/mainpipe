@@ -6,10 +6,17 @@
  "codename": "e3q",
  "codename_verified": false,
  "platform": "Snapdragon 8 Gen 3 (SM8650)",
- "kmi": "6.1-android14-11",
+ "kmi": "6.1",
  "status": "template",
  "verified_on_device": false,
  "firmwares_in_catalog": [],
- "notes": "Same SM8650 platform and 6.1 GKI KMI as the Fold 6 (E3Q KernelSU module referenced in fold6 notes). Template only: firmware build id, exact codename and kernel Image must be mined and verified before it appears in the public catalogue.",
- "source": "template"
+ "fus_latest": {
+  "region": "EUX",
+  "version": "S928BXXS6EZL1",
+  "android": 17,
+  "bundle_size": "20,662,104,240 B",
+  "ap_filename": "AP_S928BXXS6EZL1_S928BXXS6EZL1_MQB118238350_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5"
+ },
+ "notes": "Template from FUS latest firmware metadata (SM-S928B EUX S928BXXS6EZL1). Mine the AP boot/init_boot kernel Image, verify on hardware, then register a catalogue entry.",
+ "source": "FUS info via crucible fusdl.py 2026-12-31"
 }

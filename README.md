@@ -148,3 +148,17 @@ catalogue.
 Local check: `python3 scripts/mine_kernel.py mine --source boot.img --device SM-F956B
 --firmware F956BXXS4DZI1 --out-dir /tmp/mine-test` produced a 36,432,384-byte arm64
 Linux kernel Image in the 2026-12-31 run.
+
+
+### Bulk Samsung mining via FUS (`scripts/fus_mine.py`)
+
+`scripts/fus_mine.py --device SM-S928B --work-dir /mnt/windata/factory/SM-S928B`
+resolves the latest FUS firmware (EUX), downloads + decrypts + extracts only the AP
+tar through crucible `fusdl.py` (resumable; 10-30 GB per device, needs free disk),
+then runs `mine_kernel.py` and writes `mined/<device>/<firmware>/catalog-fragment.json`.
+
+Roster as of 2026-12-31 (14 Samsung flagships/folds in `templates/devices/`, FUS
+latest EUX metadata captured): SM-F956B q6q verified; SM-F966B q7q, SM-F946B q5q,
+SM-F936B q4q, SM-F741B b6q, SM-F766B b7q, SM-F731B b5q, SM-S938B pa1q, SM-S931B pa3q,
+SM-S928B e3q, SM-S921B e1q, SM-S918B dm3q, SM-S911B dm1q, SM-S908B b0q are
+templates awaiting a mined + hardware-verified kernel Image.
