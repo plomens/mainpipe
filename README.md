@@ -42,8 +42,9 @@ Per-firmware extras selectable in Mainpipe:
   unlocked bootloaders, backs up the previous recovery first, and skips it safely on a
   locked bootloader.
 - **NetHunter:** Unbolt NetHunter 1.4.0 module or your own module zip.
-- **Wired/built-in modules:** Zygisk Next 1.5.2, ViPER4Android RE Fork 8.0, Play
-  Integrity Fix v4.10, Tricky Store 1.4.1, OverlayFS MetaModule 1.3.1.
+- **Wired/built-in modules:** Zygisk Next 1.5.2, Vector Xposed Framework v2.2
+  (`xposed-vector`, asset `vector-3120.zip`), ViPER4Android RE Fork 8.0, Play Integrity
+  Fix v4.10, Tricky Store 1.4.1, OverlayFS MetaModule 1.3.1.
 - Selected modules are installed through KernelSU-Next (`ksud module install`) or
   Magisk (`magisk --install-module`) when the zip is flashed from booted Android; from
   recovery they are staged to `/sdcard/Download/Mainpipe/` for installation in the root
@@ -123,3 +124,27 @@ python3 scripts/ak3.py build --device SM-F956B --firmware F956BXXU2BYD9 --manage
   (AnyKernel3 license, osm0sis @ xda-developers and contributors).
 - Kernel Images: GPL-2.0 (Linux kernel) from their respective upstream sources; source
   provenance is recorded in the release notes of `kernel-assets-v1`.
+
+
+## Kernel miner + device templates (factory backend)
+
+`scripts/mine_kernel.py` + `.github/workflows/mine-kernel.yml` mine a kernel Image
+from a Samsung AP tar(.md5) / firmware zip / boot.img / init_boot.img: the workflow
+dispatches with `device`, `firmware`, `codename`, `android`, `manager`, `kernel_label`
+and either `source_url` (direct firmware/boot URL) or `upload_id` (R2
+`manager/ak3/uploads/<id>`). It decompresses `.lz4`, unpacks with the x86_64
+`magiskboot` (`tools/magiskboot-x86_64`), rejects non-Linux-Image payloads, pins the
+SHA-256, uploads `<device>_<firmware>_<manager>.img` + `mine-meta.json` +
+`catalog-fragment.json` to the `mainpipe-assets-v1` release and to R2
+`manager/mined/<device>/<firmware>/`. Merge the fragment into `catalog.json`, run
+`site-deploy/scripts/sync_ak3_catalog.py` and redeploy the Worker.
+
+Device roster: `templates/devices/*.json`; `scripts/device_roster.py` validates them
+against `catalog.json`. `SM-F956B` (q6q) is the verified device; `SM-S928B` (e3q,
+S24 Ultra), `SM-S918B` (dm3q, S23 Ultra) and `SM-F946B` (q5q, Z Fold 5) are templates
+waiting for a mined + hardware-verified kernel Image before they enter the public
+catalogue.
+
+Local check: `python3 scripts/mine_kernel.py mine --source boot.img --device SM-F956B
+--firmware F956BXXS4DZI1 --out-dir /tmp/mine-test` produced a 36,432,384-byte arm64
+Linux kernel Image in the 2026-12-31 run.

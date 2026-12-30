@@ -18,12 +18,14 @@ import re
 import shutil
 import subprocess
 import sys
+import platform
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAGISKBOOT = ROOT / "ak3" / "template" / "tools" / "magiskboot"
+MAGISKBOOT_HOST = ROOT / "tools" / "magiskboot-x86_64"
 ARM64_MAGIC = b"\x7fELF\x02\x01\x01"  # 64-bit little-endian ELF
 SAFE_ID = re.compile(r"^[A-Za-z0-9._-]{3,64}$")
 
@@ -96,7 +98,8 @@ def extract_from_ap(ap_path, workdir):
 def unpack_boot(image_path, workdir):
     workdir.mkdir(parents=True, exist_ok=True)
     mb = workdir / "magiskboot"
-    shutil.copy(MAGISKBOOT, mb)
+    src_mb = MAGISKBOOT_HOST if (platform.machine() in ("x86_64", "AMD64") and MAGISKBOOT_HOST.exists()) else MAGISKBOOT
+    shutil.copy(src_mb, mb)
     os.chmod(mb, 0o755)
     shutil.copy(image_path, workdir / "boot.img")
     p = subprocess.run([str(mb), "unpack", "boot.img"], cwd=workdir, capture_output=True, text=True)
@@ -106,10 +109,12 @@ def unpack_boot(image_path, workdir):
     if not kernel.exists() or kernel.stat().st_size < 1024:
         return None, None
     with open(kernel, "rb") as f:
-        magic = f.read(len(ARM64_MAGIC))
-    if magic != ARM64_MAGIC:
-        # some GKI boot images carry a compressed kernel (gzip/lz4); let magiskboot tell us
-        print("warn: kernel does not start with arm64 ELF magic (%r)" % magic, file=sys.stderr)
+        magic = f.read(4)
+    # arm64 Linux Image starts with "MZ" (EFI stub) or an arm64 ELF header; compressed payloads are rejected
+    if not (magic[:2] == b"MZ" or magic[:3] == b"\x7fEL"):
+        die("unpacked kernel does not look like a Linux Image (magic %r)" % magic)
+    if kernel.stat().st_size < 4 * 1024 * 1024:
+        print("warn: kernel Image is only %d bytes" % kernel.stat().st_size, file=sys.stderr)
     dtb = workdir / "dtb" if (workdir / "dtb").exists() else None
     return kernel, dtb
 
