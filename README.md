@@ -156,6 +156,9 @@ Linux kernel Image in the 2026-12-31 run.
 resolves the latest FUS firmware (EUX), downloads + decrypts + extracts only the AP
 tar through crucible `fusdl.py` (resumable; 10-30 GB per device, needs free disk),
 then runs `mine_kernel.py` and writes `mined/<device>/<firmware>/catalog-fragment.json`.
+Add `--prune-ap` to delete the AP tar and any leftover `.enc4`/zip once the Image and
+its hashes are written — the 10–30 GB firmware is disposable after mining; only the
+mined Image, `mine-meta.json` and the catalogue fragment need to be kept.
 
 Roster as of 2026-12-31 (14 Samsung flagships/folds in `templates/devices/`, FUS
 latest EUX metadata captured): SM-F956B q6q verified; SM-F966B q7q, SM-F946B q5q,

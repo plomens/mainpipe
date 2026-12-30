@@ -38,6 +38,7 @@ def main():
     ap.add_argument("--crucible", default=str(DEFAULT_CRUCIBLE))
     ap.add_argument("--manager", default="kernelsu-next")
     ap.add_argument("--out-dir", default="")
+    ap.add_argument("--prune-ap", action="store_true", help="delete the downloaded/decrypted AP tar (and any leftover bundle) after the Image is mined; keep meta + Image only")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -96,9 +97,19 @@ def main():
               "--manager", args.manager, "--out-dir", str(out)])
     if rc != 0:
         return rc
-    return run([sys.executable, str(ROOT / "scripts" / "mine_kernel.py"), "fragment",
-                "--meta", str(out / "mine-meta.json"), "--manager", args.manager,
-                "--codename", codename, "--out", str(out / "catalog-fragment.json")])
+    rc = run([sys.executable, str(ROOT / "scripts" / "mine_kernel.py"), "fragment",
+              "--meta", str(out / "mine-meta.json"), "--manager", args.manager,
+              "--codename", codename, "--out", str(out / "catalog-fragment.json")])
+    if rc == 0 and args.prune_ap:
+        # firmware bundle/AP is disposable once the Image + hashes are pinned
+        for f in [ap_tar] + list(Path(work).glob("*.enc*")) + list(Path(work).glob("*.zip")):
+            try:
+                if f.exists():
+                    f.unlink()
+                    print("pruned", f, flush=True)
+            except OSError as e:
+                print("warn: could not prune %s: %s" % (f, e), file=sys.stderr)
+    return rc
 
 
 if __name__ == "__main__":
