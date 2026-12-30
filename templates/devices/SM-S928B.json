@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "id": "SM-S928B",
+ "name": "Samsung Galaxy S24 Ultra",
+ "brand": "Samsung",
+ "codename": "e3q",
+ "codename_verified": false,
+ "platform": "Snapdragon 8 Gen 3 (SM8650)",
+ "kmi": "6.1-android14-11",
+ "status": "template",
+ "verified_on_device": false,
+ "firmwares_in_catalog": [],
+ "notes": "Same SM8650 platform and 6.1 GKI KMI as the Fold 6 (E3Q KernelSU module referenced in fold6 notes). Template only: firmware build id, exact codename and kernel Image must be mined and verified before it appears in the public catalogue.",
+ "source": "template"
+}

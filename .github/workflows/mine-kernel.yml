@@ -1,0 +1,143 @@
+name: mine-kernel
+run-name: mine-${{ inputs.device }}-${{ inputs.firmware }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      device:
+        description: "Phone id (e.g. SM-F956B)"
+        required: true
+        type: string
+      firmware:
+        description: "Firmware build id (e.g. F956BXXS4DZI1)"
+        required: true
+        type: string
+      codename:
+        description: "Samsung codename (e.g. q6q)"
+        required: true
+        type: string
+      android:
+        description: "Android version (e.g. 16)"
+        required: false
+        default: ""
+        type: string
+      manager:
+        description: "Root manager id this Image is for (kernelsu-next, magisk, kitsune)"
+        required: false
+        default: "kernelsu-next"
+        type: string
+      kernel_label:
+        description: "Human kernel label (e.g. Stock GKI 6.1.145)"
+        required: false
+        default: ""
+        type: string
+      source_url:
+        description: "Direct URL to AP tar(.md5), firmware zip, boot.img or init_boot.img"
+        required: false
+        default: ""
+        type: string
+      upload_id:
+        description: "R2 upload id (manager/ak3/uploads/<id>) holding the firmware/boot image"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mine-${{ inputs.device }}-${{ inputs.firmware }}
+  cancel-in-progress: false
+
+jobs:
+  mine:
+    name: Mine kernel Image from firmware
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DEVICE: ${{ inputs.device }}
+      FIRMWARE: ${{ inputs.firmware }}
+      CODENAME: ${{ inputs.codename }}
+      ANDROID: ${{ inputs.android }}
+      MANAGER: ${{ inputs.manager }}
+      KERNEL_LABEL: ${{ inputs.kernel_label }}
+      SOURCE_URL: ${{ inputs.source_url }}
+      UPLOAD_ID: ${{ inputs.upload_id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lz4 unzip file
+
+      - name: Fetch source
+        run: |
+          set -euo pipefail
+          mkdir -p src
+          if [ -n "$SOURCE_URL" ]; then
+            case "$SOURCE_URL" in
+              https://*|http://*) ;;
+              *) echo "source_url must be http(s)"; exit 1;;
+            esac
+            fname="$(basename "${SOURCE_URL%%\?*}")"
+            echo "downloading $fname"
+            curl -fL --retry 3 --max-time 1200 -o "src/$fname" "$SOURCE_URL"
+          elif [ -n "$UPLOAD_ID" ]; then
+            case "$UPLOAD_ID" in *[!a-f0-9]*|"") echo "bad upload id"; exit 1;; esac
+            test "${#UPLOAD_ID}" -eq 16
+            npx --yes wrangler@4.151.1 r2 object get \
+              "unbolt-downloads/manager/ak3/uploads/${UPLOAD_ID}" \
+              --remote --file src/source.bin
+          else
+            echo "provide source_url or upload_id"; exit 1
+          fi
+          ls -lh src
+
+      - name: Mine kernel Image
+        run: |
+          set -euo pipefail
+          SRC="$(ls src/* | head -1)"
+          python3 scripts/mine_kernel.py mine \
+            --source "$SRC" --device "$DEVICE" --firmware "$FIRMWARE" \
+            --android "$ANDROID" --manager "$MANAGER" --kernel-label "$KERNEL_LABEL" \
+            --out-dir dist/mined
+          file dist/mined/Image
+          ls -lh dist/mined
+
+      - name: Build catalogue fragment
+        run: |
+          set -euo pipefail
+          python3 scripts/mine_kernel.py fragment \
+            --meta dist/mined/mine-meta.json --manager "$MANAGER" --codename "$CODENAME" \
+            --kernel-label "$KERNEL_LABEL" --out dist/catalog-fragment.json
+          cat dist/catalog-fragment.json
+
+      - name: Publish mined Image to release
+        run: |
+          set -euo pipefail
+          ASSET="${DEVICE}_${FIRMWARE}_${MANAGER}.img"
+          cp dist/mined/Image "dist/$ASSET"
+          gh release upload mainpipe-assets-v1 "dist/$ASSET" --clobber
+          gh release upload mainpipe-assets-v1 dist/mined/mine-meta.json dist/catalog-fragment.json --clobber
+
+      - name: Publish mine records to R2
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          for f in mine-meta.json catalog-fragment.json; do
+            npx --yes wrangler@4.151.1 r2 object put \
+              "unbolt-downloads/manager/mined/${DEVICE}/${FIRMWARE}/${f}" \
+              --file "dist/$( [ "$f" = mine-meta.json ] && echo mined/mine-meta.json || echo catalog-fragment.json )" \
+              --remote --content-type application/json
+          done

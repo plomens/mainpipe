@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "id": "SM-F946B",
+ "name": "Samsung Galaxy Z Fold 5",
+ "brand": "Samsung",
+ "codename": "q5q",
+ "codename_verified": false,
+ "platform": "Snapdragon 8 Gen 2 (SM8550)",
+ "kmi": "6.1-android14-11",
+ "status": "template",
+ "verified_on_device": false,
+ "firmwares_in_catalog": [],
+ "notes": "SM8550 fold, 6.1 GKI line; EDL firehose loaders for SM-F946B already exist in the site archive. Template only until its kernel Image is mined and verified.",
+ "source": "template"
+}

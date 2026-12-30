@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "id": "SM-S918B",
+ "name": "Samsung Galaxy S23 Ultra",
+ "brand": "Samsung",
+ "codename": "dm3q",
+ "codename_verified": false,
+ "platform": "Snapdragon 8 Gen 2 (SM8550)",
+ "kmi": "6.1-android14-11",
+ "status": "template",
+ "verified_on_device": false,
+ "firmwares_in_catalog": [],
+ "notes": "SM8550, 6.1 GKI line. Template only: mine the boot Image from the matching AP firmware and verify on hardware before registering a manager entry in catalog.json.",
+ "source": "template"
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "id": "SM-F956B",
+ "name": "Samsung Galaxy Z Fold 6",
+ "brand": "Samsung",
+ "codename": "q6q",
+ "codename_verified": true,
+ "platform": "Snapdragon 8 Gen 3 (SM8650)",
+ "kmi": "6.1-android14-11",
+ "status": "verified",
+ "verified_on_device": true,
+ "firmwares_in_catalog": ["F956BXXU2BYD9", "F956BXXS4DZI1"],
+ "notes": "Reference device for the factory. Kernel, recovery, NetHunter and module assets are pinned in catalog.json and verified on the owner phone.",
+ "source": "catalog.json"
+}
