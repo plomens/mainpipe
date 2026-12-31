@@ -7,9 +7,11 @@
  "codename_verified": false,
  "platform": "Snapdragon 8+ Gen 1 (SM8475)",
  "kmi": "5.10",
- "status": "template",
+ "status": "mined",
  "verified_on_device": false,
- "firmwares_in_catalog": [],
+ "firmwares_in_catalog": [
+  "F936BXXSCIZL1"
+ ],
  "fus_latest": {
   "region": "EUX",
   "version": "F936BXXSCIZL1",
@@ -17,6 +19,29 @@
   "bundle_size": "11,276,214,656 B",
   "ap_filename": "AP_F936BXXSCIZL1_F936BXXSCIZL1_MQB118421272_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5"
  },
- "notes": "Template from FUS latest firmware metadata (SM-F936B EUX F936BXXSCIZL1). Mine the AP boot/init_boot kernel Image, verify on hardware, then register a catalogue entry.",
- "source": "FUS info via crucible fusdl.py 2026-12-31"
+ "notes": "Kernel Image mined from official F936BXXSCIZL1 firmware and pinned in catalog.json; hardware flash verification is still pending.",
+ "source": "FUS info via crucible fusdl.py 2026-12-31",
+ "mined": {
+  "firmware": "F936BXXSCIZL1",
+  "kernel": "5.10.252-android12-9",
+  "android": "16",
+  "image_sha256": "a2eb66ac0fd93d789f2a7de9533da1df42a4c81348434bf63db79a08273155a8",
+  "image_size": 41490944,
+  "asset": "SM-F936B_F936BXXSCIZL1_stock.img",
+  "source": {
+   "source": "FUS via Orbit endpoint",
+   "model": "SM-F936B",
+   "csc": "EUX",
+   "version": "F936BXXSCIZL1/F936BOXMCIZK4/F936BXXSCIZK4/F936BXXSCIZL1",
+   "fw_ver": "F936BXXSCIZL1/F936BOXMCIZK4/F936BXXSCIZK4/F936BXXSCIZL1",
+   "filename": "SM-F936B_5_20261211170011_62s69dr6e9_fac.zip.enc4",
+   "size": 11276214656,
+   "ap_name": "AP_F936BXXSCIZL1_F936BXXSCIZL1_MQB118421272_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "ap_csize": 10603549728,
+   "ap_usize": 12709734523,
+   "android": "16",
+   "fetchedAt": "2026-12-31T15:04:11Z"
+  },
+  "hardware_verified": false
+ }
 }

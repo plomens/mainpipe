@@ -7,9 +7,11 @@
  "codename_verified": false,
  "platform": "Exynos 2500 (S5E9955)",
  "kmi": "6.1",
- "status": "template",
+ "status": "mined",
  "verified_on_device": false,
- "firmwares_in_catalog": [],
+ "firmwares_in_catalog": [
+  "F766BXXSFCZL3"
+ ],
  "fus_latest": {
   "region": "EUX",
   "version": "F766BXXSFCZL3",
@@ -17,6 +19,29 @@
   "bundle_size": "28,927,579,136 B",
   "ap_filename": "AP_F766BXXSFCZL3_F766BXXSFCZL3_MQB118080698_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5"
  },
- "notes": "Template from FUS latest firmware metadata (SM-F766B EUX F766BXXSFCZL3). Mine the AP boot/init_boot kernel Image, verify on hardware, then register a catalogue entry.",
- "source": "FUS info via crucible fusdl.py 2026-12-31"
+ "notes": "Kernel Image mined from official F766BXXSFCZL3 firmware and pinned in catalog.json; hardware flash verification is still pending.",
+ "source": "FUS info via crucible fusdl.py 2026-12-31",
+ "mined": {
+  "firmware": "F766BXXSFCZL3",
+  "kernel": "6.6.127-android15-8",
+  "android": "17",
+  "image_sha256": "304d280bded9a2e64b735a449a42e292e20441761a031c2499eaa4c9ba683044",
+  "image_size": 39111168,
+  "asset": "SM-F766B_F766BXXSFCZL3_stock.img",
+  "source": {
+   "source": "FUS via Orbit endpoint",
+   "model": "SM-F766B",
+   "csc": "EUX",
+   "version": "F766BXXSFCZL3/F766BOXMFCZL3/F766BXXSFCZL3/F766BXXSFCZL3",
+   "fw_ver": "F766BXXSFCZL3/F766BOXMFCZL3/F766BXXSFCZL3/F766BXXSFCZL3",
+   "filename": "SM-F766B_3_20261203115111_zo1quz171c_fac.zip.enc4",
+   "size": 28927579136,
+   "ap_name": "AP_F766BXXSFCZL3_F766BXXSFCZL3_MQB118080698_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "ap_csize": 28130958029,
+   "ap_usize": 30352158843,
+   "android": "17",
+   "fetchedAt": "2026-12-31T15:03:54Z"
+  },
+  "hardware_verified": false
+ }
 }

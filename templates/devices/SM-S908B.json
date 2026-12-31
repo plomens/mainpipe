@@ -7,9 +7,11 @@
  "codename_verified": false,
  "platform": "Snapdragon 8 Gen 1 (SM8450)",
  "kmi": "5.10",
- "status": "template",
+ "status": "mined",
  "verified_on_device": false,
- "firmwares_in_catalog": [],
+ "firmwares_in_catalog": [
+  "S908BXXSPGZK3"
+ ],
  "fus_latest": {
   "region": "EUX",
   "version": "S908BXXSPGZK3",
@@ -17,6 +19,29 @@
   "bundle_size": "10,143,964,464 B",
   "ap_filename": "AP_S908BXXSPGZK3_S908BXXSPGZK3_MQB117459317_REV01_user_low_ship_MULTI_CERT_meta_OS16.tar.md5"
  },
- "notes": "Template from FUS latest firmware metadata (SM-S908B EUX S908BXXSPGZK3). Mine the AP boot/init_boot kernel Image, verify on hardware, then register a catalogue entry.",
- "source": "FUS info via crucible fusdl.py 2026-12-31"
+ "notes": "Kernel Image mined from official S908BXXSPGZK3 firmware and pinned in catalog.json; hardware flash verification is still pending.",
+ "source": "FUS info via crucible fusdl.py 2026-12-31",
+ "mined": {
+  "firmware": "S908BXXSPGZK3",
+  "kernel": "5.10.237-android12-9",
+  "android": "16",
+  "image_sha256": "2bf25afd7ff8615897655e9893e1f307b08fabe8f4a75d26819dee5af69f5e01",
+  "image_size": 34517504,
+  "asset": "SM-S908B_S908BXXSPGZK3_stock.img",
+  "source": {
+   "source": "FUS via Orbit endpoint",
+   "model": "SM-S908B",
+   "csc": "EUX",
+   "version": "S908BXXSPGZK3/S908BOXMPGZK3/S908BXXSPGZK3/S908BXXSPGZK3",
+   "fw_ver": "S908BXXSPGZK3/S908BOXMPGZK3/S908BXXSPGZK3/S908BXXSPGZK3",
+   "filename": "SM-S908B_5_20261117143501_630fsaw4k5_fac.zip.enc4",
+   "size": 10143964464,
+   "ap_name": "AP_S908BXXSPGZK3_S908BXXSPGZK3_MQB117459317_REV01_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "ap_csize": 9543481065,
+   "ap_usize": 11496591483,
+   "android": "16",
+   "fetchedAt": "2026-12-31T15:05:04Z"
+  },
+  "hardware_verified": false
+ }
 }

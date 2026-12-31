@@ -7,9 +7,11 @@
  "codename_verified": false,
  "platform": "Snapdragon 8 Elite (SM8750)",
  "kmi": "6.1",
- "status": "template",
+ "status": "mined",
  "verified_on_device": false,
- "firmwares_in_catalog": [],
+ "firmwares_in_catalog": [
+  "S931BXXSEDZL1"
+ ],
  "fus_latest": {
   "region": "EUX",
   "version": "S931BXXSEDZL1",
@@ -17,6 +19,29 @@
   "bundle_size": "30,066,716,048 B",
   "ap_filename": "AP_S931BXXSEDZL1_S931BXXSEDZL1_MQB118058962_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5"
  },
- "notes": "Template from FUS latest firmware metadata (SM-S931B EUX S931BXXSEDZL1). Mine the AP boot/init_boot kernel Image, verify on hardware, then register a catalogue entry.",
- "source": "FUS info via crucible fusdl.py 2026-12-31"
+ "notes": "Kernel Image mined from official S931BXXSEDZL1 firmware and pinned in catalog.json; hardware flash verification is still pending.",
+ "source": "FUS info via crucible fusdl.py 2026-12-31",
+ "mined": {
+  "firmware": "S931BXXSEDZL1",
+  "kernel": "6.6.127-android15-8",
+  "android": "17",
+  "image_sha256": "a3e104f153e4ce508f5a2c8175eb68aa7b2910ad568bccea8f7d54e98b8f1cb7",
+  "image_size": 39115264,
+  "asset": "SM-S931B_S931BXXSEDZL1_stock.img",
+  "source": {
+   "source": "FUS via Orbit endpoint",
+   "model": "SM-S931B",
+   "csc": "EUX",
+   "version": "S931BXXSEDZL1/S931BOXMEDZL1/S931BXXSEDZL1/S931BXXSEDZL1",
+   "fw_ver": "S931BXXSEDZL1/S931BOXMEDZL1/S931BXXSEDZL1/S931BXXSEDZL1",
+   "filename": "SM-S931B_1_20261203182821_0z1f4sjyk0_fac.zip.enc4",
+   "size": 30066716048,
+   "ap_name": "AP_S931BXXSEDZL1_S931BXXSEDZL1_MQB118058962_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "ap_csize": 29101803098,
+   "ap_usize": 31614085243,
+   "android": "17",
+   "fetchedAt": "2026-12-31T15:06:22Z"
+  },
+  "hardware_verified": false
+ }
 }

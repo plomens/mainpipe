@@ -7,9 +7,11 @@
  "codename_verified": false,
  "platform": "Snapdragon 8 Gen 2 (SM8550)",
  "kmi": "6.1",
- "status": "template",
+ "status": "mined",
  "verified_on_device": false,
- "firmwares_in_catalog": [],
+ "firmwares_in_catalog": [
+  "F731BXXS7HZL2"
+ ],
  "fus_latest": {
   "region": "EUX",
   "version": "F731BXXS7HZL2",
@@ -17,6 +19,29 @@
   "bundle_size": "16,786,984,992 B",
   "ap_filename": "AP_F731BXXS7HZL2_F731BXXS7HZL2_MQB118111796_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5"
  },
- "notes": "Template from FUS latest firmware metadata (SM-F731B EUX F731BXXS7HZL2). Mine the AP boot/init_boot kernel Image, verify on hardware, then register a catalogue entry.",
- "source": "FUS info via crucible fusdl.py 2026-12-31"
+ "notes": "Kernel Image mined from official F731BXXS7HZL2 firmware and pinned in catalog.json; hardware flash verification is still pending.",
+ "source": "FUS info via crucible fusdl.py 2026-12-31",
+ "mined": {
+  "firmware": "F731BXXS7HZL2",
+  "kernel": "5.15.194-android13-8",
+  "android": "17",
+  "image_sha256": "c5605bcfe374227f5468f23861c08c3c134f8031f3cafafdb637dabcb40e58c2",
+  "image_size": 46860800,
+  "asset": "SM-F731B_F731BXXS7HZL2_stock.img",
+  "source": {
+   "source": "FUS via Orbit endpoint",
+   "model": "SM-F731B",
+   "csc": "EUX",
+   "version": "F731BXXS7HZL2/F731BOXM7HZIJ/F731BXXS7HZL2/F731BXXS7HZL2",
+   "fw_ver": "F731BXXS7HZL2/F731BOXM7HZIJ/F731BXXS7HZL2/F731BXXS7HZL2",
+   "filename": "SM-F731B_5_20261203193740_9ytcqf5roh_fac.zip.enc4",
+   "size": 16786984992,
+   "ap_name": "AP_F731BXXS7HZL2_F731BXXS7HZL2_MQB118111796_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "ap_csize": 16105705465,
+   "ap_usize": 18360627323,
+   "android": "17",
+   "fetchedAt": "2026-12-31T15:22:40Z"
+  },
+  "hardware_verified": false
+ }
 }

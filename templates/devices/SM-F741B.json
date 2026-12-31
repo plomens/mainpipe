@@ -7,9 +7,11 @@
  "codename_verified": false,
  "platform": "Snapdragon 8 Gen 3 (SM8650)",
  "kmi": "6.1",
- "status": "template",
+ "status": "mined",
  "verified_on_device": false,
- "firmwares_in_catalog": [],
+ "firmwares_in_catalog": [
+  "F741BXXS4EZL1"
+ ],
  "fus_latest": {
   "region": "EUX",
   "version": "F741BXXS4EZL1",
@@ -17,6 +19,29 @@
   "bundle_size": "25,173,804,176 B",
   "ap_filename": "AP_F741BXXS4EZL1_F741BXXS4EZL1_MQB118112093_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5"
  },
- "notes": "Template from FUS latest firmware metadata (SM-F741B EUX F741BXXS4EZL1). Mine the AP boot/init_boot kernel Image, verify on hardware, then register a catalogue entry.",
- "source": "FUS info via crucible fusdl.py 2026-12-31"
+ "notes": "Kernel Image mined from official F741BXXS4EZL1 firmware and pinned in catalog.json; hardware flash verification is still pending.",
+ "source": "FUS info via crucible fusdl.py 2026-12-31",
+ "mined": {
+  "firmware": "F741BXXS4EZL1",
+  "kernel": "6.1.162-android14-11",
+  "android": "17",
+  "image_sha256": "2379d1c6634fbca7abaa8429c124e38d19b3463f5946a5f70fbd30fe48b897a5",
+  "image_size": 38140416,
+  "asset": "SM-F741B_F741BXXS4EZL1_stock.img",
+  "source": {
+   "source": "FUS via Orbit endpoint",
+   "model": "SM-F741B",
+   "csc": "EUX",
+   "version": "F741BXXS4EZL1/F741BOXM4EZL1/F741BXXS4EZL1/F741BXXS4EZL1",
+   "fw_ver": "F741BXXS4EZL1/F741BOXM4EZL1/F741BXXS4EZL1/F741BXXS4EZL1",
+   "filename": "SM-F741B_5_20261204093310_zglee156dk_fac.zip.enc4",
+   "size": 25173804176,
+   "ap_name": "AP_F741BXXS4EZL1_F741BXXS4EZL1_MQB118112093_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "ap_csize": 24349841247,
+   "ap_usize": 26645575803,
+   "android": "17",
+   "fetchedAt": "2026-12-31T15:03:38Z"
+  },
+  "hardware_verified": false
+ }
 }

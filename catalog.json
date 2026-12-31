@@ -1,6 +1,6 @@
 {
  "schema": 3,
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "release_tag": "mainpipe-assets-v1",
  "devices": [
   {
@@ -252,6 +252,906 @@
         "Root manager: KernelSU v3.3.2 (tiann/KernelSU) \u2014 pair with your KernelSU-patched init_boot"
        ],
        "note": "Stock GKI kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot (LKM module for this KMI is in the rooter vault)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SM-S928B",
+   "name": "Samsung Galaxy S24 Ultra",
+   "codename": "e3q",
+   "verification": "mined",
+   "firmwares": [
+    {
+     "id": "S928BXXS6EZL1",
+     "label": "Android 17 (S928BXXS6EZL1)",
+     "android": "17",
+     "kernel": "6.1.162-android14-11",
+     "recoveries": [],
+     "nethunters": [],
+     "extras": [],
+     "managers": [
+      {
+       "id": "kernelsu-next",
+       "label": "KernelSU-Next v3.4.2",
+       "asset": "SM-S928B_S928BXXS6EZL1_stock.img",
+       "asset_sha256": "57501919304e21dc20c9b173bae6211da8cd5856d2b461e31c4baf52b2239411",
+       "kernel_label": "Stock GKI 6.1.162-android14-11 (pair with BootPatcher init_boot)",
+       "kernel_string": "S928B GKI 6.1.162-android14-11 stock kernel for KernelSU-Next v3.4.2 - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.1.162-android14-11 from S928BXXS6EZL1",
+        "Root manager: KernelSU-Next (pair with BootPatcher-patched init_boot + kernelsu.ko 6.1.162-android14-11)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.1.162-android14-11 kernel packaged for KernelSU-Next. Root comes from the BootPatcher-patched init_boot + kernelsu.ko."
+      },
+      {
+       "id": "magisk",
+       "label": "Magisk",
+       "asset": "SM-S928B_S928BXXS6EZL1_stock.img",
+       "asset_sha256": "57501919304e21dc20c9b173bae6211da8cd5856d2b461e31c4baf52b2239411",
+       "kernel_label": "Stock GKI 6.1.162-android14-11 (built for Magisk)",
+       "kernel_string": "S928B GKI 6.1.162-android14-11 stock kernel for Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.1.162-android14-11 from S928BXXS6EZL1",
+        "Root manager: Magisk (pair with your Magisk-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.1.162-android14-11 kernel packaged for Magisk. Root is applied by your Magisk-patched init_boot."
+      },
+      {
+       "id": "kitsune",
+       "label": "Kitsune Magisk",
+       "asset": "SM-S928B_S928BXXS6EZL1_stock.img",
+       "asset_sha256": "57501919304e21dc20c9b173bae6211da8cd5856d2b461e31c4baf52b2239411",
+       "kernel_label": "Stock GKI 6.1.162-android14-11 (built for Kitsune Magisk)",
+       "kernel_string": "S928B GKI 6.1.162-android14-11 stock kernel for Kitsune Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.1.162-android14-11 from S928BXXS6EZL1",
+        "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.1.162-android14-11 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+      },
+      {
+       "id": "kernelsu",
+       "label": "KernelSU",
+       "asset": "SM-S928B_S928BXXS6EZL1_stock.img",
+       "asset_sha256": "57501919304e21dc20c9b173bae6211da8cd5856d2b461e31c4baf52b2239411",
+       "kernel_label": "Stock GKI 6.1.162-android14-11 (built for KernelSU)",
+       "kernel_string": "S928B GKI 6.1.162-android14-11 stock kernel for KernelSU - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.1.162-android14-11 from S928BXXS6EZL1",
+        "Root manager: KernelSU (pair with your KernelSU-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.1.162-android14-11 kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SM-F741B",
+   "name": "Samsung Galaxy Z Flip6",
+   "codename": "b6q",
+   "verification": "mined",
+   "firmwares": [
+    {
+     "id": "F741BXXS4EZL1",
+     "label": "Android 17 (F741BXXS4EZL1)",
+     "android": "17",
+     "kernel": "6.1.162-android14-11",
+     "recoveries": [],
+     "nethunters": [],
+     "extras": [],
+     "managers": [
+      {
+       "id": "kernelsu-next",
+       "label": "KernelSU-Next v3.4.2",
+       "asset": "SM-F741B_F741BXXS4EZL1_stock.img",
+       "asset_sha256": "2379d1c6634fbca7abaa8429c124e38d19b3463f5946a5f70fbd30fe48b897a5",
+       "kernel_label": "Stock GKI 6.1.162-android14-11 (pair with BootPatcher init_boot)",
+       "kernel_string": "F741B GKI 6.1.162-android14-11 stock kernel for KernelSU-Next v3.4.2 - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.1.162-android14-11 from F741BXXS4EZL1",
+        "Root manager: KernelSU-Next (pair with BootPatcher-patched init_boot + kernelsu.ko 6.1.162-android14-11)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.1.162-android14-11 kernel packaged for KernelSU-Next. Root comes from the BootPatcher-patched init_boot + kernelsu.ko."
+      },
+      {
+       "id": "magisk",
+       "label": "Magisk",
+       "asset": "SM-F741B_F741BXXS4EZL1_stock.img",
+       "asset_sha256": "2379d1c6634fbca7abaa8429c124e38d19b3463f5946a5f70fbd30fe48b897a5",
+       "kernel_label": "Stock GKI 6.1.162-android14-11 (built for Magisk)",
+       "kernel_string": "F741B GKI 6.1.162-android14-11 stock kernel for Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.1.162-android14-11 from F741BXXS4EZL1",
+        "Root manager: Magisk (pair with your Magisk-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.1.162-android14-11 kernel packaged for Magisk. Root is applied by your Magisk-patched init_boot."
+      },
+      {
+       "id": "kitsune",
+       "label": "Kitsune Magisk",
+       "asset": "SM-F741B_F741BXXS4EZL1_stock.img",
+       "asset_sha256": "2379d1c6634fbca7abaa8429c124e38d19b3463f5946a5f70fbd30fe48b897a5",
+       "kernel_label": "Stock GKI 6.1.162-android14-11 (built for Kitsune Magisk)",
+       "kernel_string": "F741B GKI 6.1.162-android14-11 stock kernel for Kitsune Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.1.162-android14-11 from F741BXXS4EZL1",
+        "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.1.162-android14-11 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+      },
+      {
+       "id": "kernelsu",
+       "label": "KernelSU",
+       "asset": "SM-F741B_F741BXXS4EZL1_stock.img",
+       "asset_sha256": "2379d1c6634fbca7abaa8429c124e38d19b3463f5946a5f70fbd30fe48b897a5",
+       "kernel_label": "Stock GKI 6.1.162-android14-11 (built for KernelSU)",
+       "kernel_string": "F741B GKI 6.1.162-android14-11 stock kernel for KernelSU - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.1.162-android14-11 from F741BXXS4EZL1",
+        "Root manager: KernelSU (pair with your KernelSU-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.1.162-android14-11 kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SM-F766B",
+   "name": "Samsung Galaxy Z Flip7",
+   "codename": "b7q",
+   "verification": "mined",
+   "firmwares": [
+    {
+     "id": "F766BXXSFCZL3",
+     "label": "Android 17 (F766BXXSFCZL3)",
+     "android": "17",
+     "kernel": "6.6.127-android15-8",
+     "recoveries": [],
+     "nethunters": [],
+     "extras": [],
+     "managers": [
+      {
+       "id": "kernelsu-next",
+       "label": "KernelSU-Next v3.4.2",
+       "asset": "SM-F766B_F766BXXSFCZL3_stock.img",
+       "asset_sha256": "304d280bded9a2e64b735a449a42e292e20441761a031c2499eaa4c9ba683044",
+       "kernel_label": "Stock GKI 6.6.127-android15-8 (pair with BootPatcher init_boot)",
+       "kernel_string": "F766B GKI 6.6.127-android15-8 stock kernel for KernelSU-Next v3.4.2 - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.6.127-android15-8 from F766BXXSFCZL3",
+        "Root manager: KernelSU-Next (pair with BootPatcher-patched init_boot + kernelsu.ko 6.6.127-android15-8)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.6.127-android15-8 kernel packaged for KernelSU-Next. Root comes from the BootPatcher-patched init_boot + kernelsu.ko."
+      },
+      {
+       "id": "magisk",
+       "label": "Magisk",
+       "asset": "SM-F766B_F766BXXSFCZL3_stock.img",
+       "asset_sha256": "304d280bded9a2e64b735a449a42e292e20441761a031c2499eaa4c9ba683044",
+       "kernel_label": "Stock GKI 6.6.127-android15-8 (built for Magisk)",
+       "kernel_string": "F766B GKI 6.6.127-android15-8 stock kernel for Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.6.127-android15-8 from F766BXXSFCZL3",
+        "Root manager: Magisk (pair with your Magisk-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.6.127-android15-8 kernel packaged for Magisk. Root is applied by your Magisk-patched init_boot."
+      },
+      {
+       "id": "kitsune",
+       "label": "Kitsune Magisk",
+       "asset": "SM-F766B_F766BXXSFCZL3_stock.img",
+       "asset_sha256": "304d280bded9a2e64b735a449a42e292e20441761a031c2499eaa4c9ba683044",
+       "kernel_label": "Stock GKI 6.6.127-android15-8 (built for Kitsune Magisk)",
+       "kernel_string": "F766B GKI 6.6.127-android15-8 stock kernel for Kitsune Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.6.127-android15-8 from F766BXXSFCZL3",
+        "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.6.127-android15-8 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+      },
+      {
+       "id": "kernelsu",
+       "label": "KernelSU",
+       "asset": "SM-F766B_F766BXXSFCZL3_stock.img",
+       "asset_sha256": "304d280bded9a2e64b735a449a42e292e20441761a031c2499eaa4c9ba683044",
+       "kernel_label": "Stock GKI 6.6.127-android15-8 (built for KernelSU)",
+       "kernel_string": "F766B GKI 6.6.127-android15-8 stock kernel for KernelSU - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.6.127-android15-8 from F766BXXSFCZL3",
+        "Root manager: KernelSU (pair with your KernelSU-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.6.127-android15-8 kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SM-F936B",
+   "name": "Samsung Galaxy Z Fold4",
+   "codename": "q4q",
+   "verification": "mined",
+   "firmwares": [
+    {
+     "id": "F936BXXSCIZL1",
+     "label": "Android 16 (F936BXXSCIZL1)",
+     "android": "16",
+     "kernel": "5.10.252-android12-9",
+     "recoveries": [],
+     "nethunters": [],
+     "extras": [],
+     "managers": [
+      {
+       "id": "kernelsu-next",
+       "label": "KernelSU-Next v3.4.2",
+       "asset": "SM-F936B_F936BXXSCIZL1_stock.img",
+       "asset_sha256": "a2eb66ac0fd93d789f2a7de9533da1df42a4c81348434bf63db79a08273155a8",
+       "kernel_label": "Stock GKI 5.10.252-android12-9 (pair with BootPatcher init_boot)",
+       "kernel_string": "F936B GKI 5.10.252-android12-9 stock kernel for KernelSU-Next v3.4.2 - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.10.252-android12-9 from F936BXXSCIZL1",
+        "Root manager: KernelSU-Next (pair with BootPatcher-patched init_boot + kernelsu.ko 5.10.252-android12-9)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.10.252-android12-9 kernel packaged for KernelSU-Next. Root comes from the BootPatcher-patched init_boot + kernelsu.ko."
+      },
+      {
+       "id": "magisk",
+       "label": "Magisk",
+       "asset": "SM-F936B_F936BXXSCIZL1_stock.img",
+       "asset_sha256": "a2eb66ac0fd93d789f2a7de9533da1df42a4c81348434bf63db79a08273155a8",
+       "kernel_label": "Stock GKI 5.10.252-android12-9 (built for Magisk)",
+       "kernel_string": "F936B GKI 5.10.252-android12-9 stock kernel for Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.10.252-android12-9 from F936BXXSCIZL1",
+        "Root manager: Magisk (pair with your Magisk-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.10.252-android12-9 kernel packaged for Magisk. Root is applied by your Magisk-patched init_boot."
+      },
+      {
+       "id": "kitsune",
+       "label": "Kitsune Magisk",
+       "asset": "SM-F936B_F936BXXSCIZL1_stock.img",
+       "asset_sha256": "a2eb66ac0fd93d789f2a7de9533da1df42a4c81348434bf63db79a08273155a8",
+       "kernel_label": "Stock GKI 5.10.252-android12-9 (built for Kitsune Magisk)",
+       "kernel_string": "F936B GKI 5.10.252-android12-9 stock kernel for Kitsune Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.10.252-android12-9 from F936BXXSCIZL1",
+        "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.10.252-android12-9 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+      },
+      {
+       "id": "kernelsu",
+       "label": "KernelSU",
+       "asset": "SM-F936B_F936BXXSCIZL1_stock.img",
+       "asset_sha256": "a2eb66ac0fd93d789f2a7de9533da1df42a4c81348434bf63db79a08273155a8",
+       "kernel_label": "Stock GKI 5.10.252-android12-9 (built for KernelSU)",
+       "kernel_string": "F936B GKI 5.10.252-android12-9 stock kernel for KernelSU - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.10.252-android12-9 from F936BXXSCIZL1",
+        "Root manager: KernelSU (pair with your KernelSU-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.10.252-android12-9 kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SM-F946B",
+   "name": "Samsung Galaxy Z Fold5",
+   "codename": "q5q",
+   "verification": "mined",
+   "firmwares": [
+    {
+     "id": "F946BXXS7HZL2",
+     "label": "Android 17 (F946BXXS7HZL2)",
+     "android": "17",
+     "kernel": "5.15.194-android13-8",
+     "recoveries": [],
+     "nethunters": [],
+     "extras": [],
+     "managers": [
+      {
+       "id": "kernelsu-next",
+       "label": "KernelSU-Next v3.4.2",
+       "asset": "SM-F946B_F946BXXS7HZL2_stock.img",
+       "asset_sha256": "f39c907e37eff90728a2af0a882de5f33f5e3a89c83908cb15710c35d91d387e",
+       "kernel_label": "Stock GKI 5.15.194-android13-8 (pair with BootPatcher init_boot)",
+       "kernel_string": "F946B GKI 5.15.194-android13-8 stock kernel for KernelSU-Next v3.4.2 - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.15.194-android13-8 from F946BXXS7HZL2",
+        "Root manager: KernelSU-Next (pair with BootPatcher-patched init_boot + kernelsu.ko 5.15.194-android13-8)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.15.194-android13-8 kernel packaged for KernelSU-Next. Root comes from the BootPatcher-patched init_boot + kernelsu.ko."
+      },
+      {
+       "id": "magisk",
+       "label": "Magisk",
+       "asset": "SM-F946B_F946BXXS7HZL2_stock.img",
+       "asset_sha256": "f39c907e37eff90728a2af0a882de5f33f5e3a89c83908cb15710c35d91d387e",
+       "kernel_label": "Stock GKI 5.15.194-android13-8 (built for Magisk)",
+       "kernel_string": "F946B GKI 5.15.194-android13-8 stock kernel for Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.15.194-android13-8 from F946BXXS7HZL2",
+        "Root manager: Magisk (pair with your Magisk-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.15.194-android13-8 kernel packaged for Magisk. Root is applied by your Magisk-patched init_boot."
+      },
+      {
+       "id": "kitsune",
+       "label": "Kitsune Magisk",
+       "asset": "SM-F946B_F946BXXS7HZL2_stock.img",
+       "asset_sha256": "f39c907e37eff90728a2af0a882de5f33f5e3a89c83908cb15710c35d91d387e",
+       "kernel_label": "Stock GKI 5.15.194-android13-8 (built for Kitsune Magisk)",
+       "kernel_string": "F946B GKI 5.15.194-android13-8 stock kernel for Kitsune Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.15.194-android13-8 from F946BXXS7HZL2",
+        "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.15.194-android13-8 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+      },
+      {
+       "id": "kernelsu",
+       "label": "KernelSU",
+       "asset": "SM-F946B_F946BXXS7HZL2_stock.img",
+       "asset_sha256": "f39c907e37eff90728a2af0a882de5f33f5e3a89c83908cb15710c35d91d387e",
+       "kernel_label": "Stock GKI 5.15.194-android13-8 (built for KernelSU)",
+       "kernel_string": "F946B GKI 5.15.194-android13-8 stock kernel for KernelSU - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.15.194-android13-8 from F946BXXS7HZL2",
+        "Root manager: KernelSU (pair with your KernelSU-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.15.194-android13-8 kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SM-F966B",
+   "name": "Samsung Galaxy Z Fold7",
+   "codename": "q7q",
+   "verification": "mined",
+   "firmwares": [
+    {
+     "id": "F966BXXSFCZL4",
+     "label": "Android 17 (F966BXXSFCZL4)",
+     "android": "17",
+     "kernel": "6.6.127-android15-8",
+     "recoveries": [],
+     "nethunters": [],
+     "extras": [],
+     "managers": [
+      {
+       "id": "kernelsu-next",
+       "label": "KernelSU-Next v3.4.2",
+       "asset": "SM-F966B_F966BXXSFCZL4_stock.img",
+       "asset_sha256": "6d4cde98ba6ee6e16adff347f76b7df44c4a972e15b00c2cb246dc5962baaa1c",
+       "kernel_label": "Stock GKI 6.6.127-android15-8 (pair with BootPatcher init_boot)",
+       "kernel_string": "F966B GKI 6.6.127-android15-8 stock kernel for KernelSU-Next v3.4.2 - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.6.127-android15-8 from F966BXXSFCZL4",
+        "Root manager: KernelSU-Next (pair with BootPatcher-patched init_boot + kernelsu.ko 6.6.127-android15-8)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.6.127-android15-8 kernel packaged for KernelSU-Next. Root comes from the BootPatcher-patched init_boot + kernelsu.ko."
+      },
+      {
+       "id": "magisk",
+       "label": "Magisk",
+       "asset": "SM-F966B_F966BXXSFCZL4_stock.img",
+       "asset_sha256": "6d4cde98ba6ee6e16adff347f76b7df44c4a972e15b00c2cb246dc5962baaa1c",
+       "kernel_label": "Stock GKI 6.6.127-android15-8 (built for Magisk)",
+       "kernel_string": "F966B GKI 6.6.127-android15-8 stock kernel for Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.6.127-android15-8 from F966BXXSFCZL4",
+        "Root manager: Magisk (pair with your Magisk-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.6.127-android15-8 kernel packaged for Magisk. Root is applied by your Magisk-patched init_boot."
+      },
+      {
+       "id": "kitsune",
+       "label": "Kitsune Magisk",
+       "asset": "SM-F966B_F966BXXSFCZL4_stock.img",
+       "asset_sha256": "6d4cde98ba6ee6e16adff347f76b7df44c4a972e15b00c2cb246dc5962baaa1c",
+       "kernel_label": "Stock GKI 6.6.127-android15-8 (built for Kitsune Magisk)",
+       "kernel_string": "F966B GKI 6.6.127-android15-8 stock kernel for Kitsune Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.6.127-android15-8 from F966BXXSFCZL4",
+        "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.6.127-android15-8 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+      },
+      {
+       "id": "kernelsu",
+       "label": "KernelSU",
+       "asset": "SM-F966B_F966BXXSFCZL4_stock.img",
+       "asset_sha256": "6d4cde98ba6ee6e16adff347f76b7df44c4a972e15b00c2cb246dc5962baaa1c",
+       "kernel_label": "Stock GKI 6.6.127-android15-8 (built for KernelSU)",
+       "kernel_string": "F966B GKI 6.6.127-android15-8 stock kernel for KernelSU - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.6.127-android15-8 from F966BXXSFCZL4",
+        "Root manager: KernelSU (pair with your KernelSU-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.6.127-android15-8 kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SM-S908B",
+   "name": "Samsung Galaxy S22 Ultra",
+   "codename": "b0q",
+   "verification": "mined",
+   "firmwares": [
+    {
+     "id": "S908BXXSPGZK3",
+     "label": "Android 16 (S908BXXSPGZK3)",
+     "android": "16",
+     "kernel": "5.10.237-android12-9",
+     "recoveries": [],
+     "nethunters": [],
+     "extras": [],
+     "managers": [
+      {
+       "id": "kernelsu-next",
+       "label": "KernelSU-Next v3.4.2",
+       "asset": "SM-S908B_S908BXXSPGZK3_stock.img",
+       "asset_sha256": "2bf25afd7ff8615897655e9893e1f307b08fabe8f4a75d26819dee5af69f5e01",
+       "kernel_label": "Stock GKI 5.10.237-android12-9 (pair with BootPatcher init_boot)",
+       "kernel_string": "S908B GKI 5.10.237-android12-9 stock kernel for KernelSU-Next v3.4.2 - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.10.237-android12-9 from S908BXXSPGZK3",
+        "Root manager: KernelSU-Next (pair with BootPatcher-patched init_boot + kernelsu.ko 5.10.237-android12-9)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.10.237-android12-9 kernel packaged for KernelSU-Next. Root comes from the BootPatcher-patched init_boot + kernelsu.ko."
+      },
+      {
+       "id": "magisk",
+       "label": "Magisk",
+       "asset": "SM-S908B_S908BXXSPGZK3_stock.img",
+       "asset_sha256": "2bf25afd7ff8615897655e9893e1f307b08fabe8f4a75d26819dee5af69f5e01",
+       "kernel_label": "Stock GKI 5.10.237-android12-9 (built for Magisk)",
+       "kernel_string": "S908B GKI 5.10.237-android12-9 stock kernel for Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.10.237-android12-9 from S908BXXSPGZK3",
+        "Root manager: Magisk (pair with your Magisk-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.10.237-android12-9 kernel packaged for Magisk. Root is applied by your Magisk-patched init_boot."
+      },
+      {
+       "id": "kitsune",
+       "label": "Kitsune Magisk",
+       "asset": "SM-S908B_S908BXXSPGZK3_stock.img",
+       "asset_sha256": "2bf25afd7ff8615897655e9893e1f307b08fabe8f4a75d26819dee5af69f5e01",
+       "kernel_label": "Stock GKI 5.10.237-android12-9 (built for Kitsune Magisk)",
+       "kernel_string": "S908B GKI 5.10.237-android12-9 stock kernel for Kitsune Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.10.237-android12-9 from S908BXXSPGZK3",
+        "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.10.237-android12-9 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+      },
+      {
+       "id": "kernelsu",
+       "label": "KernelSU",
+       "asset": "SM-S908B_S908BXXSPGZK3_stock.img",
+       "asset_sha256": "2bf25afd7ff8615897655e9893e1f307b08fabe8f4a75d26819dee5af69f5e01",
+       "kernel_label": "Stock GKI 5.10.237-android12-9 (built for KernelSU)",
+       "kernel_string": "S908B GKI 5.10.237-android12-9 stock kernel for KernelSU - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.10.237-android12-9 from S908BXXSPGZK3",
+        "Root manager: KernelSU (pair with your KernelSU-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.10.237-android12-9 kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SM-S911B",
+   "name": "Samsung Galaxy S23",
+   "codename": "dm1q",
+   "verification": "mined",
+   "firmwares": [
+    {
+     "id": "S911BXXSAGZL3",
+     "label": "Android 17 (S911BXXSAGZL3)",
+     "android": "17",
+     "kernel": "5.15.197-android13-8",
+     "recoveries": [],
+     "nethunters": [],
+     "extras": [],
+     "managers": [
+      {
+       "id": "kernelsu-next",
+       "label": "KernelSU-Next v3.4.2",
+       "asset": "SM-S911B_S911BXXSAGZL3_stock.img",
+       "asset_sha256": "e7b2cbe86b8a99eeb85eb7abbe5f6c0230f5aafee354d8fd6e6737715e3ccd07",
+       "kernel_label": "Stock GKI 5.15.197-android13-8 (pair with BootPatcher init_boot)",
+       "kernel_string": "S911B GKI 5.15.197-android13-8 stock kernel for KernelSU-Next v3.4.2 - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.15.197-android13-8 from S911BXXSAGZL3",
+        "Root manager: KernelSU-Next (pair with BootPatcher-patched init_boot + kernelsu.ko 5.15.197-android13-8)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.15.197-android13-8 kernel packaged for KernelSU-Next. Root comes from the BootPatcher-patched init_boot + kernelsu.ko."
+      },
+      {
+       "id": "magisk",
+       "label": "Magisk",
+       "asset": "SM-S911B_S911BXXSAGZL3_stock.img",
+       "asset_sha256": "e7b2cbe86b8a99eeb85eb7abbe5f6c0230f5aafee354d8fd6e6737715e3ccd07",
+       "kernel_label": "Stock GKI 5.15.197-android13-8 (built for Magisk)",
+       "kernel_string": "S911B GKI 5.15.197-android13-8 stock kernel for Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.15.197-android13-8 from S911BXXSAGZL3",
+        "Root manager: Magisk (pair with your Magisk-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.15.197-android13-8 kernel packaged for Magisk. Root is applied by your Magisk-patched init_boot."
+      },
+      {
+       "id": "kitsune",
+       "label": "Kitsune Magisk",
+       "asset": "SM-S911B_S911BXXSAGZL3_stock.img",
+       "asset_sha256": "e7b2cbe86b8a99eeb85eb7abbe5f6c0230f5aafee354d8fd6e6737715e3ccd07",
+       "kernel_label": "Stock GKI 5.15.197-android13-8 (built for Kitsune Magisk)",
+       "kernel_string": "S911B GKI 5.15.197-android13-8 stock kernel for Kitsune Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.15.197-android13-8 from S911BXXSAGZL3",
+        "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.15.197-android13-8 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+      },
+      {
+       "id": "kernelsu",
+       "label": "KernelSU",
+       "asset": "SM-S911B_S911BXXSAGZL3_stock.img",
+       "asset_sha256": "e7b2cbe86b8a99eeb85eb7abbe5f6c0230f5aafee354d8fd6e6737715e3ccd07",
+       "kernel_label": "Stock GKI 5.15.197-android13-8 (built for KernelSU)",
+       "kernel_string": "S911B GKI 5.15.197-android13-8 stock kernel for KernelSU - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.15.197-android13-8 from S911BXXSAGZL3",
+        "Root manager: KernelSU (pair with your KernelSU-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.15.197-android13-8 kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SM-S918B",
+   "name": "Samsung Galaxy S23 Ultra",
+   "codename": "dm3q",
+   "verification": "mined",
+   "firmwares": [
+    {
+     "id": "S918BXXSAGZL3",
+     "label": "Android 17 (S918BXXSAGZL3)",
+     "android": "17",
+     "kernel": "5.15.197-android13-8",
+     "recoveries": [],
+     "nethunters": [],
+     "extras": [],
+     "managers": [
+      {
+       "id": "kernelsu-next",
+       "label": "KernelSU-Next v3.4.2",
+       "asset": "SM-S918B_S918BXXSAGZL3_stock.img",
+       "asset_sha256": "4491cfdc979df458db43047fb89c61d6f6df4bb1e75b98dc203fa1930ae1330c",
+       "kernel_label": "Stock GKI 5.15.197-android13-8 (pair with BootPatcher init_boot)",
+       "kernel_string": "S918B GKI 5.15.197-android13-8 stock kernel for KernelSU-Next v3.4.2 - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.15.197-android13-8 from S918BXXSAGZL3",
+        "Root manager: KernelSU-Next (pair with BootPatcher-patched init_boot + kernelsu.ko 5.15.197-android13-8)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.15.197-android13-8 kernel packaged for KernelSU-Next. Root comes from the BootPatcher-patched init_boot + kernelsu.ko."
+      },
+      {
+       "id": "magisk",
+       "label": "Magisk",
+       "asset": "SM-S918B_S918BXXSAGZL3_stock.img",
+       "asset_sha256": "4491cfdc979df458db43047fb89c61d6f6df4bb1e75b98dc203fa1930ae1330c",
+       "kernel_label": "Stock GKI 5.15.197-android13-8 (built for Magisk)",
+       "kernel_string": "S918B GKI 5.15.197-android13-8 stock kernel for Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.15.197-android13-8 from S918BXXSAGZL3",
+        "Root manager: Magisk (pair with your Magisk-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.15.197-android13-8 kernel packaged for Magisk. Root is applied by your Magisk-patched init_boot."
+      },
+      {
+       "id": "kitsune",
+       "label": "Kitsune Magisk",
+       "asset": "SM-S918B_S918BXXSAGZL3_stock.img",
+       "asset_sha256": "4491cfdc979df458db43047fb89c61d6f6df4bb1e75b98dc203fa1930ae1330c",
+       "kernel_label": "Stock GKI 5.15.197-android13-8 (built for Kitsune Magisk)",
+       "kernel_string": "S918B GKI 5.15.197-android13-8 stock kernel for Kitsune Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.15.197-android13-8 from S918BXXSAGZL3",
+        "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.15.197-android13-8 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+      },
+      {
+       "id": "kernelsu",
+       "label": "KernelSU",
+       "asset": "SM-S918B_S918BXXSAGZL3_stock.img",
+       "asset_sha256": "4491cfdc979df458db43047fb89c61d6f6df4bb1e75b98dc203fa1930ae1330c",
+       "kernel_label": "Stock GKI 5.15.197-android13-8 (built for KernelSU)",
+       "kernel_string": "S918B GKI 5.15.197-android13-8 stock kernel for KernelSU - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.15.197-android13-8 from S918BXXSAGZL3",
+        "Root manager: KernelSU (pair with your KernelSU-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.15.197-android13-8 kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SM-S931B",
+   "name": "Samsung Galaxy S25",
+   "codename": "pa3q",
+   "verification": "mined",
+   "firmwares": [
+    {
+     "id": "S931BXXSEDZL1",
+     "label": "Android 17 (S931BXXSEDZL1)",
+     "android": "17",
+     "kernel": "6.6.127-android15-8",
+     "recoveries": [],
+     "nethunters": [],
+     "extras": [],
+     "managers": [
+      {
+       "id": "kernelsu-next",
+       "label": "KernelSU-Next v3.4.2",
+       "asset": "SM-S931B_S931BXXSEDZL1_stock.img",
+       "asset_sha256": "a3e104f153e4ce508f5a2c8175eb68aa7b2910ad568bccea8f7d54e98b8f1cb7",
+       "kernel_label": "Stock GKI 6.6.127-android15-8 (pair with BootPatcher init_boot)",
+       "kernel_string": "S931B GKI 6.6.127-android15-8 stock kernel for KernelSU-Next v3.4.2 - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.6.127-android15-8 from S931BXXSEDZL1",
+        "Root manager: KernelSU-Next (pair with BootPatcher-patched init_boot + kernelsu.ko 6.6.127-android15-8)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.6.127-android15-8 kernel packaged for KernelSU-Next. Root comes from the BootPatcher-patched init_boot + kernelsu.ko."
+      },
+      {
+       "id": "magisk",
+       "label": "Magisk",
+       "asset": "SM-S931B_S931BXXSEDZL1_stock.img",
+       "asset_sha256": "a3e104f153e4ce508f5a2c8175eb68aa7b2910ad568bccea8f7d54e98b8f1cb7",
+       "kernel_label": "Stock GKI 6.6.127-android15-8 (built for Magisk)",
+       "kernel_string": "S931B GKI 6.6.127-android15-8 stock kernel for Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.6.127-android15-8 from S931BXXSEDZL1",
+        "Root manager: Magisk (pair with your Magisk-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.6.127-android15-8 kernel packaged for Magisk. Root is applied by your Magisk-patched init_boot."
+      },
+      {
+       "id": "kitsune",
+       "label": "Kitsune Magisk",
+       "asset": "SM-S931B_S931BXXSEDZL1_stock.img",
+       "asset_sha256": "a3e104f153e4ce508f5a2c8175eb68aa7b2910ad568bccea8f7d54e98b8f1cb7",
+       "kernel_label": "Stock GKI 6.6.127-android15-8 (built for Kitsune Magisk)",
+       "kernel_string": "S931B GKI 6.6.127-android15-8 stock kernel for Kitsune Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.6.127-android15-8 from S931BXXSEDZL1",
+        "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.6.127-android15-8 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+      },
+      {
+       "id": "kernelsu",
+       "label": "KernelSU",
+       "asset": "SM-S931B_S931BXXSEDZL1_stock.img",
+       "asset_sha256": "a3e104f153e4ce508f5a2c8175eb68aa7b2910ad568bccea8f7d54e98b8f1cb7",
+       "kernel_label": "Stock GKI 6.6.127-android15-8 (built for KernelSU)",
+       "kernel_string": "S931B GKI 6.6.127-android15-8 stock kernel for KernelSU - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.6.127-android15-8 from S931BXXSEDZL1",
+        "Root manager: KernelSU (pair with your KernelSU-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.6.127-android15-8 kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SM-S938B",
+   "name": "Samsung Galaxy S25 Ultra",
+   "codename": "pa1q",
+   "verification": "mined",
+   "firmwares": [
+    {
+     "id": "S938BXXSEDZL1",
+     "label": "Android 17 (S938BXXSEDZL1)",
+     "android": "17",
+     "kernel": "6.6.127-android15-8",
+     "recoveries": [],
+     "nethunters": [],
+     "extras": [],
+     "managers": [
+      {
+       "id": "kernelsu-next",
+       "label": "KernelSU-Next v3.4.2",
+       "asset": "SM-S938B_S938BXXSEDZL1_stock.img",
+       "asset_sha256": "b7e0e95573d0130270607c3691d70271cd999fdaed757f3f8b00ec988d733604",
+       "kernel_label": "Stock GKI 6.6.127-android15-8 (pair with BootPatcher init_boot)",
+       "kernel_string": "S938B GKI 6.6.127-android15-8 stock kernel for KernelSU-Next v3.4.2 - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.6.127-android15-8 from S938BXXSEDZL1",
+        "Root manager: KernelSU-Next (pair with BootPatcher-patched init_boot + kernelsu.ko 6.6.127-android15-8)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.6.127-android15-8 kernel packaged for KernelSU-Next. Root comes from the BootPatcher-patched init_boot + kernelsu.ko."
+      },
+      {
+       "id": "magisk",
+       "label": "Magisk",
+       "asset": "SM-S938B_S938BXXSEDZL1_stock.img",
+       "asset_sha256": "b7e0e95573d0130270607c3691d70271cd999fdaed757f3f8b00ec988d733604",
+       "kernel_label": "Stock GKI 6.6.127-android15-8 (built for Magisk)",
+       "kernel_string": "S938B GKI 6.6.127-android15-8 stock kernel for Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.6.127-android15-8 from S938BXXSEDZL1",
+        "Root manager: Magisk (pair with your Magisk-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.6.127-android15-8 kernel packaged for Magisk. Root is applied by your Magisk-patched init_boot."
+      },
+      {
+       "id": "kitsune",
+       "label": "Kitsune Magisk",
+       "asset": "SM-S938B_S938BXXSEDZL1_stock.img",
+       "asset_sha256": "b7e0e95573d0130270607c3691d70271cd999fdaed757f3f8b00ec988d733604",
+       "kernel_label": "Stock GKI 6.6.127-android15-8 (built for Kitsune Magisk)",
+       "kernel_string": "S938B GKI 6.6.127-android15-8 stock kernel for Kitsune Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.6.127-android15-8 from S938BXXSEDZL1",
+        "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.6.127-android15-8 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+      },
+      {
+       "id": "kernelsu",
+       "label": "KernelSU",
+       "asset": "SM-S938B_S938BXXSEDZL1_stock.img",
+       "asset_sha256": "b7e0e95573d0130270607c3691d70271cd999fdaed757f3f8b00ec988d733604",
+       "kernel_label": "Stock GKI 6.6.127-android15-8 (built for KernelSU)",
+       "kernel_string": "S938B GKI 6.6.127-android15-8 stock kernel for KernelSU - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.6.127-android15-8 from S938BXXSEDZL1",
+        "Root manager: KernelSU (pair with your KernelSU-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.6.127-android15-8 kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SM-F731B",
+   "name": "Samsung Galaxy Z Flip5",
+   "codename": "b5q",
+   "verification": "mined",
+   "firmwares": [
+    {
+     "id": "F731BXXS7HZL2",
+     "label": "Android 17 (F731BXXS7HZL2)",
+     "android": "17",
+     "kernel": "5.15.194-android13-8",
+     "recoveries": [],
+     "nethunters": [],
+     "extras": [],
+     "managers": [
+      {
+       "id": "kernelsu-next",
+       "label": "KernelSU-Next v3.4.2",
+       "asset": "SM-F731B_F731BXXS7HZL2_stock.img",
+       "asset_sha256": "c5605bcfe374227f5468f23861c08c3c134f8031f3cafafdb637dabcb40e58c2",
+       "kernel_label": "Stock GKI 5.15.194-android13-8 (pair with BootPatcher init_boot)",
+       "kernel_string": "F731B GKI 5.15.194-android13-8 stock kernel for KernelSU-Next v3.4.2 - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.15.194-android13-8 from F731BXXS7HZL2",
+        "Root manager: KernelSU-Next (pair with BootPatcher-patched init_boot + kernelsu.ko 5.15.194-android13-8)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.15.194-android13-8 kernel packaged for KernelSU-Next. Root comes from the BootPatcher-patched init_boot + kernelsu.ko."
+      },
+      {
+       "id": "magisk",
+       "label": "Magisk",
+       "asset": "SM-F731B_F731BXXS7HZL2_stock.img",
+       "asset_sha256": "c5605bcfe374227f5468f23861c08c3c134f8031f3cafafdb637dabcb40e58c2",
+       "kernel_label": "Stock GKI 5.15.194-android13-8 (built for Magisk)",
+       "kernel_string": "F731B GKI 5.15.194-android13-8 stock kernel for Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.15.194-android13-8 from F731BXXS7HZL2",
+        "Root manager: Magisk (pair with your Magisk-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.15.194-android13-8 kernel packaged for Magisk. Root is applied by your Magisk-patched init_boot."
+      },
+      {
+       "id": "kitsune",
+       "label": "Kitsune Magisk",
+       "asset": "SM-F731B_F731BXXS7HZL2_stock.img",
+       "asset_sha256": "c5605bcfe374227f5468f23861c08c3c134f8031f3cafafdb637dabcb40e58c2",
+       "kernel_label": "Stock GKI 5.15.194-android13-8 (built for Kitsune Magisk)",
+       "kernel_string": "F731B GKI 5.15.194-android13-8 stock kernel for Kitsune Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.15.194-android13-8 from F731BXXS7HZL2",
+        "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.15.194-android13-8 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+      },
+      {
+       "id": "kernelsu",
+       "label": "KernelSU",
+       "asset": "SM-F731B_F731BXXS7HZL2_stock.img",
+       "asset_sha256": "c5605bcfe374227f5468f23861c08c3c134f8031f3cafafdb637dabcb40e58c2",
+       "kernel_label": "Stock GKI 5.15.194-android13-8 (built for KernelSU)",
+       "kernel_string": "F731B GKI 5.15.194-android13-8 stock kernel for KernelSU - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 5.15.194-android13-8 from F731BXXS7HZL2",
+        "Root manager: KernelSU (pair with your KernelSU-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 5.15.194-android13-8 kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot."
       }
      ]
     }

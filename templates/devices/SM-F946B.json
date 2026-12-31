@@ -7,9 +7,11 @@
  "codename_verified": false,
  "platform": "Snapdragon 8 Gen 2 (SM8550)",
  "kmi": "6.1",
- "status": "template",
+ "status": "mined",
  "verified_on_device": false,
- "firmwares_in_catalog": [],
+ "firmwares_in_catalog": [
+  "F946BXXS7HZL2"
+ ],
  "fus_latest": {
   "region": "EUX",
   "version": "F946BXXS7HZL2",
@@ -17,6 +19,16 @@
   "bundle_size": "17,229,976,128 B",
   "ap_filename": "AP_F946BXXS7HZL2_F946BXXS7HZL2_MQB118110283_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5"
  },
- "notes": "Template from FUS latest firmware metadata (SM-F946B EUX F946BXXS7HZL2). Mine the AP boot/init_boot kernel Image, verify on hardware, then register a catalogue entry.",
- "source": "FUS info via crucible fusdl.py 2026-12-31"
+ "notes": "Kernel Image mined from official F946BXXS7HZL2 firmware and pinned in catalog.json; hardware flash verification is still pending.",
+ "source": "FUS info via crucible fusdl.py 2026-12-31",
+ "mined": {
+  "firmware": "F946BXXS7HZL2",
+  "kernel": "5.15.194-android13-8",
+  "android": "17",
+  "image_sha256": "f39c907e37eff90728a2af0a882de5f33f5e3a89c83908cb15710c35d91d387e",
+  "image_size": 46860800,
+  "asset": "SM-F946B_F946BXXS7HZL2_stock.img",
+  "source": {},
+  "hardware_verified": false
+ }
 }

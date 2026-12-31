@@ -224,16 +224,17 @@ if [ -f "$AKHOME/recovery.img" ]; then
     elif [ "$rec_part_size" -gt 0 ] && [ "$rec_img_size" -gt "$rec_part_size" ]; then
       ui_print "recovery.img is larger than the recovery partition - not flashed."
     else
-      mkdir -p /sdcard/Download/f956b-backup 2>/dev/null
-      if dd if="$rec_target" of=/sdcard/Download/f956b-backup/recovery-preflash.img bs=1048576 2>/dev/null; then
-        ui_print "Backed up current recovery to /sdcard/Download/f956b-backup/recovery-preflash.img"
+      mkdir -p /sdcard/Download/unbolt-backup 2>/dev/null
+      if [ -d /sdcard/Download/unbolt-backup ] && dd if="$rec_target" of=/sdcard/Download/unbolt-backup/recovery-preflash.img bs=1048576 2>/dev/null; then
+        ui_print "Backed up current recovery to /sdcard/Download/unbolt-backup/recovery-preflash.img"
       else
-        ui_print "Warning: could not back up the current recovery."
+        ui_print "Could not back up the current recovery - recovery.img was NOT flashed."
+        rec_target=""
       fi
-      if dd if="$AKHOME/recovery.img" of="$rec_target" bs=1048576 2>/dev/null; then
+      if [ -n "$rec_target" ] && dd if="$AKHOME/recovery.img" of="$rec_target" bs=1048576 2>/dev/null; then
         sync
         ui_print "Recovery flashed: %s"
-      else
+      elif [ -n "$rec_target" ]; then
         ui_print "Recovery flash failed - kernel install already completed."
       fi
     fi
@@ -532,7 +533,7 @@ def cmd_build(args):
             "  1. Flash this zip in Unbolt Recovery/TWRP or your kernel flasher (Unbolt Manager).",
             "  2. The script checks device codename, Android version and the firmware build/bootloader first.",
             "  3. If recovery.img is included it is written to the recovery partition only on an",
-            "     unlocked bootloader; the old recovery is backed up to /sdcard/Download/f956b-backup/.",
+            "     unlocked bootloader; the old recovery is backed up to /sdcard/Download/unbolt-backup/.",
             "  4. Each root module in modules/ is installed through KernelSU-Next/Magisk when this",
             "     zip is flashed from booted Android. From recovery it is staged to",
             "     /sdcard/Download/Mainpipe/ for installation in your root manager after boot.",

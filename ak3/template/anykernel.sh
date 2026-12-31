@@ -59,9 +59,16 @@ ui_print "AnyKernel3: osm0sis @ xda-developers (BSD-licensed AK3 scripts)"
 ui_print " "
 $gki_supported || abort "  -> Non-GKI device, abort."
 
-# pre-flash backup of the working boot image
-ui_print "Backing up current boot to /sdcard/Download/f956b-backup/boot-preflash.img"
-dd if=/dev/block/by-name/boot of=/sdcard/Download/f956b-backup/boot-preflash.img bs=1048576 2>/dev/null || true
+# pre-flash backup of the working boot image (slot-aware, generic for every Samsung device)
+bk_slot=$(getprop ro.boot.slot_suffix 2>/dev/null)
+bk_dev="/dev/block/by-name/boot${bk_slot}"
+[ -e "$bk_dev" ] || bk_dev="/dev/block/by-name/boot"
+bk_dir="/sdcard/Download/unbolt-backup"
+mkdir -p "$bk_dir" 2>/dev/null
+ui_print "Backing up current boot to $bk_dir/boot-preflash.img"
+if ! dd if="$bk_dev" of="$bk_dir/boot-preflash.img" bs=1048576 2>/dev/null; then
+  abort "Could not back up the current boot image ($bk_dev) - nothing was flashed."
+fi
 
 # boot install
 split_boot
