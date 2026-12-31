@@ -175,3 +175,25 @@ Kitsune Magisk (community continuation) and APatch 11307. SukiSU-Ultra and ReSuk
 unavailable from HTML fallback at the 2026-12-31 grab (api.github.com DNS was down).
 Classic KernelSU v3.3.2 is also added as a `kernelsu` manager option in `catalog.json`
 for both SM-F956B firmwares (stock kernel Image; pair with a KernelSU-patched init_boot).
+
+### GitHub workshop: build from an issue, see package contents, download prebuilts
+
+The **Build an AnyKernel3 package** issue form (`.github/ISSUE_TEMPLATE/build-request.yml`,
+label `build-request`) lets anyone request a package without running a workflow manually:
+
+1. Open **Issues → New issue → Build an AnyKernel3 package**, pick phone, firmware, root method,
+   recovery, NetHunter and optional modules, tick the confirmation box, submit.
+2. `.github/workflows/build-request.yml` parses the form with `scripts/issue_build_request.py`
+   and validates every value against `catalog.json` (unknown device/firmware/manager, modules not
+   pinned for that firmware, or Recovery/NetHunter not available for that firmware are rejected
+   with a comment on the issue).
+3. A valid request resolves assets from release `mainpipe-assets-v1`, compiles the AnyKernel3 zip
+   with `scripts/ak3.py build`, lists every file with size and SHA-256 via
+   `scripts/package_contents.py`, posts the package contents on the issue, and uploads the zip +
+   `meta.json` + `contents.json` as the `mainpipe-ak3-<request_id>` workflow artifact.
+4. Editing the issue re-runs the validation/build.
+
+Prebuilt full-stack Fold 6 packages live on the **`mainpipe-prebuilt-v1`** GitHub release of
+`plomens/mainpipe` (zipped AnyKernel3 packages with firmware guards, Unbolt Recovery, NetHunter
+and modules, each with its SHA-256). The Unbolt Factory page links to both the issue form and the
+prebuilt release.

@@ -241,6 +241,8 @@ def main():
     ap.add_argument("--out-dir", default="")
     ap.add_argument("--manager", default="kernelsu-next")
     ap.add_argument("--chunk-mb", type=int, default=32)
+    ap.add_argument("--accept-unbadged-gki", action="store_true",
+                    help="accept a generic GKI Image whose Linux version has no device build id when the kernel build date matches the official FUS firmware filename date")
     args = ap.parse_args()
 
     global key_global
@@ -298,20 +300,31 @@ def main():
     rc = subprocess.run(cmd).returncode
     if rc != 0:
         die("mine_kernel failed rc=%s" % rc)
-    # verifier: kernel Image must mention the firmware build id
+    # verifier: kernel Image must mention the firmware build id, or be an
+    # unbadged generic GKI build whose compile date matches the FUS file date
     image = out / "Image"
     if image.is_file():
         raw = image.read_bytes()
-        m = re.search(rb"Linux version ([\x20-\x7e]{5,220})", raw)
+        m = re.search(rb"Linux version ([\x20-\x7e]{5,600})", raw)
         first = ("Linux version " + m.group(1).decode("ascii", "replace")) if m else ""
+        identity = "firmware-build-id"
         if fw not in first and fw.encode() not in raw:
-            die("mined Image Linux version does not name firmware %s: %r" % (fw, first[:120]))
+            unbadged = re.match(r"Linux version \d+\.\d+\.\d+-android\d+-\d+ \(build-user@build-host\)", first)
+            km = re.search(r"#\d+ SMP PREEMPT [A-Z][a-z]{2} +([A-Z][a-z]{2}) +(\d{1,2}) [0-9:]+ UTC (\d{4})", first)
+            fm = re.search(r"_(20\d{6})\d+_[a-z0-9]+_fac\.zip", info.get("filename", ""))
+            months = {m: "%02d" % (i + 1) for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
+            date_ok = bool(km and fm and fm.group(1) == (km.group(3) + months.get(km.group(1), "00") + "%02d" % int(km.group(2))))
+            if not (args.accept_unbadged_gki and unbadged and date_ok):
+                die("mined Image Linux version does not name firmware %s and is not a dated unbadged GKI build: %r" % (fw, first[:120]))
+            identity = "unbadged-gki-fus-date-match"
+            print("accepted unbadged GKI Image: kernel build date matches FUS file date %s" % fm.group(1), flush=True)
         print("verified Image Linux version: " + first[:120], flush=True)
         (out / "mine-source.json").write_text(json.dumps({
             "source": "FUS via Orbit endpoint", "model": args.device, "csc": args.csc,
             "version": info["version"], "fw_ver": fw_ver, "filename": info["filename"],
             "size": size, "ap_name": ap_name, "ap_csize": ap["csize"],
             "ap_usize": ap["usize"], "android": android,
+            "identity": identity,
             "fetchedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         }, indent=1) + "\n")
     return rc

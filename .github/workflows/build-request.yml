@@ -1,0 +1,172 @@
+name: build-request
+run-name: build-request #${{ github.event.issue.number }}
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: build-request-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: contains(github.event.issue.labels.*.name, 'build-request')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Parse and validate issue form
+        id: req
+        run: |
+          set -euo pipefail
+          BODY="${{ github.event.issue.body }}"
+          printf '%s' "$BODY" > /tmp/issue-body.md
+          python3 scripts/issue_build_request.py \
+            --body-file /tmp/issue-body.md \
+            --issue-number "$ISSUE_NUMBER" \
+            --json-out /tmp/request.json \
+            --github-output "$GITHUB_OUTPUT"
+          cat /tmp/request.json
+
+      - name: Comment invalid request and stop
+        if: steps.req.outputs.valid != 'true'
+        run: |
+          set -euo pipefail
+          {
+            echo "### Build request could not be started"
+            echo ""
+            python3 - <<'PY'
+          import json
+          req = json.load(open("/tmp/request.json"))
+          for e in req.get("errors", []):
+              print("- " + e)
+          print("")
+          print("Edit this issue to fix the selection and the workflow will run again, or use the builder on the Unbolt Factory page.")
+          PY
+          } > /tmp/comment.md
+          gh issue comment "$ISSUE_NUMBER" --body-file /tmp/comment.md
+          exit 1
+
+      - name: Download pinned catalogue assets
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/assets
+          python3 scripts/ak3.py resolve \
+            --device "${{ steps.req.outputs.device }}" \
+            --firmware "${{ steps.req.outputs.firmware }}" \
+            --manager "${{ steps.req.outputs.manager }}" \
+            --recovery "${{ steps.req.outputs.recovery }}" \
+            --nethunter "${{ steps.req.outputs.nethunter }}" \
+            --extras "${{ steps.req.outputs.extras }}" \
+            --json-out /tmp/resolved.json --github-output "$GITHUB_OUTPUT"
+          REL_TAG=$(python3 -c 'import json; print(json.load(open("/tmp/resolved.json"))["release_tag"])')
+          python3 - <<'PY' > /tmp/assetlist.txt
+          import json
+          data = json.load(open("/tmp/resolved.json"))
+          for asset in data["download_assets"]:
+              print(asset)
+          PY
+          while IFS= read -r asset; do
+            [ -n "$asset" ] || continue
+            gh release download "$REL_TAG" \
+              --pattern "$asset" --dir /tmp/assets --clobber
+          done < /tmp/assetlist.txt
+          sha256sum /tmp/assets/*
+
+      - name: Compile AnyKernel3 package
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          RESOLVED_REC=$(python3 -c 'import json; print(json.load(open("/tmp/resolved.json")).get("recovery_asset",""))')
+          RESOLVED_NH=$(python3 -c 'import json; print(json.load(open("/tmp/resolved.json")).get("nethunter_asset",""))')
+          KERNEL=$(python3 -c 'import json; print(json.load(open("/tmp/resolved.json"))["kernel_asset"])')
+          FILENAME=$(python3 -c 'import json; print(json.load(open("/tmp/resolved.json"))["filename"])')
+          EXTRA_ARGS=()
+          if [ "${{ steps.req.outputs.recovery }}" = "unbolt" ]; then
+            EXTRA_ARGS+=(--recovery-file "/tmp/assets/$RESOLVED_REC")
+          fi
+          if [ "${{ steps.req.outputs.nethunter }}" = "unbolt" ]; then
+            EXTRA_ARGS+=(--nethunter-file "/tmp/assets/$RESOLVED_NH")
+          fi
+          python3 scripts/ak3.py build \
+            --device "${{ steps.req.outputs.device }}" \
+            --firmware "${{ steps.req.outputs.firmware }}" \
+            --manager "${{ steps.req.outputs.manager }}" \
+            --recovery "${{ steps.req.outputs.recovery }}" \
+            --nethunter "${{ steps.req.outputs.nethunter }}" \
+            --extras "${{ steps.req.outputs.extras }}" --extras-dir /tmp/assets \
+            "${EXTRA_ARGS[@]}" \
+            --image "/tmp/assets/$KERNEL" \
+            --request-id "${{ steps.req.outputs.request_id }}" \
+            --out-zip "dist/$FILENAME" \
+            --meta dist/meta.json
+          cp "dist/$FILENAME" dist/package.zip
+          echo "FILENAME=$FILENAME" >> "$GITHUB_OUTPUT"
+
+      - name: List package contents
+        run: |
+          set -euo pipefail
+          python3 scripts/package_contents.py \
+            --zip dist/package.zip \
+            --meta dist/meta.json --json-out dist/contents.json --md-out /tmp/contents.md
+          ls -lh dist
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mainpipe-ak3-${{ steps.req.outputs.request_id }}
+          path: |
+            dist/meta.json
+            dist/contents.json
+            dist/package.zip
+            dist/${{ steps.req.outputs.filename }}
+
+      - name: Comment package contents on issue
+        if: success()
+        run: |
+          set -euo pipefail
+          {
+            echo "### Package built on GitHub Actions"
+            echo ""
+            echo "- Device: **${{ steps.req.outputs.device_name }}** (\`${{ steps.req.outputs.device }}\`)"
+            echo "- Firmware: \`${{ steps.req.outputs.firmware }}\`"
+            echo "- Root method: \`${{ steps.req.outputs.manager }}\`"
+            echo "- Recovery: \`${{ steps.req.outputs.recovery }}\` · NetHunter: \`${{ steps.req.outputs.nethunter }}\`"
+            [ -n "${{ steps.req.outputs.extras }}" ] && echo "- Modules: \`${{ steps.req.outputs.extras }}\`"
+            echo ""
+            cat /tmp/contents.md
+            echo ""
+            echo "**Download:** open the workflow run linked below and download the artifact \`mainpipe-ak3-${{ steps.req.outputs.request_id }}\`."
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo ""
+            echo "Nothing was flashed by this workflow. Verify the SHA-256 before flashing; backup your boot image first."
+          } > /tmp/comment.md
+          gh issue comment "$ISSUE_NUMBER" --body-file /tmp/comment.md
+
+      - name: Write run summary
+        if: success()
+        run: cat /tmp/contents.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment failure on issue
+        if: failure()
+        run: |
+          set -euo pipefail
+          {
+            echo "### Build failed"
+            echo ""
+            echo "See the workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          } > /tmp/fail.md
+          gh issue comment "$ISSUE_NUMBER" --body-file /tmp/fail.md || true

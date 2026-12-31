@@ -56,7 +56,7 @@ def sha256_file(path):
 
 def kernel_version(image):
     raw = Path(image).read_bytes()
-    m = re.search(rb"Linux version ([\x20-\x7e]{5,220})", raw)
+    m = re.search(rb"Linux version ([\x20-\x7e]{5,600})", raw)
     if not m:
         die("no Linux version string in Image")
     first = "Linux version " + m.group(1).decode("ascii", "replace")
@@ -74,6 +74,8 @@ def main():
     ap.add_argument("--mine-dir", default="")
     ap.add_argument("--upload", action="store_true", help="upload asset to release mainpipe-assets-v1")
     ap.add_argument("--release-tag", default="mainpipe-assets-v1")
+    ap.add_argument("--accept-unbadged-gki", action="store_true",
+                    help="accept a generic GKI Image with no firmware build id when provenance records a FUS date match")
     args = ap.parse_args()
     fw = args.fw
     mine = Path(args.mine_dir) if args.mine_dir else None
@@ -87,8 +89,14 @@ def main():
     if not image.is_file():
         die("missing %s" % image)
     kver, linux_line = kernel_version(image)
+    identity = "firmware-build-id"
     if fw not in linux_line:
-        die("Image Linux version does not name firmware %s" % fw)
+        src = mine / "mine-source.json"
+        msrc = json.loads(src.read_text()) if src.is_file() else {}
+        unbadged = re.match(r"Linux version \d+\.\d+\.\d+-android\d+-\d+ \(build-user@build-host\)", linux_line)
+        if not (args.accept_unbadged_gki and unbadged and msrc.get("identity") == "unbadged-gki-fus-date-match"):
+            die("Image Linux version does not name firmware %s" % fw)
+        identity = "unbadged-gki-fus-date-match"
     src = mine / "mine-source.json"
     msrc = json.loads(src.read_text()) if src.is_file() else {}
     tmpl_path = ROOT / "templates" / "devices" / (args.device + ".json")
@@ -147,10 +155,11 @@ def main():
         "mined": {
             "firmware": fw, "kernel": kver, "android": firmware["android"],
             "image_sha256": sha, "image_size": size,
-            "asset": asset, "source": msrc,
+            "asset": asset, "source": msrc, "identity": identity,
             "hardware_verified": False,
         },
-        "notes": "Kernel Image mined from official %s firmware and pinned in catalog.json; hardware flash verification is still pending." % fw,
+        "notes": ("Kernel Image mined from official %s firmware and pinned in catalog.json; hardware flash verification is still pending." % fw
+                  + (" Linux version has no device build id; accepted because the kernel build date matches the official FUS firmware file date." if identity != "firmware-build-id" else "")),
     })
     tmpl_path.write_text(json.dumps(tmpl, indent=1) + "\n")
     print("registered %s / %s  %s  Image %d B sha256=%s" % (args.device, fw, kver, size, sha))

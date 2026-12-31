@@ -7,9 +7,11 @@
  "codename_verified": false,
  "platform": "Snapdragon 8 Gen 3 (SM8650)",
  "kmi": "6.1",
- "status": "template",
+ "status": "mined",
  "verified_on_device": false,
- "firmwares_in_catalog": [],
+ "firmwares_in_catalog": [
+  "S921BXXSKEZL1"
+ ],
  "fus_latest": {
   "region": "EUX",
   "version": "S921BXXSKEZL1",
@@ -17,6 +19,31 @@
   "bundle_size": "19,067,302,752 B",
   "ap_filename": "AP_S921BXXSKEZL1_S921BXXSKEZL1_MQB118241722_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5"
  },
- "notes": "Template from FUS latest firmware metadata (SM-S921B EUX S921BXXSKEZL1). Mine the AP boot/init_boot kernel Image, verify on hardware, then register a catalogue entry.",
- "source": "FUS info via crucible fusdl.py 2026-12-31"
+ "notes": "Kernel Image mined from official S921BXXSKEZL1 firmware and pinned in catalog.json; hardware flash verification is still pending. Linux version has no device build id; accepted because the kernel build date matches the official FUS firmware file date.",
+ "source": "FUS info via crucible fusdl.py 2026-12-31",
+ "mined": {
+  "firmware": "S921BXXSKEZL1",
+  "kernel": "6.1.162-android14-11",
+  "android": "17",
+  "image_sha256": "9876d969513d23df48b6889e66442a7a2cc2355de6e247817cff480c1f8d1e3f",
+  "image_size": 38832640,
+  "asset": "SM-S921B_S921BXXSKEZL1_stock.img",
+  "source": {
+   "source": "FUS via Orbit endpoint",
+   "model": "SM-S921B",
+   "csc": "EUX",
+   "version": "S921BXXSKEZL1/S921BOXMKEZL1/S921BXXSKEZL1/S921BXXSKEZL1",
+   "fw_ver": "S921BXXSKEZL1/S921BOXMKEZL1/S921BXXSKEZL1/S921BXXSKEZL1",
+   "filename": "SM-S921B_5_20261207193011_2a6772bgjn_fac.zip.enc4",
+   "size": 19067302752,
+   "ap_name": "AP_S921BXXSKEZL1_S921BXXSKEZL1_MQB118241722_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "ap_csize": 18461407540,
+   "ap_usize": 20668805243,
+   "android": "17",
+   "identity": "unbadged-gki-fus-date-match",
+   "fetchedAt": "2026-12-31T15:40:14Z"
+  },
+  "identity": "unbadged-gki-fus-date-match",
+  "hardware_verified": false
+ }
 }

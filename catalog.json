@@ -1156,6 +1156,81 @@
      ]
     }
    ]
+  },
+  {
+   "id": "SM-S921B",
+   "name": "Samsung Galaxy S24",
+   "codename": "e1q",
+   "verification": "mined",
+   "firmwares": [
+    {
+     "id": "S921BXXSKEZL1",
+     "label": "Android 17 (S921BXXSKEZL1)",
+     "android": "17",
+     "kernel": "6.1.162-android14-11",
+     "recoveries": [],
+     "nethunters": [],
+     "extras": [],
+     "managers": [
+      {
+       "id": "kernelsu-next",
+       "label": "KernelSU-Next v3.4.2",
+       "asset": "SM-S921B_S921BXXSKEZL1_stock.img",
+       "asset_sha256": "9876d969513d23df48b6889e66442a7a2cc2355de6e247817cff480c1f8d1e3f",
+       "kernel_label": "Stock GKI 6.1.162-android14-11 (pair with BootPatcher init_boot)",
+       "kernel_string": "S921B GKI 6.1.162-android14-11 stock kernel for KernelSU-Next v3.4.2 - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.1.162-android14-11 from S921BXXSKEZL1",
+        "Root manager: KernelSU-Next (pair with BootPatcher-patched init_boot + kernelsu.ko 6.1.162-android14-11)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.1.162-android14-11 kernel packaged for KernelSU-Next. Root comes from the BootPatcher-patched init_boot + kernelsu.ko."
+      },
+      {
+       "id": "magisk",
+       "label": "Magisk",
+       "asset": "SM-S921B_S921BXXSKEZL1_stock.img",
+       "asset_sha256": "9876d969513d23df48b6889e66442a7a2cc2355de6e247817cff480c1f8d1e3f",
+       "kernel_label": "Stock GKI 6.1.162-android14-11 (built for Magisk)",
+       "kernel_string": "S921B GKI 6.1.162-android14-11 stock kernel for Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.1.162-android14-11 from S921BXXSKEZL1",
+        "Root manager: Magisk (pair with your Magisk-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.1.162-android14-11 kernel packaged for Magisk. Root is applied by your Magisk-patched init_boot."
+      },
+      {
+       "id": "kitsune",
+       "label": "Kitsune Magisk",
+       "asset": "SM-S921B_S921BXXSKEZL1_stock.img",
+       "asset_sha256": "9876d969513d23df48b6889e66442a7a2cc2355de6e247817cff480c1f8d1e3f",
+       "kernel_label": "Stock GKI 6.1.162-android14-11 (built for Kitsune Magisk)",
+       "kernel_string": "S921B GKI 6.1.162-android14-11 stock kernel for Kitsune Magisk - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.1.162-android14-11 from S921BXXSKEZL1",
+        "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.1.162-android14-11 kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot."
+      },
+      {
+       "id": "kernelsu",
+       "label": "KernelSU",
+       "asset": "SM-S921B_S921BXXSKEZL1_stock.img",
+       "asset_sha256": "9876d969513d23df48b6889e66442a7a2cc2355de6e247817cff480c1f8d1e3f",
+       "kernel_label": "Stock GKI 6.1.162-android14-11 (built for KernelSU)",
+       "kernel_string": "S921B GKI 6.1.162-android14-11 stock kernel for KernelSU - Unbolt Mainpipe AnyKernel3 by osm0sis",
+       "credits": [
+        "Kernel: stock GKI 6.1.162-android14-11 from S921BXXSKEZL1",
+        "Root manager: KernelSU (pair with your KernelSU-patched init_boot)",
+        "Packaging: AnyKernel3 by osm0sis @ xda-developers"
+       ],
+       "note": "Stock GKI 6.1.162-android14-11 kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot."
+      }
+     ]
+    }
+   ]
   }
  ]
 }
