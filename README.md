@@ -190,7 +190,7 @@ label `build-request`) lets anyone request a package without running a workflow 
 3. A valid request resolves assets from release `mainpipe-assets-v1`, compiles the AnyKernel3 zip
    with `scripts/ak3.py build`, lists every file with size and SHA-256 via
    `scripts/package_contents.py`, posts the package contents on the issue, and uploads the zip +
-   `meta.json` + `contents.json` as the `mainpipe-ak3-<request_id>` workflow artifact.
+   `meta.json` + `contents.json` as the `Unbolt-Mainpipe-ak3-<request_id>` workflow artifact.
 4. Editing the issue re-runs the validation/build.
 
 Packages are named `Unbolt-Mainpipe-<device>-<firmware>-<manager>[-flags]-ak3.zip` and their

@@ -127,7 +127,7 @@ jobs:
       - name: Upload package artifact
         uses: actions/upload-artifact@v4
         with:
-          name: mainpipe-ak3-${{ steps.req.outputs.request_id }}
+          name: Unbolt-Mainpipe-ak3-${{ steps.req.outputs.request_id }}
           path: |
             dist/meta.json
             dist/contents.json
@@ -149,7 +149,7 @@ jobs:
             echo ""
             cat /tmp/contents.md
             echo ""
-            echo "**Download:** open the workflow run linked below and download the artifact \`mainpipe-ak3-${{ steps.req.outputs.request_id }}\`."
+            echo "**Download:** open the workflow run linked below and download the artifact \`Unbolt-Mainpipe-ak3-${{ steps.req.outputs.request_id }}\`."
             echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             echo ""
             echo "Nothing was flashed by this workflow. Verify the SHA-256 before flashing; backup your boot image first."
