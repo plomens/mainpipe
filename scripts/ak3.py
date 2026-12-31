@@ -115,7 +115,7 @@ def filename_for(device, firmware, manager, has_recovery, has_nethunter, has_ext
     if has_extras:
         suffix += "m"
     mid = ("-" + suffix) if suffix else ""
-    return "mainpipe-%s-%s-%s%s-ak3.zip" % (device, firmware, manager, mid)
+    return "Unbolt-Mainpipe-%s-%s-%s%s-ak3.zip" % (device, firmware, manager, mid)
 
 
 def check_asset(item, kind):

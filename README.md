@@ -193,6 +193,10 @@ label `build-request`) lets anyone request a package without running a workflow 
    `meta.json` + `contents.json` as the `mainpipe-ak3-<request_id>` workflow artifact.
 4. Editing the issue re-runs the validation/build.
 
+Packages are named `Unbolt-Mainpipe-<device>-<firmware>-<manager>[-flags]-ak3.zip` and their
+kernel version string starts with `Unbolt Mainpipe` (for example
+`Unbolt Mainpipe F956B 6.1.124 KSUN v3.4.2 (33355) - AnyKernel3 by osm0sis`).
+
 Prebuilt full-stack Fold 6 packages live on the **`mainpipe-prebuilt-v1`** GitHub release of
 `plomens/mainpipe` (zipped AnyKernel3 packages with firmware guards, Unbolt Recovery, NetHunter
 and modules, each with its SHA-256). The Unbolt Factory page links to both the issue form and the

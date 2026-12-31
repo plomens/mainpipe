@@ -15,25 +15,25 @@ ROOT = Path(__file__).resolve().parent.parent
 MANAGERS = {
     "kernelsu-next": {
         "label": "KernelSU-Next v3.4.2",
-        "kernel_label": "Stock GKI {kver} (pair with BootPatcher init_boot)",
+        "kernel_label": "Unbolt Mainpipe - Stock GKI {kver} (pair with BootPatcher init_boot)",
         "note": "Stock GKI {kver} kernel packaged for KernelSU-Next. Root comes from the BootPatcher-patched init_boot + kernelsu.ko.",
         "credit": "Root manager: KernelSU-Next (pair with BootPatcher-patched init_boot + kernelsu.ko {kver})",
     },
     "magisk": {
         "label": "Magisk",
-        "kernel_label": "Stock GKI {kver} (built for Magisk)",
+        "kernel_label": "Unbolt Mainpipe - Stock GKI {kver} (built for Magisk)",
         "note": "Stock GKI {kver} kernel packaged for Magisk. Root is applied by your Magisk-patched init_boot.",
         "credit": "Root manager: Magisk (pair with your Magisk-patched init_boot)",
     },
     "kitsune": {
         "label": "Kitsune Magisk",
-        "kernel_label": "Stock GKI {kver} (built for Kitsune Magisk)",
+        "kernel_label": "Unbolt Mainpipe - Stock GKI {kver} (built for Kitsune Magisk)",
         "note": "Stock GKI {kver} kernel packaged for Kitsune Magisk. Root is applied by your Kitsune-patched init_boot.",
         "credit": "Root manager: Kitsune Magisk (pair with your Kitsune-patched init_boot)",
     },
     "kernelsu": {
         "label": "KernelSU",
-        "kernel_label": "Stock GKI {kver} (built for KernelSU)",
+        "kernel_label": "Unbolt Mainpipe - Stock GKI {kver} (built for KernelSU)",
         "note": "Stock GKI {kver} kernel packaged for KernelSU. Root is applied by your KernelSU-patched init_boot.",
         "credit": "Root manager: KernelSU (pair with your KernelSU-patched init_boot)",
     },
@@ -120,7 +120,7 @@ def main():
             "asset": asset,
             "asset_sha256": sha,
             "kernel_label": m["kernel_label"].format(kver=kver),
-            "kernel_string": ("%s GKI %s stock kernel for %s - Unbolt Mainpipe AnyKernel3 by osm0sis" % (args.device.replace("SM-", ""), kver, m["label"])),
+            "kernel_string": ("Unbolt Mainpipe %s GKI %s stock kernel for %s - AnyKernel3 by osm0sis" % (args.device.replace("SM-", ""), kver, m["label"])),
             "credits": [
                 "Kernel: stock GKI %s from %s" % (kver, fw),
                 m["credit"].format(kver=kver),
