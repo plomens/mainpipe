@@ -7,9 +7,89 @@
  "codename_verified": true,
  "platform": "Snapdragon 8 Gen 3 (SM8650)",
  "kmi": "6.1-android14-11",
- "status": "verified",
- "verified_on_device": true,
- "firmwares_in_catalog": ["F956BXXU2BYD9", "F956BXXS4DZI1"],
- "notes": "Reference device for the factory. Kernel, recovery, NetHunter and module assets are pinned in catalog.json and verified on the owner phone.",
- "source": "catalog.json"
+ "status": "mined",
+ "verified_on_device": false,
+ "firmwares_in_catalog": [
+  "F956BXXS4DZI1",
+  "F956BXXS4EZJ1",
+  "F956BXXS4EZK4",
+  "F956BXXS4EZL1",
+  "F956BXXU2BYD9",
+  "F956BXXU4EZJC"
+ ],
+ "notes": "Kernel Image mined from official F956BXXU4EZJC firmware and pinned in catalog.json; hardware flash verification is still pending.",
+ "source": "catalog.json",
+ "firmware_history": [
+  {
+   "build": "F956BXXS4EZL1",
+   "version": "F956BXXS4EZL1/F956BOXM4EZL1/F956BXXS4EZL1/F956BXXS4EZL1",
+   "date": "20261204",
+   "filename": "SM-F956B_5_20261204024620_9d1pozgy72_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_F956BXXS4EZL1_F956BXXS4EZL1_MQB118110227_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 25356122656
+  },
+  {
+   "build": "F956BXXS4EZK4",
+   "version": "F956BXXS4EZK4/F956BOXM4EZK4/F956BXXS4EZK4/F956BXXS4EZK4",
+   "date": "20261105",
+   "filename": "SM-F956B_5_20261105231001_lm9sdx690j_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_F956BXXS4EZK4_F956BXXS4EZK4_MQB116994789_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 25356013488
+  },
+  {
+   "build": "F956BXXU4EZJC",
+   "version": "F956BXXU4EZJC/F956BOXM4EZJC/F956BXXU4EZJC/F956BXXU4EZJC",
+   "date": "20261028",
+   "filename": "SM-F956B_5_20261028084141_s8hkwkfs7i_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_F956BXXU4EZJC_F956BXXU4EZJC_MQB116613961_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 25345913600
+  },
+  {
+   "build": "F956BXXS4EZJ1",
+   "version": "F956BXXS4EZJ1/F956BOXM4EZJ1/F956BXXU4EZIH/F956BXXS4EZJ1",
+   "date": "20261013",
+   "filename": "SM-F956B_5_20261013233941_jdku1uelaq_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_F956BXXS4EZJ1_F956BXXS4EZJ1_MQB116005147_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 24240129744
+  },
+  {
+   "build": "F956BXXS4DZI1",
+   "version": "F956BXXS4DZI1/F956BOXM4DZE1/F956BXXS4DZE1/F956BXXS4DZI1",
+   "date": "20260922",
+   "filename": "SM-F956B_4_20260922120950_9yy95vtjm2_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_F956BXXS4DZI1_F956BXXS4DZI1_MQB115152853_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 23181027280
+  }
+ ],
+ "firmware_history_checked": "2027-01-01",
+ "mined": {
+  "firmware": "F956BXXU4EZJC",
+  "kernel": "6.1.162-android14-11",
+  "android": "17",
+  "image_sha256": "13cac58dd9bfbb224d53e5fd406344ec15845ccd1e27ff94a606236ee29d1326",
+  "image_size": 38140416,
+  "asset": "SM-F956B_F956BXXU4EZJC_stock.img",
+  "source": {
+   "source": "FUS via Orbit endpoint",
+   "model": "SM-F956B",
+   "csc": "EUX",
+   "version": "F956BXXU4EZJC/F956BOXM4EZJC/F956BXXU4EZJC/F956BXXU4EZJC",
+   "fw_ver": "F956BXXU4EZJC/F956BOXM4EZJC/F956BXXU4EZJC/F956BXXU4EZJC",
+   "filename": "SM-F956B_5_20261028084141_s8hkwkfs7i_fac.zip.enc4",
+   "size": 25345913600,
+   "ap_name": "AP_F956BXXU4EZJC_F956BXXU4EZJC_MQB116613961_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "ap_csize": 24495080447,
+   "ap_usize": 26819348603,
+   "android": "17",
+   "identity": "firmware-build-id",
+   "fetchedAt": "2026-12-31T20:43:18Z"
+  },
+  "identity": "firmware-build-id",
+  "hardware_verified": false
+ }
 }

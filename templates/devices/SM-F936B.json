@@ -10,6 +10,10 @@
  "status": "mined",
  "verified_on_device": false,
  "firmwares_in_catalog": [
+  "F936BXXSAHYER",
+  "F936BXXSAHYFD",
+  "F936BXXSAHYGB",
+  "F936BXXSAHYI1",
   "F936BXXSCIZL1"
  ],
  "fus_latest": {
@@ -19,29 +23,79 @@
   "bundle_size": "11,276,214,656 B",
   "ap_filename": "AP_F936BXXSCIZL1_F936BXXSCIZL1_MQB118421272_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5"
  },
- "notes": "Kernel Image mined from official F936BXXSCIZL1 firmware and pinned in catalog.json; hardware flash verification is still pending.",
+ "notes": "Kernel Image mined from official F936BXXSAHYER firmware and pinned in catalog.json; hardware flash verification is still pending.",
  "source": "FUS info via crucible fusdl.py 2026-12-31",
  "mined": {
-  "firmware": "F936BXXSCIZL1",
-  "kernel": "5.10.252-android12-9",
-  "android": "16",
-  "image_sha256": "a2eb66ac0fd93d789f2a7de9533da1df42a4c81348434bf63db79a08273155a8",
-  "image_size": 41490944,
-  "asset": "SM-F936B_F936BXXSCIZL1_stock.img",
+  "firmware": "F936BXXSAHYER",
+  "kernel": "5.10.226-android12-9",
+  "android": "15",
+  "image_sha256": "71bc9317bf5f39901b7f4c94e342dda4d9c77d68fc220c831572265195133afb",
+  "image_size": 41419264,
+  "asset": "SM-F936B_F936BXXSAHYER_stock.img",
   "source": {
    "source": "FUS via Orbit endpoint",
    "model": "SM-F936B",
    "csc": "EUX",
-   "version": "F936BXXSCIZL1/F936BOXMCIZK4/F936BXXSCIZK4/F936BXXSCIZL1",
-   "fw_ver": "F936BXXSCIZL1/F936BOXMCIZK4/F936BXXSCIZK4/F936BXXSCIZL1",
-   "filename": "SM-F936B_5_20261211170011_62s69dr6e9_fac.zip.enc4",
-   "size": 11276214656,
-   "ap_name": "AP_F936BXXSCIZL1_F936BXXSCIZL1_MQB118421272_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
-   "ap_csize": 10603549728,
-   "ap_usize": 12709734523,
-   "android": "16",
-   "fetchedAt": "2026-12-31T15:04:11Z"
+   "version": "F936BXXSAHYER/F936BOXMAHYD9/F936BXXUAHYD9/F936BXXSAHYER",
+   "fw_ver": "F936BXXSAHYER/F936BOXMAHYD9/F936BXXUAHYD9/F936BXXSAHYER",
+   "filename": "SM-F936B_4_20250602171310_mgfg1juj7u_fac.zip.enc4",
+   "size": 11094177504,
+   "ap_name": "AP_F936BXXSAHYER_F936BXXSAHYER_MQB96945918_REV00_user_low_ship_MULTI_CERT_meta_OS15.tar.md5",
+   "ap_csize": 9539941432,
+   "ap_usize": 11601326202,
+   "android": "15",
+   "identity": "firmware-build-id",
+   "fetchedAt": "2026-12-31T20:19:04Z"
   },
+  "identity": "firmware-build-id",
   "hardware_verified": false
- }
+ },
+ "firmware_history": [
+  {
+   "build": "F936BXXSCIZL1",
+   "version": "F936BXXSCIZL1/F936BOXMCIZK4/F936BXXSCIZK4/F936BXXSCIZL1",
+   "date": "20261211",
+   "filename": "SM-F936B_5_20261211170011_62s69dr6e9_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_F936BXXSCIZL1_F936BXXSCIZL1_MQB118421272_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 11276214656
+  },
+  {
+   "build": "F936BXXSAHYI1",
+   "version": "F936BXXSAHYI1/F936BOXMAHYD9/F936BXXUAHYD9/F936BXXSAHYI1",
+   "date": "20250904",
+   "filename": "SM-F936B_4_20250904052711_z6wdnrabhn_fac.zip.enc4",
+   "android": "15",
+   "ap_name": "AP_F936BXXSAHYI1_F936BXXSAHYI1_MQB100754073_REV00_user_low_ship_MULTI_CERT_meta_OS15.tar.md5",
+   "size": 11093821344
+  },
+  {
+   "build": "F936BXXSAHYGB",
+   "version": "F936BXXSAHYGB/F936BOXMAHYD9/F936BXXUAHYD9/F936BXXSAHYGB",
+   "date": "20250731",
+   "filename": "SM-F936B_4_20250731225841_rh1q0aseiw_fac.zip.enc4",
+   "android": "15",
+   "ap_name": "AP_F936BXXSAHYGB_F936BXXSAHYGB_MQB99241615_REV00_user_low_ship_MULTI_CERT_meta_OS15.tar.md5",
+   "size": 11093555952
+  },
+  {
+   "build": "F936BXXSAHYFD",
+   "version": "F936BXXSAHYFD/F936BOXMAHYD9/F936BXXUAHYD9/F936BXXSAHYFD",
+   "date": "20250702",
+   "filename": "SM-F936B_4_20250702023241_qrxfwjc0nr_fac.zip.enc4",
+   "android": "15",
+   "ap_name": "AP_F936BXXSAHYFD_F936BXXSAHYFD_MQB97999835_REV00_user_low_ship_MULTI_CERT_meta_OS15.tar.md5",
+   "size": 11094311904
+  },
+  {
+   "build": "F936BXXSAHYER",
+   "version": "F936BXXSAHYER/F936BOXMAHYD9/F936BXXUAHYD9/F936BXXSAHYER",
+   "date": "20250602",
+   "filename": "SM-F936B_4_20250602171310_mgfg1juj7u_fac.zip.enc4",
+   "android": "15",
+   "ap_name": "AP_F936BXXSAHYER_F936BXXSAHYER_MQB96945918_REV00_user_low_ship_MULTI_CERT_meta_OS15.tar.md5",
+   "size": 11094177504
+  }
+ ],
+ "firmware_history_checked": "2027-01-01"
 }

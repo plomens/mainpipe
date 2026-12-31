@@ -10,7 +10,11 @@
  "status": "mined",
  "verified_on_device": false,
  "firmwares_in_catalog": [
-  "F946BXXS7HZL2"
+  "F946BXXS7GZH2",
+  "F946BXXS7GZI1",
+  "F946BXXS7HZK3",
+  "F946BXXS7HZL2",
+  "F946BXXU7HZIJ"
  ],
  "fus_latest": {
   "region": "EUX",
@@ -19,16 +23,79 @@
   "bundle_size": "17,229,976,128 B",
   "ap_filename": "AP_F946BXXS7HZL2_F946BXXS7HZL2_MQB118110283_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5"
  },
- "notes": "Kernel Image mined from official F946BXXS7HZL2 firmware and pinned in catalog.json; hardware flash verification is still pending.",
+ "notes": "Kernel Image mined from official F946BXXS7GZH2 firmware and pinned in catalog.json; hardware flash verification is still pending.",
  "source": "FUS info via crucible fusdl.py 2026-12-31",
  "mined": {
-  "firmware": "F946BXXS7HZL2",
-  "kernel": "5.15.194-android13-8",
-  "android": "17",
-  "image_sha256": "f39c907e37eff90728a2af0a882de5f33f5e3a89c83908cb15710c35d91d387e",
+  "firmware": "F946BXXS7GZH2",
+  "kernel": "5.15.189-android13-8",
+  "android": "16",
+  "image_sha256": "b295a76041b219760aca30a83b9dd49b9566374622e5dbcbe76d8b6e78637002",
   "image_size": 46860800,
-  "asset": "SM-F946B_F946BXXS7HZL2_stock.img",
-  "source": {},
+  "asset": "SM-F946B_F946BXXS7GZH2_stock.img",
+  "source": {
+   "source": "FUS via Orbit endpoint",
+   "model": "SM-F946B",
+   "csc": "EUX",
+   "version": "F946BXXS7GZH2/F946BOXM7GZE5/F946BXXS7GZE5/F946BXXS7GZH2",
+   "fw_ver": "F946BXXS7GZH2/F946BOXM7GZE5/F946BXXS7GZE5/F946BXXS7GZH2",
+   "filename": "SM-F946B_5_20260812174401_ccyyfb6m9e_fac.zip.enc4",
+   "size": 16709788544,
+   "ap_name": "AP_F946BXXS7GZH2_F946BXXS7GZH2_MQB113296509_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "ap_csize": 15925083785,
+   "ap_usize": 18122782843,
+   "android": "16",
+   "identity": "firmware-build-id",
+   "fetchedAt": "2026-12-31T20:32:38Z"
+  },
+  "identity": "firmware-build-id",
   "hardware_verified": false
- }
+ },
+ "firmware_history": [
+  {
+   "build": "F946BXXS7HZL2",
+   "version": "F946BXXS7HZL2/F946BOXM7HZIJ/F946BXXS7HZL2/F946BXXS7HZL2",
+   "date": "20261203",
+   "filename": "SM-F946B_5_20261203171221_ddzsyo7cv6_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_F946BXXS7HZL2_F946BXXS7HZL2_MQB118110283_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 17229976128
+  },
+  {
+   "build": "F946BXXS7HZK3",
+   "version": "F946BXXS7HZK3/F946BOXM7HZIJ/F946BXXS7HZK3/F946BXXS7HZK3",
+   "date": "20261118",
+   "filename": "SM-F946B_6_20261118001111_v6llnzhybd_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_F946BXXS7HZK3_F946BXXS7HZK3_MQB117483921_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 17230030176
+  },
+  {
+   "build": "F946BXXU7HZIJ",
+   "version": "F946BXXU7HZIJ/F946BOXM7HZIJ/F946BXXU7HZIJ/F946BXXU7HZIJ",
+   "date": "20260929",
+   "filename": "SM-F946B_5_20260929074421_oeg2b2ztc8_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_F946BXXU7HZIJ_F946BXXU7HZIJ_MQB115378798_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 17219894656
+  },
+  {
+   "build": "F946BXXS7GZI1",
+   "version": "F946BXXS7GZI1/F946BOXM7GZE5/F946BXXS7GZE5/F946BXXS7GZI1",
+   "date": "20260907",
+   "filename": "SM-F946B_5_20260907130830_5c7v8i12yi_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_F946BXXS7GZI1_F946BXXS7GZI1_MQB114480379_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 16708604928
+  },
+  {
+   "build": "F946BXXS7GZH2",
+   "version": "F946BXXS7GZH2/F946BOXM7GZE5/F946BXXS7GZE5/F946BXXS7GZH2",
+   "date": "20260812",
+   "filename": "SM-F946B_5_20260812174401_ccyyfb6m9e_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_F946BXXS7GZH2_F946BXXS7GZH2_MQB113296509_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 16709788544
+  }
+ ],
+ "firmware_history_checked": "2027-01-01"
 }

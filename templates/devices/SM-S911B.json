@@ -10,7 +10,11 @@
  "status": "mined",
  "verified_on_device": false,
  "firmwares_in_catalog": [
-  "S911BXXSAGZL3"
+  "S911BXXSAFZH3",
+  "S911BXXSAFZI1",
+  "S911BXXSAGZK4",
+  "S911BXXSAGZL3",
+  "S911BXXUAGZIF"
  ],
  "fus_latest": {
   "region": "EUX",
@@ -19,29 +23,79 @@
   "bundle_size": "16,734,861,024 B",
   "ap_filename": "AP_S911BXXSAGZL3_S911BXXSAGZL3_MQB118230959_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5"
  },
- "notes": "Kernel Image mined from official S911BXXSAGZL3 firmware and pinned in catalog.json; hardware flash verification is still pending.",
+ "notes": "Kernel Image mined from official S911BXXUAGZIF firmware and pinned in catalog.json; hardware flash verification is still pending.",
  "source": "FUS info via crucible fusdl.py 2026-12-31",
  "mined": {
-  "firmware": "S911BXXSAGZL3",
+  "firmware": "S911BXXUAGZIF",
   "kernel": "5.15.197-android13-8",
   "android": "17",
-  "image_sha256": "e7b2cbe86b8a99eeb85eb7abbe5f6c0230f5aafee354d8fd6e6737715e3ccd07",
+  "image_sha256": "21c6a686b8e73f9eb90b86126eb07a73d3706e751b7fda049d158cc86539db75",
   "image_size": 46860800,
-  "asset": "SM-S911B_S911BXXSAGZL3_stock.img",
+  "asset": "SM-S911B_S911BXXUAGZIF_stock.img",
   "source": {
    "source": "FUS via Orbit endpoint",
    "model": "SM-S911B",
    "csc": "EUX",
-   "version": "S911BXXSAGZL3/S911BOXMAGZL3/S911BXXSAGZL3/S911BXXSAGZL3",
-   "fw_ver": "S911BXXSAGZL3/S911BOXMAGZL3/S911BXXSAGZL3/S911BXXSAGZL3",
-   "filename": "SM-S911B_6_20261207153851_wrwiazlv2k_fac.zip.enc4",
-   "size": 16734861024,
-   "ap_name": "AP_S911BXXSAGZL3_S911BXXSAGZL3_MQB118230959_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
-   "ap_csize": 16112165895,
-   "ap_usize": 18386759803,
+   "version": "S911BXXUAGZIF/S911BOXMAGZIF/S911BXXUAGZIF/S911BXXUAGZIF",
+   "fw_ver": "S911BXXUAGZIF/S911BOXMAGZIF/S911BXXUAGZIF/S911BXXUAGZIF",
+   "filename": "SM-S911B_5_20260928230031_bjjqs8mtoo_fac.zip.enc4",
+   "size": 16724538784,
+   "ap_name": "AP_S911BXXUAGZIF_S911BXXUAGZIF_MQB115377178_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "ap_csize": 16101798774,
+   "ap_usize": 18376079483,
    "android": "17",
-   "fetchedAt": "2026-12-31T15:05:17Z"
+   "identity": "firmware-build-id",
+   "fetchedAt": "2026-12-31T20:34:43Z"
   },
+  "identity": "firmware-build-id",
   "hardware_verified": false
- }
+ },
+ "firmware_history": [
+  {
+   "build": "S911BXXSAGZL3",
+   "version": "S911BXXSAGZL3/S911BOXMAGZL3/S911BXXSAGZL3/S911BXXSAGZL3",
+   "date": "20261207",
+   "filename": "SM-S911B_6_20261207153851_wrwiazlv2k_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_S911BXXSAGZL3_S911BXXSAGZL3_MQB118230959_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 16734861024
+  },
+  {
+   "build": "S911BXXSAGZK4",
+   "version": "S911BXXSAGZK4/S911BOXMAGZK4/S911BXXSAGZK4/S911BXXSAGZK4",
+   "date": "20261117",
+   "filename": "SM-S911B_5_20261117213500_id3gcowhi8_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_S911BXXSAGZK4_S911BXXSAGZK4_MQB117477224_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 16734526080
+  },
+  {
+   "build": "S911BXXUAGZIF",
+   "version": "S911BXXUAGZIF/S911BOXMAGZIF/S911BXXUAGZIF/S911BXXUAGZIF",
+   "date": "20260928",
+   "filename": "SM-S911B_5_20260928230031_bjjqs8mtoo_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_S911BXXUAGZIF_S911BXXUAGZIF_MQB115377178_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 16724538784
+  },
+  {
+   "build": "S911BXXSAFZI1",
+   "version": "S911BXXSAFZI1/S911BOXMAFZI1/S911BXXSAFZE1/S911BXXSAFZI1",
+   "date": "20260909",
+   "filename": "SM-S911B_5_20260909105150_9x31s5f5m2_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_S911BXXSAFZI1_S911BXXSAFZI1_MQB114542923_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 15971074240
+  },
+  {
+   "build": "S911BXXSAFZH3",
+   "version": "S911BXXSAFZH3/S911BOXMAFZH3/S911BXXSAFZE1/S911BXXSAFZH3",
+   "date": "20260811",
+   "filename": "SM-S911B_5_20260811184831_h6yn2tgh2k_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_S911BXXSAFZH3_S911BXXSAFZH3_MQB113257762_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 15972037040
+  }
+ ],
+ "firmware_history_checked": "2027-01-01"
 }

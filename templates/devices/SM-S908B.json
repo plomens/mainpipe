@@ -10,6 +10,10 @@
  "status": "mined",
  "verified_on_device": false,
  "firmwares_in_catalog": [
+  "S908BXXSLGZA1",
+  "S908BXXSMGZB2",
+  "S908BXXSNGZD7",
+  "S908BXXSOGZH3",
   "S908BXXSPGZK3"
  ],
  "fus_latest": {
@@ -19,29 +23,79 @@
   "bundle_size": "10,143,964,464 B",
   "ap_filename": "AP_S908BXXSPGZK3_S908BXXSPGZK3_MQB117459317_REV01_user_low_ship_MULTI_CERT_meta_OS16.tar.md5"
  },
- "notes": "Kernel Image mined from official S908BXXSPGZK3 firmware and pinned in catalog.json; hardware flash verification is still pending.",
+ "notes": "Kernel Image mined from official S908BXXSLGZA1 firmware and pinned in catalog.json; hardware flash verification is still pending.",
  "source": "FUS info via crucible fusdl.py 2026-12-31",
  "mined": {
-  "firmware": "S908BXXSPGZK3",
+  "firmware": "S908BXXSLGZA1",
   "kernel": "5.10.237-android12-9",
   "android": "16",
-  "image_sha256": "2bf25afd7ff8615897655e9893e1f307b08fabe8f4a75d26819dee5af69f5e01",
+  "image_sha256": "36ffeaae42de6afd83e98d48b73534fb57ae58a2620fb00d1b454379a80c5bc3",
   "image_size": 34517504,
-  "asset": "SM-S908B_S908BXXSPGZK3_stock.img",
+  "asset": "SM-S908B_S908BXXSLGZA1_stock.img",
   "source": {
    "source": "FUS via Orbit endpoint",
    "model": "SM-S908B",
    "csc": "EUX",
-   "version": "S908BXXSPGZK3/S908BOXMPGZK3/S908BXXSPGZK3/S908BXXSPGZK3",
-   "fw_ver": "S908BXXSPGZK3/S908BOXMPGZK3/S908BXXSPGZK3/S908BXXSPGZK3",
-   "filename": "SM-S908B_5_20261117143501_630fsaw4k5_fac.zip.enc4",
-   "size": 10143964464,
-   "ap_name": "AP_S908BXXSPGZK3_S908BXXSPGZK3_MQB117459317_REV01_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
-   "ap_csize": 9543481065,
-   "ap_usize": 11496591483,
+   "version": "S908BXXSLGZA1/S908BOXMLGZA1/S908BXXSLGZA1/S908BXXSLGZA1",
+   "fw_ver": "S908BXXSLGZA1/S908BOXMLGZA1/S908BXXSLGZA1/S908BXXSLGZA1",
+   "filename": "SM-S908B_5_20260112112611_ttdyoujx4n_fac.zip.enc4",
+   "size": 10122619904,
+   "ap_name": "AP_S908BXXSLGZA1_S908BXXSLGZA1_MQB105356550_REV01_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "ap_csize": 9522145343,
+   "ap_usize": 11473295483,
    "android": "16",
-   "fetchedAt": "2026-12-31T15:05:04Z"
+   "identity": "firmware-build-id",
+   "fetchedAt": "2026-12-31T20:22:58Z"
   },
+  "identity": "firmware-build-id",
   "hardware_verified": false
- }
+ },
+ "firmware_history": [
+  {
+   "build": "S908BXXSPGZK3",
+   "version": "S908BXXSPGZK3/S908BOXMPGZK3/S908BXXSPGZK3/S908BXXSPGZK3",
+   "date": "20261117",
+   "filename": "SM-S908B_5_20261117143501_630fsaw4k5_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_S908BXXSPGZK3_S908BXXSPGZK3_MQB117459317_REV01_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 10143964464
+  },
+  {
+   "build": "S908BXXSOGZH3",
+   "version": "S908BXXSOGZH3/S908BOXMOGZH3/S908BXXSOGZH3/S908BXXSOGZH3",
+   "date": "20260818",
+   "filename": "SM-S908B_5_20260818182852_65t3b57yrd_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_S908BXXSOGZH3_S908BXXSOGZH3_MQB113550325_REV01_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 10124807936
+  },
+  {
+   "build": "S908BXXSNGZD7",
+   "version": "S908BXXSNGZD7/S908BOXMNGZD7/S908BXXSNGZD7/S908BXXSNGZD7",
+   "date": "20260508",
+   "filename": "SM-S908B_5_20260508045650_gfu847leq3_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_S908BXXSNGZD7_S908BXXSNGZD7_MQB109482414_REV01_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 10123573360
+  },
+  {
+   "build": "S908BXXSMGZB2",
+   "version": "S908BXXSMGZB2/S908BOXMMGZB2/S908BXXSMGZB2/S908BXXSMGZB2",
+   "date": "20260219",
+   "filename": "SM-S908B_5_20260219113041_hqg2ln1ub4_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_S908BXXSMGZB2_S908BXXSMGZB2_MQB106579729_REV01_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 10122675296
+  },
+  {
+   "build": "S908BXXSLGZA1",
+   "version": "S908BXXSLGZA1/S908BOXMLGZA1/S908BXXSLGZA1/S908BXXSLGZA1",
+   "date": "20260112",
+   "filename": "SM-S908B_5_20260112112611_ttdyoujx4n_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_S908BXXSLGZA1_S908BXXSLGZA1_MQB105356550_REV01_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 10122619904
+  }
+ ],
+ "firmware_history_checked": "2027-01-01"
 }

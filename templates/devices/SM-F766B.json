@@ -10,7 +10,11 @@
  "status": "mined",
  "verified_on_device": false,
  "firmwares_in_catalog": [
-  "F766BXXSFCZL3"
+  "F766BXXSDCZJ1",
+  "F766BXXSECZK1",
+  "F766BXXSFCZL3",
+  "F766BXXUCCZIH",
+  "F766BXXUDCZJB"
  ],
  "fus_latest": {
   "region": "EUX",
@@ -19,29 +23,79 @@
   "bundle_size": "28,927,579,136 B",
   "ap_filename": "AP_F766BXXSFCZL3_F766BXXSFCZL3_MQB118080698_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5"
  },
- "notes": "Kernel Image mined from official F766BXXSFCZL3 firmware and pinned in catalog.json; hardware flash verification is still pending.",
+ "notes": "Kernel Image mined from official F766BXXUCCZIH firmware and pinned in catalog.json; hardware flash verification is still pending.",
  "source": "FUS info via crucible fusdl.py 2026-12-31",
  "mined": {
-  "firmware": "F766BXXSFCZL3",
+  "firmware": "F766BXXUCCZIH",
   "kernel": "6.6.127-android15-8",
   "android": "17",
-  "image_sha256": "304d280bded9a2e64b735a449a42e292e20441761a031c2499eaa4c9ba683044",
+  "image_sha256": "5a0e37a934aa94297084fcc511240dd0a5fc7defb011fa35625c7ce93bc86b41",
   "image_size": 39111168,
-  "asset": "SM-F766B_F766BXXSFCZL3_stock.img",
+  "asset": "SM-F766B_F766BXXUCCZIH_stock.img",
   "source": {
    "source": "FUS via Orbit endpoint",
    "model": "SM-F766B",
    "csc": "EUX",
-   "version": "F766BXXSFCZL3/F766BOXMFCZL3/F766BXXSFCZL3/F766BXXSFCZL3",
-   "fw_ver": "F766BXXSFCZL3/F766BOXMFCZL3/F766BXXSFCZL3/F766BXXSFCZL3",
-   "filename": "SM-F766B_3_20261203115111_zo1quz171c_fac.zip.enc4",
-   "size": 28927579136,
-   "ap_name": "AP_F766BXXSFCZL3_F766BXXSFCZL3_MQB118080698_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
-   "ap_csize": 28130958029,
-   "ap_usize": 30352158843,
+   "version": "F766BXXUCCZIH/F766BOXMCCZIH/F766BXXUCCZIH/F766BXXUCCZIH",
+   "fw_ver": "F766BXXUCCZIH/F766BOXMCCZIH/F766BXXUCCZIH/F766BXXUCCZIH",
+   "filename": "SM-F766B_2_20260920074611_ng71mdl45s_fac.zip.enc4",
+   "size": 27698734848,
+   "ap_name": "AP_F766BXXUCCZIH_F766BXXUCCZIH_MQB115065334_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "ap_csize": 26902143057,
+   "ap_usize": 29119262843,
    "android": "17",
-   "fetchedAt": "2026-12-31T15:03:54Z"
+   "identity": "firmware-build-id",
+   "fetchedAt": "2026-12-31T20:18:05Z"
   },
+  "identity": "firmware-build-id",
   "hardware_verified": false
- }
+ },
+ "firmware_history": [
+  {
+   "build": "F766BXXSFCZL3",
+   "version": "F766BXXSFCZL3/F766BOXMFCZL3/F766BXXSFCZL3/F766BXXSFCZL3",
+   "date": "20261203",
+   "filename": "SM-F766B_3_20261203115111_zo1quz171c_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_F766BXXSFCZL3_F766BXXSFCZL3_MQB118080698_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 28927579136
+  },
+  {
+   "build": "F766BXXSECZK1",
+   "version": "F766BXXSECZK1/F766BOXMECZK1/F766BXXSECZK1/F766BXXSECZK1",
+   "date": "20261104",
+   "filename": "SM-F766B_3_20261104120801_aji8vigc5p_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_F766BXXSECZK1_F766BXXSECZK1_MQB116905392_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 28927412272
+  },
+  {
+   "build": "F766BXXUDCZJB",
+   "version": "F766BXXUDCZJB/F766BOXMDCZJB/F766BXXUDCZJB/F766BXXUDCZJB",
+   "date": "20261020",
+   "filename": "SM-F766B_3_20261020005641_5v9typy8e6_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_F766BXXUDCZJB_F766BXXUDCZJB_MQB116276344_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 28916785168
+  },
+  {
+   "build": "F766BXXSDCZJ1",
+   "version": "F766BXXSDCZJ1/F766BOXMDCZJ1/F766BXXSDCZJ1/F766BXXSDCZJ1",
+   "date": "20261007",
+   "filename": "SM-F766B_3_20261007210641_q14dywdvpl_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_F766BXXSDCZJ1_F766BXXSDCZJ1_MQB115752401_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 27698636160
+  },
+  {
+   "build": "F766BXXUCCZIH",
+   "version": "F766BXXUCCZIH/F766BOXMCCZIH/F766BXXUCCZIH/F766BXXUCCZIH",
+   "date": "20260920",
+   "filename": "SM-F766B_2_20260920074611_ng71mdl45s_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_F766BXXUCCZIH_F766BXXUCCZIH_MQB115065334_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 27698734848
+  }
+ ],
+ "firmware_history_checked": "2027-01-01"
 }

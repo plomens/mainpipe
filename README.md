@@ -69,17 +69,30 @@ verified and added here.
 
 The Unbolt ROOT/OS page (`https://www.getyahrootback.com/unbolt-os/`) shows a Samsung
 phone scroller and file grid of curated prebuilt zips, listed in
-`site-deploy/public/assets/ak3-ready.json` (read by `public/assets/unbolt-os.js`).
-`site-deploy/scripts/build-ak3-ready.py` defines the presets — SM-F956B ×
-{F956BXXU2BYD9, F956BXXS4DZI1} × {KernelSU-Next, Magisk, Kitsune Magisk}, full stack
-with Unbolt Recovery, Unbolt NetHunter 1.4.0, Zygisk Next, Play Integrity Fix and
-Tricky Store. Each preset has a deterministic 16-hex request id
-(`sha256("unbolt-ready-v1|device|firmware|manager|recovery|nethunter|extras")[:16]`),
-so re-running:
+`site-deploy/public/assets/ak3-ready.json` (read by `public/assets/unbolt-os.js` and
+`public/assets/unbolt-factory.js`).
+
+The standard package database covers every device in `catalog.json` × every catalogued
+firmware × KernelSU-Next (LKM), with `recovery=none`, `nethunter=none`, `extras=""` —
+kernel + AnyKernel3 installer only, no recovery and no NetHunter. Each device's last 5
+official firmwares are resolved by `scripts/firmware_history.py` (FOTA list → FUS file
+date, written to `templates/devices/*.json` as `firmware_history`) and mined/registered
+by `scripts/churn_roster.py`:
+
+```bash
+python3 scripts/firmware_history.py --all --count 5   # refresh last-5 histories
+python3 scripts/churn_roster.py --all                 # mine + register + upload any missing firmware
+python3 scripts/catalog_fill.py --device SM-S928B --fw S928BXXS6EZK1 --mine-dir ... --accept-unbadged-gki --upload
+```
+
+`site-deploy/scripts/build-ak3-ready.py` derives its presets from `catalog.json`; each
+has a deterministic 16-hex request id
+(`sha256("unbolt-standard-v1|device|firmware|manager|none|none|")[:16]`), so re-running:
 
 ```bash
 python3 scripts/build-ak3-ready.py --dispatch
-python3 scripts/build-ak3-ready.py --collect --wait 600
+python3 scripts/build-ak3-ready.py --collect --wait 1800
+python3 scripts/build-ak3-ready.py --verify
 ```
 
 rebuilds the same R2 object keys and refreshes the manifest. Redeploy the site after
@@ -197,7 +210,8 @@ Packages are named `Unbolt-Mainpipe-<device>-<firmware>-<manager>[-flags]-ak3.zi
 kernel version string starts with `Unbolt Mainpipe` (for example
 `Unbolt Mainpipe F956B 6.1.124 KSUN v3.4.2 (33355) - AnyKernel3 by osm0sis`).
 
-Prebuilt full-stack Fold 6 packages live on the **`mainpipe-prebuilt-v1`** GitHub release of
-`plomens/mainpipe` (zipped AnyKernel3 packages with firmware guards, Unbolt Recovery, NetHunter
-and modules, each with its SHA-256). The Unbolt Factory page links to both the issue form and the
-prebuilt release.
+Earlier full-stack Fold 6 packages live on the **`mainpipe-prebuilt-v1`** GitHub release of
+`plomens/mainpipe`; the standard prebuilt database (all roster devices × last 5 firmwares,
+KernelSU-Next, no recovery/NetHunter) is published through the `ak3-ready.json` manifest built
+from `mainpipe-assets-v1` stock kernels. The Unbolt Factory page links to the issue form, the
+standard packages grid and the `mainpipe-assets-v1` kernel assets release.

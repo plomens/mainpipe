@@ -47,14 +47,25 @@ def get_range(url, start, end, timeout=180):
     raise RuntimeError("range %d-%d failed: %s" % (start, end, last))
 
 
-def resolve(model, csc):
-    r = requests.get(PROXY + "/resolve", params={"model": model, "csc": csc}, timeout=90)
-    if r.status_code != 200:
-        die("orbit resolve HTTP %s: %s" % (r.status_code, r.text[:200]))
-    data = r.json()
-    if not data.get("ok"):
-        die("orbit resolve failed: %s" % data.get("error"))
-    return data
+def resolve(model, csc, version=""):
+    params = {"model": model, "csc": csc}
+    if version:
+        params["version"] = version
+    last = ""
+    for attempt in range(5):
+        try:
+            r = requests.get(PROXY + "/resolve", params=params, timeout=90)
+            if r.status_code == 200:
+                data = r.json()
+                if data.get("ok"):
+                    return data
+                last = "orbit resolve failed: %s" % data.get("error")
+            else:
+                last = "orbit resolve HTTP %s: %s" % (r.status_code, r.text[:200])
+        except Exception as exc:  # noqa: BLE001 - retried below
+            last = str(exc)
+        time.sleep(3 * (attempt + 1))
+    die(last or "orbit resolve failed")
 
 
 def zip_index(url, size):
@@ -208,7 +219,7 @@ class TarStream:
 
 
 def stream_member(url, data_start, csize, out_dir, targets, key, chunk=32 << 20,
-                  abort_after=None):
+                  abort_after=None, file_size=None):
     """Stream a deflated ZIP member, stopping when all targets are found."""
     dec_key = AES.new(key, AES.MODE_ECB)
     data_end = data_start + csize - 1
@@ -219,7 +230,11 @@ def stream_member(url, data_start, csize, out_dir, targets, key, chunk=32 << 20,
         cs = data_start + i * chunk
         ce = min(data_end, cs + chunk - 1)
         s = cs & ~15
-        e = ce + ((15 - (ce & 15)) if (ce & 15) else 0)
+        # AES block: end must be the last byte of the 16-byte block (ce | 15),
+        # capped at the encrypted file size (always a multiple of 16) - 1
+        e = ce | 15
+        if file_size:
+            e = min(e, file_size - 1)
         raw = get_range(url, s, e)
         plain_enc = dec_key.decrypt(raw)[cs - s:cs - s + (ce - cs + 1)]
         out = inflater.decompress(plain_enc)
@@ -247,15 +262,15 @@ def main():
 
     global key_global
     work = Path(args.work_dir); work.mkdir(parents=True, exist_ok=True)
-    info = resolve(args.device, args.csc)
-    fw = args.version or info["version"].split("/")[0]
+    info = resolve(args.device, args.csc, args.version)
+    fw = info["version"].split("/")[0]
     fw_ver = info["fw_ver"]
     logic = info["logic_val"]
     size = int(info["size"])
     ap_name = info["parts"].get("AP") if isinstance(info.get("parts"), dict) else ""
     if not ap_name:
         die("resolve did not return an AP filename")
-    url = PROXY + "/download?model=%s&csc=%s" % (args.device, args.csc)
+    url = PROXY + "/download?model=%s&csc=%s&version=%s" % (args.device, args.csc, info["version"])
     key_global = fc.v4_key(fw_ver, logic)
     print("resolved %s %s size=%d ap=%s" % (args.device, fw, size, ap_name), flush=True)
     entries = zip_index(url, size)
@@ -277,7 +292,7 @@ def main():
 
     targets = {"boot.img.lz4", "boot.img"}
     tar = stream_member(url, data_start, ap["csize"], work, targets, key_global,
-                        chunk=args.chunk_mb << 20)
+                        chunk=args.chunk_mb << 20, file_size=size)
     if "boot.img.lz4" in tar.found:
         boot_path = work / "boot.img"
         with open(work / "boot.img.lz4", "rb") as fi, open(boot_path, "wb") as fo:
@@ -313,7 +328,16 @@ def main():
             km = re.search(r"#\d+ SMP PREEMPT [A-Z][a-z]{2} +([A-Z][a-z]{2}) +(\d{1,2}) [0-9:]+ UTC (\d{4})", first)
             fm = re.search(r"_(20\d{6})\d+_[a-z0-9]+_fac\.zip", info.get("filename", ""))
             months = {m: "%02d" % (i + 1) for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
-            date_ok = bool(km and fm and fm.group(1) == (km.group(3) + months.get(km.group(1), "00") + "%02d" % int(km.group(2))))
+            date_ok = False
+            if km and fm and months.get(km.group(1)):
+                import datetime
+                try:
+                    kde = datetime.date(int(km.group(3)), int(months[km.group(1)]), int(km.group(2)))
+                    fde = datetime.date(int(fm.group(1)[:4]), int(fm.group(1)[4:6]), int(fm.group(1)[6:8]))
+                    # FUS packages the build a few days after the kernel compile; allow 0-5 days before the file date
+                    date_ok = 0 <= (fde - kde).days <= 5
+                except ValueError:
+                    date_ok = False
             if not (args.accept_unbadged_gki and unbadged and date_ok):
                 die("mined Image Linux version does not name firmware %s and is not a dated unbadged GKI build: %r" % (fw, first[:120]))
             identity = "unbadged-gki-fus-date-match"

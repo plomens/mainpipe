@@ -10,7 +10,11 @@
  "status": "mined",
  "verified_on_device": false,
  "firmwares_in_catalog": [
-  "S921BXXSKEZL1"
+  "S921BXXSHDZI1",
+  "S921BXXSIEZJ1",
+  "S921BXXSJEZK1",
+  "S921BXXSKEZL1",
+  "S921BXXUIEZJD"
  ],
  "fus_latest": {
   "region": "EUX",
@@ -19,31 +23,79 @@
   "bundle_size": "19,067,302,752 B",
   "ap_filename": "AP_S921BXXSKEZL1_S921BXXSKEZL1_MQB118241722_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5"
  },
- "notes": "Kernel Image mined from official S921BXXSKEZL1 firmware and pinned in catalog.json; hardware flash verification is still pending. Linux version has no device build id; accepted because the kernel build date matches the official FUS firmware file date.",
+ "notes": "Kernel Image mined from official S921BXXSHDZI1 firmware and pinned in catalog.json; hardware flash verification is still pending. Linux version has no device build id; accepted because the kernel build date matches the official FUS firmware file date.",
  "source": "FUS info via crucible fusdl.py 2026-12-31",
  "mined": {
-  "firmware": "S921BXXSKEZL1",
-  "kernel": "6.1.162-android14-11",
-  "android": "17",
-  "image_sha256": "9876d969513d23df48b6889e66442a7a2cc2355de6e247817cff480c1f8d1e3f",
+  "firmware": "S921BXXSHDZI1",
+  "kernel": "6.1.157-android14-11",
+  "android": "16",
+  "image_sha256": "2e0e1e3bc1713d4cbd56e5e4cea23fb7ea4531582bc08e5b29938a7fe2eb012d",
   "image_size": 38832640,
-  "asset": "SM-S921B_S921BXXSKEZL1_stock.img",
+  "asset": "SM-S921B_S921BXXSHDZI1_stock.img",
   "source": {
    "source": "FUS via Orbit endpoint",
    "model": "SM-S921B",
    "csc": "EUX",
-   "version": "S921BXXSKEZL1/S921BOXMKEZL1/S921BXXSKEZL1/S921BXXSKEZL1",
-   "fw_ver": "S921BXXSKEZL1/S921BOXMKEZL1/S921BXXSKEZL1/S921BXXSKEZL1",
-   "filename": "SM-S921B_5_20261207193011_2a6772bgjn_fac.zip.enc4",
-   "size": 19067302752,
-   "ap_name": "AP_S921BXXSKEZL1_S921BXXSKEZL1_MQB118241722_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
-   "ap_csize": 18461407540,
-   "ap_usize": 20668805243,
-   "android": "17",
+   "version": "S921BXXSHDZI1/S921BOXMHDZI1/S921BXXSHDZI1/S921BXXSHDZI1",
+   "fw_ver": "S921BXXSHDZI1/S921BOXMHDZI1/S921BXXSHDZI1/S921BXXSHDZI1",
+   "filename": "SM-S921B_4_20260922022401_l9refxsn6c_fac.zip.enc4",
+   "size": 17591375472,
+   "ap_name": "AP_S921BXXSHDZI1_S921BXXSHDZI1_MQB115108117_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "ap_csize": 16957405151,
+   "ap_usize": 19075195003,
+   "android": "16",
    "identity": "unbadged-gki-fus-date-match",
-   "fetchedAt": "2026-12-31T15:40:14Z"
+   "fetchedAt": "2026-12-31T20:43:51Z"
   },
   "identity": "unbadged-gki-fus-date-match",
   "hardware_verified": false
- }
+ },
+ "firmware_history": [
+  {
+   "build": "S921BXXSKEZL1",
+   "version": "S921BXXSKEZL1/S921BOXMKEZL1/S921BXXSKEZL1/S921BXXSKEZL1",
+   "date": "20261207",
+   "filename": "SM-S921B_5_20261207193011_2a6772bgjn_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_S921BXXSKEZL1_S921BXXSKEZL1_MQB118241722_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 19067302752
+  },
+  {
+   "build": "S921BXXSJEZK1",
+   "version": "S921BXXSJEZK1/S921BOXMJEZK1/S921BXXSJEZK1/S921BXXSJEZK1",
+   "date": "20261110",
+   "filename": "SM-S921B_5_20261110171141_5217gvjbt9_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_S921BXXSJEZK1_S921BXXSJEZK1_MQB117170156_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 19067179984
+  },
+  {
+   "build": "S921BXXUIEZJD",
+   "version": "S921BXXUIEZJD/S921BOXMIEZJD/S921BXXUIEZJB/S921BXXUIEZJD",
+   "date": "20261027",
+   "filename": "SM-S921B_5_20261027103851_tin9kiv0l5_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_S921BXXUIEZJD_S921BXXUIEZJD_MQB116590936_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 19056964784
+  },
+  {
+   "build": "S921BXXSIEZJ1",
+   "version": "S921BXXSIEZJ1/S921BOXMIEZJ1/S921BXXSIEZJ1/S921BXXSIEZJ1",
+   "date": "20261013",
+   "filename": "SM-S921B_5_20261013190751_0ijpu90ur7_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_S921BXXSIEZJ1_S921BXXSIEZJ1_MQB116000558_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 18602927216
+  },
+  {
+   "build": "S921BXXSHDZI1",
+   "version": "S921BXXSHDZI1/S921BOXMHDZI1/S921BXXSHDZI1/S921BXXSHDZI1",
+   "date": "20260922",
+   "filename": "SM-S921B_4_20260922022401_l9refxsn6c_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_S921BXXSHDZI1_S921BXXSHDZI1_MQB115108117_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 17591375472
+  }
+ ],
+ "firmware_history_checked": "2027-01-01"
 }

@@ -10,7 +10,11 @@
  "status": "mined",
  "verified_on_device": false,
  "firmwares_in_catalog": [
-  "F731BXXS7HZL2"
+  "F731BXXS7GZH2",
+  "F731BXXS7GZI1",
+  "F731BXXS7HZK3",
+  "F731BXXS7HZL2",
+  "F731BXXU7HZIJ"
  ],
  "fus_latest": {
   "region": "EUX",
@@ -19,29 +23,79 @@
   "bundle_size": "16,786,984,992 B",
   "ap_filename": "AP_F731BXXS7HZL2_F731BXXS7HZL2_MQB118111796_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5"
  },
- "notes": "Kernel Image mined from official F731BXXS7HZL2 firmware and pinned in catalog.json; hardware flash verification is still pending.",
+ "notes": "Kernel Image mined from official F731BXXU7HZIJ firmware and pinned in catalog.json; hardware flash verification is still pending.",
  "source": "FUS info via crucible fusdl.py 2026-12-31",
  "mined": {
-  "firmware": "F731BXXS7HZL2",
+  "firmware": "F731BXXU7HZIJ",
   "kernel": "5.15.194-android13-8",
   "android": "17",
-  "image_sha256": "c5605bcfe374227f5468f23861c08c3c134f8031f3cafafdb637dabcb40e58c2",
+  "image_sha256": "9211d93fec0947236a79524b9b2c2a41cf7ccac0f4b50906c64add5ff7178815",
   "image_size": 46860800,
-  "asset": "SM-F731B_F731BXXS7HZL2_stock.img",
+  "asset": "SM-F731B_F731BXXU7HZIJ_stock.img",
   "source": {
    "source": "FUS via Orbit endpoint",
    "model": "SM-F731B",
    "csc": "EUX",
-   "version": "F731BXXS7HZL2/F731BOXM7HZIJ/F731BXXS7HZL2/F731BXXS7HZL2",
-   "fw_ver": "F731BXXS7HZL2/F731BOXM7HZIJ/F731BXXS7HZL2/F731BXXS7HZL2",
-   "filename": "SM-F731B_5_20261203193740_9ytcqf5roh_fac.zip.enc4",
-   "size": 16786984992,
-   "ap_name": "AP_F731BXXS7HZL2_F731BXXS7HZL2_MQB118111796_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
-   "ap_csize": 16105705465,
-   "ap_usize": 18360627323,
+   "version": "F731BXXU7HZIJ/F731BOXM7HZIJ/F731BXXU7HZIJ/F731BXXU7HZIJ",
+   "fw_ver": "F731BXXU7HZIJ/F731BOXM7HZIJ/F731BXXU7HZIJ/F731BXXU7HZIJ",
+   "filename": "SM-F731B_5_20260929014921_ygg6g8sznr_fac.zip.enc4",
+   "size": 16776620816,
+   "ap_name": "AP_F731BXXU7HZIJ_F731BXXU7HZIJ_MQB115378875_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "ap_csize": 16095338237,
+   "ap_usize": 18349998203,
    "android": "17",
-   "fetchedAt": "2026-12-31T15:22:40Z"
+   "identity": "firmware-build-id",
+   "fetchedAt": "2026-12-31T20:31:04Z"
   },
+  "identity": "firmware-build-id",
   "hardware_verified": false
- }
+ },
+ "firmware_history": [
+  {
+   "build": "F731BXXS7HZL2",
+   "version": "F731BXXS7HZL2/F731BOXM7HZIJ/F731BXXS7HZL2/F731BXXS7HZL2",
+   "date": "20261203",
+   "filename": "SM-F731B_5_20261203193740_9ytcqf5roh_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_F731BXXS7HZL2_F731BXXS7HZL2_MQB118111796_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 16786984992
+  },
+  {
+   "build": "F731BXXS7HZK3",
+   "version": "F731BXXS7HZK3/F731BOXM7HZIJ/F731BXXS7HZK3/F731BXXS7HZK3",
+   "date": "20261118",
+   "filename": "SM-F731B_6_20261118000501_oqpkpkl23r_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_F731BXXS7HZK3_F731BXXS7HZK3_MQB117484842_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 16786573104
+  },
+  {
+   "build": "F731BXXU7HZIJ",
+   "version": "F731BXXU7HZIJ/F731BOXM7HZIJ/F731BXXU7HZIJ/F731BXXU7HZIJ",
+   "date": "20260929",
+   "filename": "SM-F731B_5_20260929014921_ygg6g8sznr_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_F731BXXU7HZIJ_F731BXXU7HZIJ_MQB115378875_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 16776620816
+  },
+  {
+   "build": "F731BXXS7GZI1",
+   "version": "F731BXXS7GZI1/F731BOXM7GZE5/F731BXXS7GZE5/F731BXXS7GZI1",
+   "date": "20260907",
+   "filename": "SM-F731B_5_20260907164741_0h17pm3usy_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_F731BXXS7GZI1_F731BXXS7GZI1_MQB114483363_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 16259791152
+  },
+  {
+   "build": "F731BXXS7GZH2",
+   "version": "F731BXXS7GZH2/F731BOXM7GZE5/F731BXXS7GZE5/F731BXXS7GZH2",
+   "date": "20260812",
+   "filename": "SM-F731B_5_20260812174342_e8n6y4tqcy_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_F731BXXS7GZH2_F731BXXS7GZH2_MQB113301717_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 16260840320
+  }
+ ],
+ "firmware_history_checked": "2027-01-01"
 }

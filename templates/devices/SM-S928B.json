@@ -10,7 +10,11 @@
  "status": "mined",
  "verified_on_device": false,
  "firmwares_in_catalog": [
-  "S928BXXS6EZL1"
+  "S928BXXS6DZI1",
+  "S928BXXS6EZJ1",
+  "S928BXXS6EZK1",
+  "S928BXXS6EZL1",
+  "S928BXXU6EZJB"
  ],
  "fus_latest": {
   "region": "EUX",
@@ -19,29 +23,79 @@
   "bundle_size": "20,662,104,240 B",
   "ap_filename": "AP_S928BXXS6EZL1_S928BXXS6EZL1_MQB118238350_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5"
  },
- "notes": "Kernel Image mined from official S928BXXS6EZL1 firmware and pinned in catalog.json; hardware flash verification is still pending.",
+ "notes": "Kernel Image mined from official S928BXXU6EZJB firmware and pinned in catalog.json; hardware flash verification is still pending.",
  "source": "FUS info via crucible fusdl.py 2026-12-31",
  "mined": {
-  "firmware": "S928BXXS6EZL1",
+  "firmware": "S928BXXU6EZJB",
   "kernel": "6.1.162-android14-11",
   "android": "17",
-  "image_sha256": "57501919304e21dc20c9b173bae6211da8cd5856d2b461e31c4baf52b2239411",
+  "image_sha256": "967a494927d3627eb1bfe6661f2e3189f449b94002a9bdbe4b960b4087f41e4e",
   "image_size": 38140416,
-  "asset": "SM-S928B_S928BXXS6EZL1_stock.img",
+  "asset": "SM-S928B_S928BXXU6EZJB_stock.img",
   "source": {
    "source": "FUS via Orbit endpoint",
    "model": "SM-S928B",
    "csc": "EUX",
-   "version": "S928BXXS6EZL1/S928BOXM6EZL1/S928BXXS6EZL1/S928BXXS6EZL1",
-   "fw_ver": "S928BXXS6EZL1/S928BOXM6EZL1/S928BXXS6EZL1/S928BXXS6EZL1",
-   "filename": "SM-S928B_5_20261207184431_f9kscab5fu_fac.zip.enc4",
-   "size": 20662104240,
-   "ap_name": "AP_S928BXXS6EZL1_S928BXXS6EZL1_MQB118238350_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
-   "ap_csize": 19887138112,
-   "ap_usize": 22210939003,
+   "version": "S928BXXU6EZJB/S928BOXM6EZJB/S928BXXU6EZJB/S928BXXU6EZJB",
+   "fw_ver": "S928BXXU6EZJB/S928BOXM6EZJB/S928BXXU6EZJB/S928BXXU6EZJB",
+   "filename": "SM-S928B_5_20261020183541_9qom277q65_fac.zip.enc4",
+   "size": 20652018064,
+   "ap_name": "AP_S928BXXU6EZJB_S928BXXU6EZJB_MQB116285468_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "ap_csize": 19877022577,
+   "ap_usize": 22200340603,
    "android": "17",
-   "fetchedAt": "2026-12-31T15:02:42Z"
+   "identity": "firmware-build-id",
+   "fetchedAt": "2026-12-31T20:37:25Z"
   },
+  "identity": "firmware-build-id",
   "hardware_verified": false
- }
+ },
+ "firmware_history": [
+  {
+   "build": "S928BXXS6EZL1",
+   "version": "S928BXXS6EZL1/S928BOXM6EZL1/S928BXXS6EZL1/S928BXXS6EZL1",
+   "date": "20261207",
+   "filename": "SM-S928B_5_20261207184431_f9kscab5fu_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_S928BXXS6EZL1_S928BXXS6EZL1_MQB118238350_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 20662104240
+  },
+  {
+   "build": "S928BXXS6EZK1",
+   "version": "S928BXXS6EZK1/S928BOXM6EZK1/S928BXXS6EZK1/S928BXXS6EZK1",
+   "date": "20261110",
+   "filename": "SM-S928B_5_20261110175551_8r42e3fkfq_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_S928BXXS6EZK1_S928BXXS6EZK1_MQB117169925_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 20662071504
+  },
+  {
+   "build": "S928BXXU6EZJB",
+   "version": "S928BXXU6EZJB/S928BOXM6EZJB/S928BXXU6EZJB/S928BXXU6EZJB",
+   "date": "20261020",
+   "filename": "SM-S928B_5_20261020183541_9qom277q65_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_S928BXXU6EZJB_S928BXXU6EZJB_MQB116285468_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 20652018064
+  },
+  {
+   "build": "S928BXXS6EZJ1",
+   "version": "S928BXXS6EZJ1/S928BOXM6EZJ1/S928BXXS6EZJ1/S928BXXS6EZJ1",
+   "date": "20261013",
+   "filename": "SM-S928B_5_20261013195631_uemhjh77fs_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_S928BXXS6EZJ1_S928BXXS6EZJ1_MQB116000712_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 20198138144
+  },
+  {
+   "build": "S928BXXS6DZI1",
+   "version": "S928BXXS6DZI1/S928BOXM6DZI1/S928BXXS6DZI1/S928BXXS6DZI1",
+   "date": "20260922",
+   "filename": "SM-S928B_4_20260922030820_nqj9w29rtu_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_S928BXXS6DZI1_S928BXXS6DZI1_MQB115108126_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 19251594448
+  }
+ ],
+ "firmware_history_checked": "2027-01-01"
 }

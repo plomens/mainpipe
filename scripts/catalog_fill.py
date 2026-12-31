@@ -166,9 +166,15 @@ def main():
     if args.upload:
         repo = tmpl.get("repo") or "plomens/mainpipe"
         cmd = ["gh", "release", "upload", args.release_tag, str(dist_asset), "--repo", repo, "--clobber"]
-        r = subprocess.run(cmd)
-        if r.returncode != 0:
-            die("gh release upload failed rc=%s" % r.returncode)
+        r = None
+        for attempt in range(5):
+            r = subprocess.run(cmd)
+            if r.returncode == 0:
+                break
+            print("gh release upload attempt %d failed rc=%s, retrying" % (attempt + 1, r.returncode), flush=True)
+            __import__("time").sleep(5 * (attempt + 1))
+        if r is None or r.returncode != 0:
+            die("gh release upload failed rc=%s" % (r.returncode if r else "?"))
         print("uploaded %s to %s" % (asset, args.release_tag))
     else:
         print("asset staged at %s (rerun with --upload or: gh release upload %s dist/%s --repo plomens/mainpipe --clobber)" % (dist_asset, args.release_tag, asset))

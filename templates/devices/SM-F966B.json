@@ -10,7 +10,11 @@
  "status": "mined",
  "verified_on_device": false,
  "firmwares_in_catalog": [
-  "F966BXXSFCZL4"
+  "F966BXXS9BZE2",
+  "F966BXXSBBZG3",
+  "F966BXXSCBZH3",
+  "F966BXXSFCZL4",
+  "F966BXXUABZF1"
  ],
  "fus_latest": {
   "region": "EUX",
@@ -19,29 +23,79 @@
   "bundle_size": "29,930,828,400 B",
   "ap_filename": "AP_F966BXXSFCZL4_F966BXXSFCZL4_MQB118285862_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5"
  },
- "notes": "Kernel Image mined from official F966BXXSFCZL4 firmware and pinned in catalog.json; hardware flash verification is still pending.",
+ "notes": "Kernel Image mined from official F966BXXS9BZE2 firmware and pinned in catalog.json; hardware flash verification is still pending.",
  "source": "FUS info via crucible fusdl.py 2026-12-31",
  "mined": {
-  "firmware": "F966BXXSFCZL4",
-  "kernel": "6.6.127-android15-8",
-  "android": "17",
-  "image_sha256": "6d4cde98ba6ee6e16adff347f76b7df44c4a972e15b00c2cb246dc5962baaa1c",
-  "image_size": 39115264,
-  "asset": "SM-F966B_F966BXXSFCZL4_stock.img",
+  "firmware": "F966BXXS9BZE2",
+  "kernel": "6.6.98-android15-8",
+  "android": "16",
+  "image_sha256": "b814c651f9de4adadf2302b582f9e81455927d0a98acccbd822c327be1303606",
+  "image_size": 38849024,
+  "asset": "SM-F966B_F966BXXS9BZE2_stock.img",
   "source": {
    "source": "FUS via Orbit endpoint",
    "model": "SM-F966B",
    "csc": "EUX",
-   "version": "F966BXXSFCZL4/F966BOXMFCZL4/F966BXXSFCZL4/F966BXXSFCZL4",
-   "fw_ver": "F966BXXSFCZL4/F966BOXMFCZL4/F966BXXSFCZL4/F966BXXSFCZL4",
-   "filename": "SM-F966B_3_20261209011121_x867l4gb19_fac.zip.enc4",
-   "size": 29930828400,
-   "ap_name": "AP_F966BXXSFCZL4_F966BXXSFCZL4_MQB118285862_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
-   "ap_csize": 29005889752,
-   "ap_usize": 31540469883,
-   "android": "17",
-   "fetchedAt": "2026-12-31T15:04:45Z"
+   "version": "F966BXXS9BZE2/F966BOXM9BZDP/F966BXXS9BZE2/F966BXXS9BZE2",
+   "fw_ver": "F966BXXS9BZE2/F966BOXM9BZDP/F966BXXS9BZE2/F966BXXS9BZE2",
+   "filename": "SM-F966B_2_20260511073121_pgt35hjxzr_fac.zip.enc4",
+   "size": 28011171488,
+   "ap_name": "AP_F966BXXS9BZE2_F966BXXS9BZE2_MQB109555316_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "ap_csize": 27032186582,
+   "ap_usize": 29469798523,
+   "android": "16",
+   "identity": "firmware-build-id",
+   "fetchedAt": "2026-12-31T20:21:59Z"
   },
+  "identity": "firmware-build-id",
   "hardware_verified": false
- }
+ },
+ "firmware_history": [
+  {
+   "build": "F966BXXSFCZL4",
+   "version": "F966BXXSFCZL4/F966BOXMFCZL4/F966BXXSFCZL4/F966BXXSFCZL4",
+   "date": "20261209",
+   "filename": "SM-F966B_3_20261209011121_x867l4gb19_fac.zip.enc4",
+   "android": "17",
+   "ap_name": "AP_F966BXXSFCZL4_F966BXXSFCZL4_MQB118285862_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5",
+   "size": 29930828400
+  },
+  {
+   "build": "F966BXXSCBZH3",
+   "version": "F966BXXSCBZH3/F966BOXMCBZH3/F966BXXSCBZH3/F966BXXSCBZH3",
+   "date": "20260812",
+   "filename": "SM-F966B_2_20260812082301_5r312fkdnr_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_F966BXXSCBZH3_F966BXXSCBZH3_MQB113259661_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 27571607344
+  },
+  {
+   "build": "F966BXXSBBZG3",
+   "version": "F966BXXSBBZG3/F966BOXMBBZG3/F966BXXSBBZG3/F966BXXSBBZG3",
+   "date": "20260703",
+   "filename": "SM-F966B_2_20260703001421_n9nwwcbjbi_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_F966BXXSBBZG3_F966BXXSBBZG3_MQB111623163_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 27571549552
+  },
+  {
+   "build": "F966BXXUABZF1",
+   "version": "F966BXXUABZF1/F966BOXMABZF1/F966BXXUABZF1/F966BXXUABZF1",
+   "date": "20260602",
+   "filename": "SM-F966B_2_20260602132442_8gzbamktip_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_F966BXXUABZF1_F966BXXUABZF1_MQB110400184_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 27571159104
+  },
+  {
+   "build": "F966BXXS9BZE2",
+   "version": "F966BXXS9BZE2/F966BOXM9BZDP/F966BXXS9BZE2/F966BXXS9BZE2",
+   "date": "20260511",
+   "filename": "SM-F966B_2_20260511073121_pgt35hjxzr_fac.zip.enc4",
+   "android": "16",
+   "ap_name": "AP_F966BXXS9BZE2_F966BXXS9BZE2_MQB109555316_REV00_user_low_ship_MULTI_CERT_meta_OS16.tar.md5",
+   "size": 28011171488
+  }
+ ],
+ "firmware_history_checked": "2027-01-01"
 }
